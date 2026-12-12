@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -47,6 +47,13 @@ Then cut the responses the small run still takes. In 0000078, P4 took 12 of the 
 Re-measure the same small run after `/clear`, twice, so the pair shows the spread. Then lower the fixed context that each response of a light-track run re-reads, and re-measure once more after `/clear`.
 
 Then re-measure the same small run once more after `/clear`, with no pack change since 0000089, so the record adds a point to the spread.
+
+Then cut the two largest costs that 0000092 showed:
+
+- Cut the loop tail. After the final merge, the loop end took 22 responses and 2,269,940 tokens, which is 43% of the run with the tail. Write the re-measure record, the report update, and the loop-end PR body from the meter output.
+- Cut the stale facts that `p0-draft.mjs` copies from the like run. In 0000092 it copied 9, and P0 took 16 responses against 12 in 0000089. Take the comparison runs and the P0 target from `plan/token-baseline.md`.
+
+Re-measure the same small run after `/clear`, twice, so the pair shows the spread.
 
 ## Limits
 
