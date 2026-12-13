@@ -61,9 +61,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T12:24:57Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-13T12:28:10Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `193` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -80,3 +80,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: p0-draft.test.mjs AC-1 to AC-3, plus a dry run of row 44 from 0000092. It left 2 Review lines against 9 stale facts (2026-12-13T12:28:05Z)
 - Tests run: full suite: 288 passed, 0 failed (2026-12-13T12:28:05Z)
 - Dry run: the first swap set changed the 0000066 and 0000067 list and missed a lone mention on a list line. The agent limited list swaps to lists that hold the like run's comparison run. (2026-12-13T12:28:05Z)
+- Complete: P2 (2026-12-13T12:28:10Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T12:28:10Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
