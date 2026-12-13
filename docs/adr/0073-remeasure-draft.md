@@ -1,7 +1,7 @@
 ---
 title: "ADR 0073: Re-measure draft"
 summary: "One script writes the re-measure record, the report update, and the loop-end PR body from the meter output."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
