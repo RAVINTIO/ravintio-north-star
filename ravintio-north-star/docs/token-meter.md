@@ -32,7 +32,7 @@ A repeat re-measure with no pack change between shows the spread alone, as 00000
 A re-measure after a context cut measures that cut alone, as 0000089 measures the light-run section from 0000088 (ADR-0072).
 A repeat after a context cut shows the spread at the lower context, as 0000092 repeats 0000089 (ADR-0063).
 Each re-measure plan names `U1 (living docs)` with `none` in its Writes cell because the run changes no doc (ADR-0053).
-At the loop end, `remeasure-draft.mjs {feature-id} --pr {n} --body {file}` runs the meter with and without `--until` and writes the re-measure section. It compares with the baseline and the last two re-measures (ADR-0073).
+At the loop end, `remeasure-draft.mjs {feature-id} --pr {n} --body {file}` runs the meter with and without `--until` and writes the re-measure section. The section compares the run with the baseline and the last two re-measures (ADR-0073).
 
 ## What the script does
 

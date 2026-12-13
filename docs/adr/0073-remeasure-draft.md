@@ -28,8 +28,8 @@ Each number in those records comes from the meter, the baseline, or an earlier r
 1. `ravintio-north-star/scripts/remeasure-draft.mjs {feature-id} --pr {n} --body {file}` writes all three records in one call.
 2. It runs `token-meter.mjs --json` on the newest archived build log of the feature, without and with `--until now`.
 3. The record compares with the baseline and the last two re-measure sections. The last two show the spread, and earlier sections keep the full history.
-4. The drafted notes hold the change in the mean and the response count per phase against the last re-measure. The script prints a `Review:` line for the run context, which the agent adds by hand.
-5. The script refuses with exit 2 and writes no file when a source is missing or the section exists.
+4. The drafted notes compare the mean and the response count per phase with the last re-measure. The script prints a `Review:` line for the run context, which the agent adds by hand.
+5. If a source is missing or the section exists, the script exits 2 and writes no file.
 6. The step lives in `north-star-files.md`, because the skill bodies have 9 characters of headroom.
 
 ## Alternatives Considered
