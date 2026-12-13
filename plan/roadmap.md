@@ -53,8 +53,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 39 | 0000088-light-context | Light context | A light-track run re-reads less fixed context per response | shipped | [#49](https://github.com/RAVINTIO/ravintio-north-star/pull/49) |
 | 40 | 0000089-remeasure-run-12 | Twelfth re-measure run | The same small run after `/clear`, after the context cut | shipped | [#50](https://github.com/RAVINTIO/ravintio-north-star/pull/50) |
 | 41 | 0000092-remeasure-run-13 | Thirteenth re-measure run | A repeat of row 40 after `/clear`, with no pack change between | shipped | [#52](https://github.com/RAVINTIO/ravintio-north-star/pull/52) |
-| 42 | 0000093-loop-tail-cut | Loop tail cut | The loop end writes the re-measure record, the report update, and the PR body from the meter output | active | - |
-| 43 | 0000094-p0-fresh-facts | P0 fresh facts | `p0-draft.mjs` takes the comparison runs and the P0 target from `plan/token-baseline.md` | planned | - |
+| 42 | 0000093-loop-tail-cut | Loop tail cut | The loop end writes the re-measure record, the report update, and the PR body from the meter output | shipped | [#55](https://github.com/RAVINTIO/ravintio-north-star/pull/55) |
+| 43 | 0000094-p0-fresh-facts | P0 fresh facts | `p0-draft.mjs` takes the comparison runs and the P0 target from `plan/token-baseline.md` | active | - |
 | 44 | 0000095-remeasure-run-14 | Fourteenth re-measure run | The same small run after `/clear`, after rows 42 and 43 | planned | - |
 | 45 | 0000096-remeasure-run-15 | Fifteenth re-measure run | A repeat of row 44 after `/clear`, so the pair shows the spread | planned | - |
 
@@ -158,3 +158,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-12T03:03:41Z: 0000092-remeasure-run-13 set to shipped (PR 52 squashed into main).
 - 2026-12-12T15:12:34Z: rows 42 to 45 added as planned (the human approved the loop-tail and P0 cuts, then two re-measures).
 - 2026-12-13T12:12:32Z: 0000093-loop-tail-cut set to active (first planned row).
+- 2026-12-13T12:22:47Z: 0000093-loop-tail-cut set to shipped (PR 55 squashed into main).
+- 2026-12-13T12:22:53Z: 0000094-p0-fresh-facts set to active (first planned row).

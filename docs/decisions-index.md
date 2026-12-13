@@ -79,6 +79,7 @@
 | [ADR-0071](adr/0071-subagent-live-check.md) | A run waits on a real background subagent, and a test keeps the real line shapes | accepted |
 | [ADR-0072](adr/0072-light-run-section.md) | A light run reads one short section for P1 to P4 in place of the four phase skills | accepted |
 | [ADR-0073](adr/0073-remeasure-draft.md) | One script writes the re-measure record, the report update, and the loop-end PR body from the meter output | accepted |
+| [ADR-0074](adr/0074-p0-fresh-facts.md) | The P0 draft takes the comparison runs and the P0 target from `plan/token-baseline.md` | accepted |
 
 ## Status key
 
