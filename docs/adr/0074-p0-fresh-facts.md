@@ -1,7 +1,7 @@
 ---
 title: "ADR 0074: P0 fresh facts"
 summary: "The P0 draft takes the comparison runs and the P0 target from plan/token-baseline.md."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
