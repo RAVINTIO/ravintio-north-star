@@ -12,7 +12,7 @@
 | Docs check (`docs-check.mjs check`) | exit 0 |
 | Local copy diff | `north-star-files.md` matches its `.claude` copy (`remeasure-draft.test.mjs`) |
 
-Self-correction cycles: 2. The PR link fix and the overview word cap.
+Self-correction cycles: 5. See `plan/current/build-report.md`.
 
 ## Security
 
