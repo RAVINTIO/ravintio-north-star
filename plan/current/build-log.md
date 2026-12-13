@@ -61,9 +61,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T12:15:50Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-13T12:19:26Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `216` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -81,3 +81,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: remeasure-draft.test.mjs AC-1 to AC-3, plus a dry run on a copy of the 0000092 data that matched the hand-written record (2026-12-13T12:19:21Z)
 - Tests run: REQ-002: remeasure-draft.test.mjs loop-end step (2026-12-13T12:19:21Z)
 - Tests run: full suite: 286 passed, 0 failed (2026-12-13T12:19:21Z)
+- Complete: P2 (2026-12-13T12:19:26Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T12:19:26Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
