@@ -11,7 +11,7 @@
 | Archetype gates | none installed, exit 0 |
 | Docs check (`docs-check.mjs check`) | exit 0 |
 
-Self-correction cycles: 4. See `plan/current/build-report.md`.
+Self-correction cycles: 5. See `plan/current/build-report.md`.
 
 ## Security
 
