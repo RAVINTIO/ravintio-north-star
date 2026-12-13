@@ -87,6 +87,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T12:28:10Z` |
+| End | `2026-12-13T12:29:27Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `77` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Docs edit pass: subagent, 1 cycle, 1 edit, plus 1 agent edit. prose-check exit 0 (2026-12-13T12:29:21Z)
+- Complete: P3 (2026-12-13T12:29:27Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T12:29:27Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -96,4 +113,3 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- Docs edit pass: subagent, 1 cycle, 1 edit, plus 1 agent edit. prose-check exit 0 (2026-12-13T12:29:21Z)
