@@ -214,6 +214,8 @@ function remeasureRepo(t) {
   - \`0000002-r-b\`: 9,000
 - In 0000002, P0 took 5 responses.
 - Rows 0000002 and 0000044 shipped first.
+- Runs 0000006 and 0000001 began elsewhere.
+- It repeats 0000002, and compares with 0000001 and 0000002.
 `);
   mkdirSync(join(dir, ARCHIVE, "requirements"));
   writeFileSync(join(dir, ARCHIVE, "requirements/req-001-demo-run-2.md"), "- P0 takes no more than the 5 responses of 0000002.\n");
@@ -244,6 +246,8 @@ test("req-001-fresh-facts: AC-2 the drafts name the last two re-measures and the
   assert.match(text, /  - `0000004-demo-run-2`: 8,000\n  - `0000006-r-d`: 7,000\n- In/);
   assert.match(text, /- In 0000006, P0 took 4 responses\./);
   assert.match(text, /- Rows 0000002 and 0000044 shipped first\./, "a list with a non-re-measure id stays");
+  assert.match(text, /- Runs 0000006 and 0000001 began elsewhere\./, "a list without the comparison run stays");
+  assert.match(text, /- It repeats 0000006, and compares with 0000004 and 0000006\./);
   assert.doesNotMatch(r.stdout, /Review: [^\n]*(compares with|P0 took|`0000006-r-d`)/);
   const p1 = draft(dir, [NEW, "--from", ARCHIVE, "--phase", "1"]);
   assert.equal(p1.status, 0, p1.stderr);
