@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T12:12:32Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-13T12:14:22Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `110` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -38,3 +38,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline: 281 tests, 279 passed, 0 failed, output /private/tmp/claude-501/s/484381830972/scratchpad/baseline.tap (2026-12-13T12:13:17Z)
 - Track: light. One script, one test, and one reference edit, with no component or schema. (2026-12-13T12:14:21Z)
 - Backlog pickup: none open. Skills inbox: empty. Version 0.42.0 to 0.43.0. (2026-12-13T12:14:21Z)
+- Complete: P0 (2026-12-13T12:14:22Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T12:14:22Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
