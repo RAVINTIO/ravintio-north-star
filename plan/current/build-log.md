@@ -71,3 +71,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - P1 artifacts landed after the P1 close, because a prose-check failure on ADR-0074 broke the commit chain. The consistency check is clean. (2026-12-13T12:25:05Z)
+- RED: U1 (2026-12-13T12:25:56Z)
