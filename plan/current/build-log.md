@@ -36,3 +36,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: 286 tests, 284 passed, 0 failed, output /private/tmp/claude-501/s/484381830972/scratchpad/baseline94.tap (2026-12-13T12:23:39Z)
+- Design confirmed: agent (2026-12-13T12:24:06Z)
