@@ -15,7 +15,7 @@ version: "0.1.0"
 
 ## Context
 
-`p0-draft.mjs` drafts a re-measure run from the last like run. In 0000092 it copied 9 stale facts from 0000089, and P0 took 16 responses against 12. The stale facts took four shapes:
+`p0-draft.mjs` drafts a re-measure run from the last like run. In 0000092 it copied 9 stale facts from 0000089, and P0 took 16 responses against 12 in 0000089. The stale facts took four shapes:
 
 - a list of re-measure ids
 - a list of re-measure mean bullets
@@ -26,7 +26,10 @@ Each fact sits in `plan/token-baseline.md`. ADR-0073 sets the comparison runs to
 
 ## Decision
 
-1. `run-facts.mjs` exports `remeasures(root)`. It lists each `## Re-measure:` section in file order, with its id, its mean per response, and its P0 response count.
+1. `run-facts.mjs` exports `remeasures(root)`. It lists each `## Re-measure:` section in file order. Each entry holds these facts:
+   - the id
+   - the mean per response
+   - the P0 response count
 2. `p0-draft.mjs` swaps a list of two or more ids for the last two re-measures. Every id in the list must name a re-measure section.
 3. It swaps a run of mean bullets, one `` `{id}`: {mean} `` line per run, for bullets of the last two re-measures.
 4. It swaps each other mention of the like run's comparison run for the last re-measure. The comparison run is the last re-measure before the like run's own section.
