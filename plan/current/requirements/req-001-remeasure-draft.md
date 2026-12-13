@@ -23,7 +23,6 @@ As the agent at the loop end, I run one command for the re-measure records, so t
 - It writes the loop-end PR body to `{file}`.
 - It compares with the baseline and the last two re-measure sections.
 - It refuses with exit 2, one stderr line, and no write when a source is missing or the section exists.
-- `north-star-files.md` and its `.claude/skills` copy name the command for the loop end after a re-measure row.
 
 ## Acceptance Criteria
 - [ ] AC-1: The record
@@ -40,10 +39,6 @@ As the agent at the loop end, I run one command for the re-measure records, so t
   - When the test runs the script
   - Then the body file holds Summary, Result, and Test plan sections
   - And a second run exits 2 and changes no file
-- [ ] AC-4: The loop-end step
-  - Given `north-star-files.md`
-  - When the test reads it
-  - Then it names `remeasure-draft.mjs`, and the `.claude` copy matches
 
 ## Dependencies
 - `token-meter.mjs` (ADR-0036, ADR-0056) and `run-facts.mjs` (ADR-0066).
