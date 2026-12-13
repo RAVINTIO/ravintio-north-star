@@ -35,3 +35,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: 281 tests, 279 passed, 0 failed, output /private/tmp/claude-501/s/484381830972/scratchpad/baseline.tap (2026-12-13T12:13:17Z)
+- Track: light. One script, one test, and one reference edit, with no component or schema. (2026-12-13T12:14:21Z)
+- Backlog pickup: none open. Skills inbox: empty. Version 0.42.0 to 0.43.0. (2026-12-13T12:14:21Z)
