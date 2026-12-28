@@ -37,3 +37,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Baseline: clean clone, output /private/tmp/claude-501/s/180478399814/scratchpad/baseline-0000095.tap (2026-12-28T01:59:06Z)
 - Backlog: 0000097 left open, kept uncommitted at the human's request (2026-12-28T01:59:06Z)
+- Design confirmed: agent (2026-12-28T01:59:09Z)
