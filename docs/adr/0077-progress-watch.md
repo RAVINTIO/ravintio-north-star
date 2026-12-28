@@ -1,7 +1,7 @@
 ---
 title: "ADR 0077: Progress watch"
 summary: "One script prints each progress event of a feature once, and the orchestrator relays it for a background run."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
