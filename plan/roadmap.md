@@ -57,7 +57,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 43 | 0000094-p0-fresh-facts | P0 fresh facts | `p0-draft.mjs` takes the comparison runs and the P0 target from `plan/token-baseline.md` | shipped | [#56](https://github.com/RAVINTIO/ravintio-north-star/pull/56) |
 | 44 | 0000095-remeasure-run-14 | Fourteenth re-measure run | The same small run after `/clear`, after rows 42 and 43 | shipped | [#59](https://github.com/RAVINTIO/ravintio-north-star/pull/59) |
 | 45 | 0000098-meter-synthetic-records | Meter synthetic records | `token-meter.mjs` skips the zero-token `<synthetic>` records, so the response count and the mean hold real responses only | shipped | [#60](https://github.com/RAVINTIO/ravintio-north-star/pull/60) |
-| 46 | 0000096-remeasure-run-15 | Fifteenth re-measure run | A repeat of row 44 after `/clear`, so the pair shows the spread | planned | - |
+| 46 | 0000096-remeasure-run-15 | Fifteenth re-measure run | A repeat of row 44 after `/clear`, so the pair shows the spread | active | - |
 
 ## Change log
 
@@ -167,3 +167,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-28T02:02:41Z: 0000095-remeasure-run-14 set to shipped (PR 59 squashed into main).
 - 2026-12-28T02:02:54Z: 0000098-meter-synthetic-records set to active (first planned row).
 - 2026-12-28T02:09:11Z: 0000098-meter-synthetic-records set to shipped (PR 60 squashed into main).
+- 2026-12-28T02:12:35Z: 0000096-remeasure-run-15 set to active (first planned row).
