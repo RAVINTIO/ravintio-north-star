@@ -38,3 +38,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline: clean clone, output /private/tmp/claude-501/s/180478399814/scratchpad/base98.tap (2026-12-28T02:04:24Z)
 - Track: light, because the row fixes one script (2026-12-28T02:04:24Z)
 - Backlog: 0000097 and 0000099 left open, kept uncommitted for the human (2026-12-28T02:04:24Z)
+- Design confirmed: agent (2026-12-28T02:04:26Z)
