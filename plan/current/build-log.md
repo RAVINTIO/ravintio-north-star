@@ -74,3 +74,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-28T05:53:28Z)
 - Done: U1 (code, inline, none, 2026-12-28T05:53:28Z)
 - U2: living docs updated (2026-12-28T05:53:29Z)
+- Rework: U2: the boot rule passed the template character cap, so the agent shortened it (2026-12-28T05:54:32Z)

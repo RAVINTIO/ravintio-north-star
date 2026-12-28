@@ -87,5 +87,5 @@ test("req-001-message-times: loop-continue passes a Blocked line in Markdown mar
 });
 
 test("req-001-message-times: the boot template asks for the time on every message", () => {
-  assert.match(readFileSync(join(PACK, "templates/standard-boot.md"), "utf8"), /Begin every message with the local time/);
+  assert.match(readFileSync(join(PACK, "templates/standard-boot.md"), "utf8"), /Begin every message, mid-turn ones too, with the time/);
 });
