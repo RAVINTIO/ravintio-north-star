@@ -84,6 +84,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T02:14:33Z` |
+| End | `2026-12-28T05:40:18Z` |
+| Wall clock | `205` |
+| Wall clock (s) | `12345` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Blocked: git push failed with GH007, push declined due to email privacy restrictions (2026-12-28T02:15:11Z)
+- Resolved: git push failed with GH007 (the human chose the noreply address, and the agent rewrote five unpushed commits) (2026-12-28T05:40:13Z)
+- Complete: P3 (2026-12-28T05:40:18Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T05:40:18Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -93,5 +111,3 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- Blocked: git push failed with GH007, push declined due to email privacy restrictions (2026-12-28T02:15:11Z)
-- Resolved: git push failed with GH007 (the human chose the noreply address, and the agent rewrote five unpushed commits) (2026-12-28T05:40:13Z)
