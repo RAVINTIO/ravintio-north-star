@@ -1,7 +1,7 @@
 ---
 title: "ADR 0075: Meter synthetic records"
 summary: "The token meter skips the zero-token records that the harness writes."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
