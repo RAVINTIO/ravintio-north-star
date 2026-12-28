@@ -54,7 +54,7 @@ The default folder is `~/.claude/projects/{slug}`. The slug is the working direc
 | Cache read | `cache_read_input_tokens` |
 | Cache write | `cache_creation_input_tokens` |
 | Total | The sum of the three columns before it |
-| Responses | The count of distinct `message.id` values |
+| Responses | The count of distinct `message.id` values, without synthetic records |
 
 ## Limits
 

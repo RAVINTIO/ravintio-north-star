@@ -26,7 +26,7 @@ ADR-0036 counts each distinct message id with a usage object as one response. Th
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
 | Skip each record with zero tokens | Needs no model name | It hides a real response whose usage the harness failed to write | The model name states the cause |
-| Fix the count by hand in each record | No code change | Each re-measure repeats the work | 0000096 needs the same fix |
+| Fix the count by hand in each re-measure record | No code change | Each re-measure repeats the work | The next re-measure, 0000096, would need the same fix by hand |
 
 ## Affected Components
 
@@ -37,11 +37,11 @@ ADR-0036 counts each distinct message id with a usage object as one response. Th
 ## Consequences
 
 **Positive:**
-- The response count and the mean hold real responses in any tool layer.
+- The response count and the mean cover only real responses in any tool layer.
 
 **Negative:**
-- A renamed synthetic model would raise the count again.
+- If the harness renames the synthetic model, the count reads too high again.
 
 ## Related ADRs
 
-- ADR-0036 sets the count. ADR-0044 sets the mean. ADR-0073 drafts the record.
+- ADR-0036 sets the count. ADR-0044 sets the mean. ADR-0073 drafts the re-measure record.
