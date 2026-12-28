@@ -58,7 +58,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 44 | 0000095-remeasure-run-14 | Fourteenth re-measure run | The same small run after `/clear`, after rows 42 and 43 | shipped | [#59](https://github.com/RAVINTIO/ravintio-north-star/pull/59) |
 | 45 | 0000098-meter-synthetic-records | Meter synthetic records | `token-meter.mjs` skips the zero-token `<synthetic>` records, so the response count and the mean hold real responses only | shipped | [#60](https://github.com/RAVINTIO/ravintio-north-star/pull/60) |
 | 46 | 0000096-remeasure-run-15 | Fifteenth re-measure run | A repeat of row 44 after `/clear`, so the pair shows the spread | shipped | [#61](https://github.com/RAVINTIO/ravintio-north-star/pull/61) |
-| 47 | 0000100-message-times | Message times | Every message starts with the local time, and the Stop hook warns on a miss in the turn (backlog 0000099) | planned | - |
+| 47 | 0000100-message-times | Message times | Every message starts with the local time, and the Stop hook warns on a miss in the turn (backlog 0000099) | active | - |
 | 48 | 0000101-progress-watch | Progress watch | A script prints one line per phase, pull request, push, and check event of a feature, and the orchestrator relays it (backlog 0000097) | planned | - |
 
 ## Change log
@@ -172,3 +172,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-28T02:12:35Z: 0000096-remeasure-run-15 set to active (first planned row).
 - 2026-12-28T05:42:13Z: 0000096-remeasure-run-15 set to shipped (PR 61 squashed into main).
 - 2026-12-28T05:49:26Z: rows 47 and 48 added as planned (the human asked for all backlog entries).
+- 2026-12-28T05:49:28Z: 0000100-message-times set to active (first planned row).
