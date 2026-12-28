@@ -35,3 +35,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, output /private/tmp/claude-501/s/180478399814/scratchpad/baseline-0000095.tap (2026-12-28T01:59:06Z)
+- Backlog: 0000097 left open, kept uncommitted at the human's request (2026-12-28T01:59:06Z)
