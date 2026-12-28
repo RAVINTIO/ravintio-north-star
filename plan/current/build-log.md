@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T05:57:46Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T06:00:18Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `152` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -38,3 +38,36 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline: clean clone, output /private/tmp/claude-501/s/075918872140/scratchpad/base101.tap (2026-12-28T06:00:15Z)
 - Backlog: 0000097 pulled in, text kept in backlog-entry.md (2026-12-28T06:00:15Z)
 - Design confirmed: agent (2026-12-28T06:00:17Z)
+- Complete: P0 (2026-12-28T06:00:18Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T06:00:18Z` |
+| End | `2026-12-28T06:00:25Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `7` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2026-12-28T06:00:25Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T06:00:25Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-28T06:00:27Z)
