@@ -4,14 +4,16 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-28T05:42:13Z
+**Achieved:** 2026-12-28T06:04:26Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
 The human extended the goal on 2026-12-12. Rows 42 and 43 cut the loop tail and the stale P0 facts. Rows 44 and 46 measured the small run twice, and row 45 fixed the meter between them.
 
-The results:
+On 2026-12-28, the human asked for all backlog entries. Row 47 checks the time on every message, and row 48 adds the progress watch. Neither row has a re-measure.
+
+The results of row 46:
 
 - In 0000096, the run used 12 responses against 10 in 0000095.
 - The total rose to 1,192,783, which is 80.7% below the baseline.
@@ -67,7 +69,10 @@ The results:
 | 42 | 0000093-loop-tail-cut | Loop tail cut | [#55](https://github.com/RAVINTIO/ravintio-north-star/pull/55) | 0.43.0 |
 | 43 | 0000094-p0-fresh-facts | P0 fresh facts | [#56](https://github.com/RAVINTIO/ravintio-north-star/pull/56) | 0.44.0 |
 | 44 | 0000095-remeasure-run-14 | Fourteenth re-measure run | [#59](https://github.com/RAVINTIO/ravintio-north-star/pull/59) | 0.45.0 |
+| 45 | 0000098-meter-synthetic-records | Meter synthetic records | [#60](https://github.com/RAVINTIO/ravintio-north-star/pull/60) | 0.46.0 |
 | 46 | 0000096-remeasure-run-15 | Fifteenth re-measure run | [#61](https://github.com/RAVINTIO/ravintio-north-star/pull/61) | 0.47.0 |
+| 47 | 0000100-message-times | Message times | [#63](https://github.com/RAVINTIO/ravintio-north-star/pull/63) | 0.48.0 |
+| 48 | 0000101-progress-watch | Progress watch | [#64](https://github.com/RAVINTIO/ravintio-north-star/pull/64) | 0.49.0 |
 
 ## Measurements
 
@@ -155,6 +160,8 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 | ADR-0073 | Re-measure draft | agent |
 | ADR-0074 | P0 fresh facts | agent |
 | ADR-0075 | Meter synthetic records | agent |
+| ADR-0076 | Message times | agent |
+| ADR-0077 | Progress watch | agent |
 
 ## Stops
 
@@ -166,7 +173,7 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 
 ## Open items
 
-- None. Row 25 closed backlog 0000075.
+- None. Row 47 closed backlog 0000099, and row 48 closed backlog 0000097.
 
 ## Departures
 
@@ -175,3 +182,5 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 - The overview and the decisions index both hit their word caps. ADR-0053 raised the index cap, and row 18 folded eight ADR lines in the overview into one.
 - Row 41 came from a chat request, not from an edit of the north star by the human. The agent wrote the goal line and set the status to `active`.
 - Row 41 held an empty PR cell in place of `-`, so `post-squash.mjs` refused once. The agent fixed the cell and ran the script again.
+- Rows 47 and 48 came from a chat request. The agent wrote the goal lines and set the status to `active`.
+- Row 48 limits the watch to background runs, although the backlog entry asks for one with each feature (ADR-0077).
