@@ -4,19 +4,18 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-12T03:04:32Z
+**Achieved:** 2026-12-28T05:42:13Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-The human extended the goal on 2026-12-12, so the loop is active again. Rows 42 and 43 cut the loop tail and the stale P0 facts. Row 44 measured the small run after both.
+The human extended the goal on 2026-12-12. Rows 42 and 43 cut the loop tail and the stale P0 facts. Rows 44 and 46 measured the small run twice, and row 45 fixed the meter between them.
 
 The results:
 
-- In 0000095, the run used 10 responses against 38 in 0000092.
-- The total fell to 1,008,030, which is 83.7% below the baseline.
-- The mean per response rose 27.5%, to 100,803. It sits 0.5% below the baseline of 101,313.
-- The model and the tool layer also changed, so rows 42 and 43 do not explain the whole fall.
+- In 0000096, the run used 12 responses against 10 in 0000095.
+- The total rose to 1,192,783, which is 80.7% below the baseline.
+- The mean per response fell 1.4%, to 99,399. It sits 1.9% below the baseline of 101,313.
 
 `plan/token-baseline.md` holds the baseline and each re-measure.
 
@@ -68,6 +67,7 @@ The results:
 | 42 | 0000093-loop-tail-cut | Loop tail cut | [#55](https://github.com/RAVINTIO/ravintio-north-star/pull/55) | 0.43.0 |
 | 43 | 0000094-p0-fresh-facts | P0 fresh facts | [#56](https://github.com/RAVINTIO/ravintio-north-star/pull/56) | 0.44.0 |
 | 44 | 0000095-remeasure-run-14 | Fourteenth re-measure run | [#59](https://github.com/RAVINTIO/ravintio-north-star/pull/59) | 0.45.0 |
+| 46 | 0000096-remeasure-run-15 | Fifteenth re-measure run | [#61](https://github.com/RAVINTIO/ravintio-north-star/pull/61) | 0.47.0 |
 
 ## Measurements
 
@@ -88,6 +88,7 @@ The results:
 | 0000089 after the light-run section | 2602639 | 34 | 76548 | -57.9% | -24.4% |
 | 0000092, a repeat of 0000089 | 3003591 | 38 | 79042 | -51.4% | -22.0% |
 | 0000095 after rows 42 and 43, on a new tool layer | 1008030 | 10 | 100803 | -83.7% | -0.5% |
+| 0000096, a repeat of 0000095 | 1192783 | 12 | 99399 | -80.7% | -1.9% |
 
 The 0000054 session began after `/clear`, and the 0000051 session carried a compacted summary. The meter cannot split the fall in the mean between that difference and the context cut.
 
@@ -106,6 +107,8 @@ The 0000089 session follows the light-run section alone. Its mean fell 5.3% from
 The 0000092 session repeats 0000089 with no pack change between. Its mean rose 3.3%, which is inside the 8.7% spread. P0 took 16 responses against 12, because the draft held 9 stale facts.
 
 The 0000095 session ran on a new model and batched its shell commands in scripts. Its response count fell from 38 to 10, and its mean rose 27.5%. The meter cannot split that change between the tool layer and rows 42 and 43.
+
+The 0000096 session repeats 0000095 on the same model and tool layer. Its mean fell 1.4%. Its total rose 18.3%, because one push stop took 5 responses in P3.
 
 ## Decisions
 
@@ -149,6 +152,9 @@ The 0000095 session ran on a new model and batched its shell commands in scripts
 | ADR-0070 | Meter the loop tail | agent |
 | ADR-0071 | Subagent live check | agent |
 | ADR-0072 | Light run section | agent |
+| ADR-0073 | Re-measure draft | agent |
+| ADR-0074 | P0 fresh facts | agent |
+| ADR-0075 | Meter synthetic records | agent |
 
 ## Stops
 
@@ -156,6 +162,7 @@ The 0000095 session ran on a new model and batched its shell commands in scripts
 |-----------|------|-----------|
 | 0000050-response-cut | `ci-wait.mjs` timed out because the `prose` check run kept the status `in_progress` with a `success` result | The human approved the merge. A later read showed every check complete. The stop is not in the build log |
 | between 0000068 and 0000062 | The agent ended its turn after the PR #18 merge while planned rows remained. The run sat idle from 23:36 to 00:07 UTC | The human asked for a status. The agent resumed and filed backlog 0000069 |
+| 0000096-remeasure-run-15 | GitHub rejected a P3 push with GH007, over email privacy. The run waited from 02:15 to 05:40 UTC | The human chose the `noreply` address. The agent set it for this repo and rewrote five unpushed commits |
 
 ## Open items
 

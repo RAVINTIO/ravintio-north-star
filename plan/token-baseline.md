@@ -682,3 +682,53 @@ ADR-0073 drafts this section from the meter output. It compares with the baselin
 - That change explains most of the fall in responses, so the record can't credit rows 42 and 43 with it. Each response re-reads more context, so the mean rose.
 - The P0 draft left 10 stale facts, against 9 in 0000092. The comparison runs and the P0 target were correct, as 0000094 intended.
 - The session began with fresh context.
+
+## Re-measure: 0000096-remeasure-run-15
+
+ADR-0073 drafts this section from the meter output. It compares with the baseline and the last two re-measures.
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000096-remeasure-run-15` |
+| PR | [#61](https://github.com/RAVINTIO/ravintio-north-star/pull/61) |
+| Change | A repeat of row 44 after `/clear`, so the pair shows the spread |
+| Run window | `2026-12-28T02:12:35Z` to `2026-12-28T05:41:45Z` |
+| Measured | `2026-12-28T05:42:13Z` |
+| Command | `node ravintio-north-star/scripts/remeasure-draft.mjs 0000096-remeasure-run-15 --pr 61 --body {file}`, which runs `token-meter.mjs plan/_archive/0000096-remeasure-run-15-2026-12-28/build-log.md` with and without `--until 2026-12-28T05:42:13Z` |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 6 | 190912 | 40781 | 231699 | 3 |
+| P1 | 2 | 85958 | 7915 | 93875 | 1 |
+| P2 | 2 | 93873 | 3651 | 97526 | 1 |
+| P3 | 10 | 521882 | 11481 | 533373 | 5 |
+| P4 | 4 | 224062 | 12244 | 236310 | 2 |
+| Total | 24 | 1116687 | 76072 | 1192783 | 12 |
+| post-merge (with `--until`) | 2 | 121249 | 10641 | 131892 | 1 |
+| Total with `--until` | 26 | 1237936 | 86713 | 1324675 | 13 |
+
+### Change from the baseline and the last two re-measures
+
+| Measure | Baseline | 0000092 | 0000095 | This run | Change from baseline | Change from 0000092 | Change from 0000095 |
+|---------|---------|---------|---------|---------|---------|---------|---------|
+| Total input tokens | 6180115 | 3003591 | 1008030 | 1192783 | -4987332 (-80.7%) | -1810808 (-60.3%) | +184753 (+18.3%) |
+| Responses | 61 | 38 | 10 | 12 | -49 (-80.3%) | -26 (-68.4%) | +2 (+20.0%) |
+| Mean tokens per response | 101313 | 79042 | 100803 | 99399 | -1914 (-1.9%) | +20357 (+25.8%) | -1404 (-1.4%) |
+| Mean with `--until` | 101313 | 81489 | 103726 | 101898 | +585 (+0.6%) | +20409 (+25.0%) | -1828 (-1.8%) |
+
+### Notes
+
+- The mean per response fell by 1.4% from 0000095, to 1.9% below the baseline.
+- P0, P1, and P2 used the same response counts as in 0000095: 3, 1, and 1.
+- P3 used 5 responses against 1 in 0000095. All 5 handled one stop, when GitHub rejected a push over email privacy.
+- P4 used 2 responses against 4 in 0000095.
+- Without those 5 responses, the run holds 7 responses and 659,410 tokens. The stop explains the higher total.
+- The run window holds a wait from 02:15 to 05:40 UTC, while the human decided on the commit email. The wait itself used no tokens.
+- The pair 0000095 and 0000096 shows a 1.4% spread in the mean and an 18.3% spread in the total.
+- One avoidable error cost no response of its own: a passive phrase in `discovery.md` blocked three commits in P0.
+- Both runs used `claude-opus-5-6` and batched shell commands in REPL scripts. Only the meter script changed between them.
+- The P0 draft left 11 stale lines, against 10 in 0000095.
+- The session began after `/clear`.
+- The post-merge row holds 1 response up to the measure time.
