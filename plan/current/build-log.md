@@ -37,3 +37,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Baseline: clean clone, output /private/tmp/claude-501/s/075918872140/scratchpad/base100.tap (2026-12-28T05:50:37Z)
 - Backlog: 0000099 pulled in, text kept in backlog-entry.md. 0000097 left for row 48 (2026-12-28T05:50:37Z)
+- Design confirmed: agent (2026-12-28T05:50:40Z)
