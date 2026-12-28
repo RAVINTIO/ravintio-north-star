@@ -61,9 +61,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T05:51:42Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T05:54:54Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `192` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -77,3 +77,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: U2: the boot rule passed the template character cap, so the agent shortened it (2026-12-28T05:54:32Z)
 - Tests run: REQ-001 and REQ-002: message-times 9 passed, loop-continue 30 passed (2026-12-28T05:54:49Z)
 - Tests run: full suite: 298 passed, 0 failed (2026-12-28T05:54:49Z)
+- Complete: P2 (2026-12-28T05:54:54Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T05:54:54Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
