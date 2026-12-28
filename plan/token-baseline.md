@@ -632,3 +632,53 @@ ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run
   - One `block-forced-add` block, for a `git add` with a shell variable in a loop.
   - One `post-squash.mjs` refusal, because the new roadmap row held an empty PR cell in place of `-`. This one fell after the merge.
 - The post-merge row holds the merge record and this record, up to the measure time. No later run starts, and the loop-end line follows this record.
+
+## Re-measure: 0000095-remeasure-run-14
+
+ADR-0073 drafts this section from the meter output. It compares with the baseline and the last two re-measures.
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000095-remeasure-run-14` |
+| PR | [#59](https://github.com/RAVINTIO/ravintio-north-star/pull/59) |
+| Change | The same small run after `/clear`, after rows 42 and 43 |
+| Run window | `2026-12-28T01:58:06Z` to `2026-12-28T02:02:21Z` |
+| Measured | `2026-12-28T02:02:54Z` |
+| Command | `node ravintio-north-star/scripts/remeasure-draft.mjs 0000095-remeasure-run-14 --pr 59 --body {file}`, which runs `token-meter.mjs plan/_archive/0000095-remeasure-run-14-2026-12-28/build-log.md` with and without `--until 2026-12-28T02:02:54Z` |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 6 | 216480 | 17295 | 233781 | 3 |
+| P1 | 2 | 83365 | 12460 | 95827 | 1 |
+| P2 | 2 | 95825 | 4344 | 100171 | 1 |
+| P3 | 2 | 100169 | 6605 | 106776 | 1 |
+| P4 | 8 | 457557 | 13910 | 471475 | 4 |
+| Total | 20 | 953396 | 54614 | 1008030 | 10 |
+| post-merge (with `--until`) | 2 | 120684 | 12266 | 132952 | 1 |
+| Total with `--until` | 22 | 1074080 | 66880 | 1140982 | 11 |
+
+### Change from the baseline and the last two re-measures
+
+| Measure | Baseline | 0000089 | 0000092 | This run | Change from baseline | Change from 0000089 | Change from 0000092 |
+|---------|---------|---------|---------|---------|---------|---------|---------|
+| Total input tokens | 6180115 | 2602639 | 3003591 | 1008030 | -5172085 (-83.7%) | -1594609 (-61.3%) | -1995561 (-66.4%) |
+| Responses | 61 | 34 | 38 | 10 | -51 (-83.6%) | -24 (-70.6%) | -28 (-73.7%) |
+| Mean tokens per response | 101313 | 76548 | 79042 | 100803 | -510 (-0.5%) | +24255 (+31.7%) | +21761 (+27.5%) |
+| Mean with `--until` | 101313 | 79903 | 81489 | 103726 | +2413 (+2.4%) | +23823 (+29.8%) | +22237 (+27.3%) |
+
+### Notes
+
+- The mean per response rose by 27.5% from 0000092, to 0.5% below the baseline.
+- P0 used 3 responses against 16 in 0000092.
+- P1 used 1 response against 5 in 0000092.
+- P2 used 1 response against 4 in 0000092.
+- P3 used 1 response against 5 in 0000092.
+- P4 used 4 responses against 8 in 0000092.
+- The post-merge row holds 1 response, up to the Pipeline start of 0000098. The agent wrote this record in that run, after the meter fix in ADR-0075.
+- Before the fix, the meter printed 129 responses, because it counted 119 synthetic records.
+- The model and the tool layer changed. 0000092 ran on `claude-opus-5-5` with one shell command per tool call. This run used `claude-opus-5-6` and batched shell commands in REPL scripts.
+- That change explains most of the fall in responses, so the record can't credit rows 42 and 43 with it. Each response re-reads more context, so the mean rose.
+- The P0 draft left 10 stale facts, against 9 in 0000092. The comparison runs and the P0 target were correct, as 0000094 intended.
+- The session began with fresh context.

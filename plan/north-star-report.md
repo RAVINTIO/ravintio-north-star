@@ -9,14 +9,14 @@ summary: "What the agent built towards the north star, and what remains open."
 
 ## Summary
 
-One more feature shipped, as PR #52. The human asked for a re-measure after the agent marked the goal achieved. Row 41 repeats 0000089 after `/clear`, with no pack change between.
+The human extended the goal on 2026-12-12, so the loop is active again. Rows 42 and 43 cut the loop tail and the stale P0 facts. Row 44 measured the small run after both.
 
 The results:
 
-- In 0000092, the run used 38 responses against 34 in 0000089.
-- The total rose to 3,003,591, which is 51.4% below the baseline.
-- The mean per response rose 3.3%, to 79,042. It sits 22.0% below the baseline of 101,313.
-- The pair 0000089 and 0000092 puts the light-run mean near 77,800, about 4% below 0000087.
+- In 0000095, the run used 10 responses against 38 in 0000092.
+- The total fell to 1,008,030, which is 83.7% below the baseline.
+- The mean per response rose 27.5%, to 100,803. It sits 0.5% below the baseline of 101,313.
+- The model and the tool layer also changed, so rows 42 and 43 do not explain the whole fall.
 
 `plan/token-baseline.md` holds the baseline and each re-measure.
 
@@ -65,6 +65,9 @@ The results:
 | 39 | 0000088-light-context | Light context | [#49](https://github.com/RAVINTIO/ravintio-north-star/pull/49) | 0.40.0 |
 | 40 | 0000089-remeasure-run-12 | Twelfth re-measure run | [#50](https://github.com/RAVINTIO/ravintio-north-star/pull/50) | 0.41.0 |
 | 41 | 0000092-remeasure-run-13 | Thirteenth re-measure run | [#52](https://github.com/RAVINTIO/ravintio-north-star/pull/52) | 0.42.0 |
+| 42 | 0000093-loop-tail-cut | Loop tail cut | [#55](https://github.com/RAVINTIO/ravintio-north-star/pull/55) | 0.43.0 |
+| 43 | 0000094-p0-fresh-facts | P0 fresh facts | [#56](https://github.com/RAVINTIO/ravintio-north-star/pull/56) | 0.44.0 |
+| 44 | 0000095-remeasure-run-14 | Fourteenth re-measure run | [#59](https://github.com/RAVINTIO/ravintio-north-star/pull/59) | 0.45.0 |
 
 ## Measurements
 
@@ -84,6 +87,7 @@ The results:
 | 0000087, a repeat of 0000086 | 3313671 | 41 | 80821 | -46.4% | -20.2% |
 | 0000089 after the light-run section | 2602639 | 34 | 76548 | -57.9% | -24.4% |
 | 0000092, a repeat of 0000089 | 3003591 | 38 | 79042 | -51.4% | -22.0% |
+| 0000095 after rows 42 and 43, on a new tool layer | 1008030 | 10 | 100803 | -83.7% | -0.5% |
 
 The 0000054 session began after `/clear`, and the 0000051 session carried a compacted summary. The meter cannot split the fall in the mean between that difference and the context cut.
 
@@ -100,6 +104,8 @@ The 0000086 and 0000087 sessions ran the same pack after `/clear`. Their means d
 The 0000089 session follows the light-run section alone. Its mean fell 5.3% from 0000087, which is inside the spread. Its response count fell from 41 to 34.
 
 The 0000092 session repeats 0000089 with no pack change between. Its mean rose 3.3%, which is inside the 8.7% spread. P0 took 16 responses against 12, because the draft held 9 stale facts.
+
+The 0000095 session ran on a new model and batched its shell commands in scripts. Its response count fell from 38 to 10, and its mean rose 27.5%. The meter cannot split that change between the tool layer and rows 42 and 43.
 
 ## Decisions
 
