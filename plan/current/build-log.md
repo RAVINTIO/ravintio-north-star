@@ -74,3 +74,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-28T06:01:22Z)
 - Done: U1 (code, inline, none, 2026-12-28T06:01:23Z)
 - U2: living docs updated (2026-12-28T06:01:24Z)
+- Tests run: REQ-001: progress-watch 9 passed (2026-12-28T06:01:45Z)
+- Tests run: full suite: 307 passed, 0 failed (2026-12-28T06:01:45Z)
