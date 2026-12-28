@@ -2,7 +2,7 @@
 
 **Feature:** Meter synthetic records
 **Version:** 0.46.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#60](https://github.com/RAVINTIO/ravintio-north-star/pull/60). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
