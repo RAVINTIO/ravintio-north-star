@@ -35,7 +35,7 @@ When a hook blocks an action, read `ravintio-north-star/standards/hook-enforceme
 
 ## Reply Conventions
 
-Begin every reply in an active run with the time and a prefix. Use the form `hh:mm {prefix} {Status}: {one-liner}`. Take the time from `date +%H:%M`. The status is Starting, Resuming, Complete, Question, Blocked, or Skipped.
+Begin every message with the local time as `hh:mm`, mid-turn messages and replies between runs included. Take it from the latest clock hook value or `date +%H:%M`. In an active run, use the form `hh:mm {prefix} {Status}: {one-liner}`. The status is Starting, Resuming, Complete, Question, Blocked, or Skipped.
 
 | Prefix | Use for |
 |--------|---------|

@@ -32,7 +32,7 @@ When discovery starts, the orchestrator writes `plan/.orchestrator-active` conta
 | **check-orchestrator-presence** (UserPromptSubmit) | Injects a reminder banner on every prompt while a pipeline is active, so the orchestrator skill reloads after context compaction or session resume |
 | **check-design** (UserPromptSubmit) | Injects a hard STOP message if neither the sentinel nor a `feature-brief.md` is present |
 | **auto-trigger-orchestrator** (UserPromptSubmit) | Loads the orchestrator skill once per session when no pipeline is active yet |
-| **check-reply-prefix** (Stop) | Warns when the final reply in an active run lacks a valid phase prefix, and logs each miss to `plan/.prefix-misses.log`. It never blocks |
+| **check-reply-prefix** (Stop) | Warns when a message of the turn has no time, or when the final reply in an active run lacks a valid phase prefix. It logs the misses to `plan/.prefix-misses.log`. It never blocks |
 | **clock-context** (PostToolUse) | Returns the local time as `hh:mm` after every tool call. It adds context and never blocks |
 | **check-reply-writing** (Stop) | Reports sentences over 25 words and blocklist words in the final reply, and "I" and "you" in a run reply, only when the writing output style is installed. It never blocks |
 | **merge-guard** (PreToolUse, Bash) | Allows two exact squash-merge shapes for the agent's own PR. Blocks every other `gh pr merge` and API merge call |
