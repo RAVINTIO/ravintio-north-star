@@ -39,7 +39,7 @@ At the loop end, `remeasure-draft.mjs {feature-id} --pr {n} --body {file}` runs 
 
 1. It reads the Pipeline start and the Start and End of each phase block from the build log. An End of `pending` reads as now.
 2. It reads every `*.jsonl` file in the transcript folder and in each `{session}/subagents/` folder.
-3. It keeps each `assistant` response with a `message.usage` field, and counts each `message.id` once.
+3. It keeps each `assistant` response with a `message.usage` field, and counts each `message.id` once. It skips each record with the model `<synthetic>`, which the harness writes with zero tokens (ADR-0075).
 4. It skips each response outside the run window. The window runs from the Pipeline start to the latest End.
 5. It places each remaining response in the phase whose Start and End hold its timestamp. A response in the window but in no phase counts under `between phases`.
 6. It prints one row per phase and a `Total` row. The `between phases` row appears only when it holds a response.
@@ -54,7 +54,7 @@ The default folder is `~/.claude/projects/{slug}`. The slug is the working direc
 | Cache read | `cache_read_input_tokens` |
 | Cache write | `cache_creation_input_tokens` |
 | Total | The sum of the three columns before it |
-| Responses | The count of distinct `message.id` values |
+| Responses | The count of distinct `message.id` values, without synthetic records |
 
 ## Limits
 
