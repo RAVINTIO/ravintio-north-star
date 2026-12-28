@@ -1,7 +1,7 @@
 ---
 title: "ADR 0076: Message times"
 summary: "The Stop hook checks the time on every message of a turn, in a run and between runs."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
