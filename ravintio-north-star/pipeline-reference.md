@@ -164,7 +164,7 @@ Setup wires the enforcement hooks into `.claude/settings.json` on every install.
 | `check-design` | UserPromptSubmit | Injects active component scope from `design.md`, or a hard STOP when no brief or sentinel exists |
 | `check-orchestrator-presence` | UserPromptSubmit | Injects a reminder banner while a pipeline is active. Hard-blocks under strict mode |
 | `auto-trigger-orchestrator` | UserPromptSubmit | Loads the orchestrator skill once per session when no pipeline is active yet |
-| `check-reply-prefix` | Stop | Warns when the final reply in an active run lacks a valid prefix, and logs each miss. Never blocks |
+| `check-reply-prefix` | Stop | Warns when a message of the turn has no time or a wrong one, or when the final reply in an active run lacks a valid prefix. Logs the misses. Never blocks |
 | `clock-context` | PostToolUse | Returns the local time as `hh:mm` after every tool call, so an agent never estimates a time. Never blocks |
 | `check-reply-writing` | Stop | Reports long sentences, blocklist words, and "I" or "you" in a run reply when the writing output style is installed. Never blocks |
 

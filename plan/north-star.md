@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -54,6 +54,11 @@ Then cut the two largest costs that 0000092 showed:
 - Cut the stale facts that `p0-draft.mjs` copies from the like run. In 0000092 it copied 9, and P0 took 16 responses against 12 in 0000089. Take the comparison runs and the P0 target from `plan/token-baseline.md`.
 
 Re-measure the same small run after `/clear`, twice, so the pair shows the spread.
+
+Then close the two open backlog entries:
+
+- Put the local time at the start of every message, and warn on a miss. This covers mid-turn messages and replies between runs (backlog 0000099).
+- Ship a script that prints one line per phase change, pull request change, push, and check result of a feature. Have the orchestrator relay each line (backlog 0000097).
 
 ## Limits
 

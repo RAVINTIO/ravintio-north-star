@@ -81,6 +81,7 @@
 | [ADR-0073](adr/0073-remeasure-draft.md) | One script writes the re-measure record, the report update, and the loop-end PR body from the meter output | accepted |
 | [ADR-0074](adr/0074-p0-fresh-facts.md) | The P0 draft takes the comparison runs and the P0 target from `plan/token-baseline.md` | accepted |
 | [ADR-0075](adr/0075-meter-synthetic-records.md) | The token meter skips the zero-token records that the harness writes | accepted |
+| [ADR-0076](adr/0076-message-times.md) | The Stop hook checks the time on every message of a turn, in a run and between runs | accepted |
 
 ## Status key
 

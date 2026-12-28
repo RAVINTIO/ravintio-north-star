@@ -26,11 +26,11 @@ flowchart LR
     S --> L
 ```
 
-Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the hooks on each tool call. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows only two exact squash-merge shapes. Ship raises each PR with the REST create form. The park script lists and raises its chore PR through `gh api` too. Its `--dry-run` flag makes the live list call, prints each push and the create call, and changes nothing. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line. Each pipeline skill keeps trigger-only rules in `references/` files. Those files also hold the rules that `CLAUDE.md` repeats. The skill's Pack Index names each trigger. The rules join steps that need no output between them into one response, such as a phase skill load and its `open` command.
+Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the hooks on each tool call. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows only two exact squash-merge shapes. Ship raises each PR with the REST create form. The park script lists and raises its chore PR through `gh api` too. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line. Each pipeline skill keeps trigger-only rules in `references/` files. Those files also hold the rules that `CLAUDE.md` repeats. The skill's Pack Index names each trigger. The rules join steps that need no output between them into one response, such as a phase skill load and its `open` command.
 
 `build-log-phase.mjs line` and the `prose-on-write.mjs` hook run the prose rules before any commit.
 
-The `loop-continue.mjs` Stop hook blocks a stop while a roadmap row is open, unless the reply is `Blocked:` or `Question:` or a subagent wait.
+The `loop-continue.mjs` Stop hook blocks a stop while a roadmap row is open, unless the reply is `Blocked:` or `Question:` or a subagent wait. `check-reply-prefix.mjs` warns when a message of the turn lacks the local time (ADR-0076).
 
 The files in `plan/` and `docs/` carry all run state. The agent commits every artifact at each context bookend and never asks the human to clear context. After a host compaction or a human `/clear`, resume detection continues from the files.
 
