@@ -82,6 +82,7 @@
 | [ADR-0074](adr/0074-p0-fresh-facts.md) | The P0 draft takes the comparison runs and the P0 target from `plan/token-baseline.md` | accepted |
 | [ADR-0075](adr/0075-meter-synthetic-records.md) | The token meter skips the zero-token records that the harness writes | accepted |
 | [ADR-0076](adr/0076-message-times.md) | The Stop hook checks the time on every message of a turn, in a run and between runs | accepted |
+| [ADR-0077](adr/0077-progress-watch.md) | One script prints each progress event of a feature once, and the orchestrator relays it for a background run | accepted |
 
 ## Status key
 
