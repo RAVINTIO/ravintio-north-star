@@ -4,7 +4,7 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-28T06:04:26Z
+**Achieved:** 2026-12-29T02:10:06Z
 **North star:** `plan/north-star.md`
 
 ## Summary
@@ -12,6 +12,8 @@ summary: "What the agent built towards the north star, and what remains open."
 The human extended the goal on 2026-12-12. Rows 42 and 43 cut the loop tail and the stale P0 facts. Rows 44 and 46 measured the small run twice, and row 45 fixed the meter between them.
 
 On 2026-12-28, the human asked for all backlog entries. Row 47 checks the time on every message, and row 48 adds the progress watch. Neither row has a re-measure.
+
+On 2026-12-29, the human asked for git to ignore every harness copy. Row 49 adds the list, with the approach of the `zero` and `framework` packs.
 
 The results of row 46:
 
@@ -73,6 +75,7 @@ The results of row 46:
 | 46 | 0000096-remeasure-run-15 | Fifteenth re-measure run | [#61](https://github.com/RAVINTIO/ravintio-north-star/pull/61) | 0.47.0 |
 | 47 | 0000100-message-times | Message times | [#63](https://github.com/RAVINTIO/ravintio-north-star/pull/63) | 0.48.0 |
 | 48 | 0000101-progress-watch | Progress watch | [#64](https://github.com/RAVINTIO/ravintio-north-star/pull/64) | 0.49.0 |
+| 49 | 0000102-ignore-harness-copies | Ignore harness copies | [#66](https://github.com/RAVINTIO/ravintio-north-star/pull/66) | 0.50.0 |
 
 ## Measurements
 
@@ -162,6 +165,7 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 | ADR-0075 | Meter synthetic records | agent |
 | ADR-0076 | Message times | agent |
 | ADR-0077 | Progress watch | agent |
+| ADR-0078 | Ignore harness copies | agent |
 
 ## Stops
 
@@ -184,3 +188,5 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 - Row 41 held an empty PR cell in place of `-`, so `post-squash.mjs` refused once. The agent fixed the cell and ran the script again.
 - Rows 47 and 48 came from a chat request. The agent wrote the goal lines and set the status to `active`.
 - Row 48 limits the watch to background runs, although the backlog entry asks for one with each feature (ADR-0077).
+- Row 49 came from a chat request. The agent wrote the goal line and set the status to `active`.
+- Row 49 held an empty PR cell, so `post-squash.mjs` refused once, as in row 41.
