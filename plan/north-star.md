@@ -60,7 +60,7 @@ Then close the two open backlog entries:
 - Put the local time at the start of every message, and warn on a miss. This covers mid-turn messages and replies between runs (backlog 0000099).
 - Ship a script that prints one line per phase change, pull request change, push, and check result of a feature. Have the orchestrator relay each line (backlog 0000097).
 
-Then keep the harness copies out of git. Setup ignores `.claude/` and `CLAUDE.md` in a repo that has its own `.gitignore`, because `ravintio-north-star/` already holds their source. `.claudeignore` stays tracked.
+Then keep every harness copy out of git, because `ravintio-north-star/` already holds the source. Follow the approach of the `zero` and `framework` packs: list the harness folders and boot files in `.gitignore`. `.claudeignore` stays tracked.
 
 ## Limits
 
