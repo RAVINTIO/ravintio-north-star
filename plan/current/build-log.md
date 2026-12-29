@@ -35,3 +35,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 305 passed, 0 failed, 2 skipped (2026-12-29T02:05:31Z)
+- Scope: the human asked to follow zero and framework, so the setup change is out (2026-12-29T02:05:32Z)
+- Design confirmed: agent (2026-12-29T02:05:32Z)
