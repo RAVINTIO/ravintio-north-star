@@ -2,7 +2,7 @@
 
 **Feature:** Ignore harness copies
 **Version:** 0.50.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#66](https://github.com/RAVINTIO/ravintio-north-star/pull/66). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
