@@ -73,3 +73,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U1 (2026-12-29T02:06:00Z)
 - GREEN: U1 (2026-12-29T02:06:03Z)
 - Done: U1 (code, inline, none, 2026-12-29T02:06:04Z)
+- U2: living docs updated (2026-12-29T02:06:06Z)
+- Tests run: REQ-001: housekeeping 10 passed, consumer-suite 2 passed (2026-12-29T02:06:35Z)
+- Tests run: full suite: 310 passed, 0 failed (2026-12-29T02:06:35Z)

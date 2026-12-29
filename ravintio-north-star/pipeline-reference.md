@@ -359,6 +359,8 @@ Commit `plan/current/` artifacts throughout the pipeline run, not only at ship. 
 
 The setup script generates optional paths from sources in `ravintio-north-star/`. You can safely `.gitignore` them and instruct contributors to run `setup.sh` after cloning. This keeps the repo lean. Alternatively, commit them so contributors get the files without running setup. Both approaches work.
 
+The pack `.gitignore` lists the folders and boot files of each common harness. Setup copies that file into a repo that has no `.gitignore`. If your repo already has one, setup leaves the harness lines out, so copy them from `ravintio-north-star/.gitignore`. To share a listed file of your own, add a negation rule, such as `!AGENTS.md`.
+
 `ravintio-overrides/` is never optional. It contains your customisations and must be committed to be shared.
 
 ---

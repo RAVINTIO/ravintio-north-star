@@ -1,7 +1,7 @@
 ---
 title: "ADR 0078: Ignore harness copies"
 summary: "The repo and pack .gitignore list every harness folder and boot file, and setup leaves an existing .gitignore alone."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
