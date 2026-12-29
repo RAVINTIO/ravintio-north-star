@@ -53,7 +53,7 @@
 - A repo with no `.gitignore` shares its own `AGENTS.md`. Likelihood: low. Impact: low. The doc names the negation rule that keeps the file.
 
 ## Dependencies
-- Upstream: the `.gitignore` of the `framework` pack, and ADR-0360 of the `zero` pack.
+- Upstream: the `.gitignore` of the `framework` pack, and decision 0360 of the `zero` pack.
 - Downstream: none.
 - Approved dependencies: none.
 

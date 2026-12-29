@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-29T02:03:49Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-29T02:05:34Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `105` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -38,3 +38,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline: clean clone, 305 passed, 0 failed, 2 skipped (2026-12-29T02:05:31Z)
 - Scope: the human asked to follow zero and framework, so the setup change is out (2026-12-29T02:05:32Z)
 - Design confirmed: agent (2026-12-29T02:05:32Z)
+- Complete: P0 (2026-12-29T02:05:34Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-29T02:05:34Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |

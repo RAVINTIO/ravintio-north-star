@@ -27,7 +27,7 @@ summary: "Raw discovery-pass findings: what the orchestrator knew before coachin
 - The `framework` pack lists 11 harness paths. The `zero` pack lists the two Claude Code paths.
 - Both packs track `.claudeignore` and `plan/state/`.
 - If a repo has its own `.gitignore`, neither pack adds a harness line to it.
-- ADR-0360 of `zero` rejected those lines, because they would ignore files that a repo tracks.
+- Decision 0360 of `zero` rejected those lines, because they would ignore files that a repo tracks.
 - The `zero` setup for Codex writes `.codex/`, which the `framework` list lacks.
 - Constraining ADRs: ADR-0018 sets the run-file lines that setup adds.
 - Repo instructions (`ravintio-overrides/instructions/`): none.
