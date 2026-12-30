@@ -16,6 +16,10 @@ The human queues goals as bullets under `## Next goals`. The loop starts each on
 
 - **`north star missing`:** ask one question, then wait. `hh:mm Supervise: Question: Write the north star for this repo: the goal, any limits, and the quality bar.` Write the answer to `plan/north-star.md` from the template, and commit it.
 
+## Next goal
+
+`goal-next.mjs` moved a queued goal into the goal and printed it. Add its bundle rows to the roadmap, commit both files on the next branch, and go back to Step 3. Write no report between goals.
+
 ## Loop end after a re-measure row
 
 If the last shipped row is a re-measure, draft the records in one call after the merge record. Run `node ravintio-north-star/scripts/remeasure-draft.mjs {feature-id} --pr {n} --body {file}` (ADR-0073). Keep `{file}` in the scratchpad.

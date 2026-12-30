@@ -84,3 +84,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U4 (2026-12-30T19:59:15Z)
 - Done: U4 (code, inline, none, 2026-12-30T19:59:15Z)
 - U5: living docs updated (2026-12-30T19:59:16Z)
+- Rework: REQ-001 (U1): the loop skill passed its size cap. The next-goal steps moved to north-star-files.md (2026-12-30T20:00:12Z)
