@@ -4,7 +4,7 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-29T02:10:06Z
+**Achieved:** 2026-12-30T20:02:53Z
 **North star:** `plan/north-star.md`
 
 ## Summary
@@ -14,6 +14,8 @@ The human extended the goal on 2026-12-12. Rows 42 and 43 cut the loop tail and 
 On 2026-12-28, the human asked for all backlog entries. Row 47 checks the time on every message, and row 48 adds the progress watch. Neither row has a re-measure.
 
 On 2026-12-29, the human asked for git to ignore every harness copy. Row 49 adds the list, with the approach of the `zero` and `framework` packs.
+
+On 2026-12-30, the human asked for faster builds. Row 50 adds bundles, a goal queue, leaner records, and a lead-time script. It took 6 minutes from start to merge. No product repo has used the new rules yet.
 
 The results of row 46:
 
@@ -76,6 +78,7 @@ The results of row 46:
 | 47 | 0000100-message-times | Message times | [#63](https://github.com/RAVINTIO/ravintio-north-star/pull/63) | 0.48.0 |
 | 48 | 0000101-progress-watch | Progress watch | [#64](https://github.com/RAVINTIO/ravintio-north-star/pull/64) | 0.49.0 |
 | 49 | 0000102-ignore-harness-copies | Ignore harness copies | [#66](https://github.com/RAVINTIO/ravintio-north-star/pull/66) | 0.50.0 |
+| 50 | 0000103-build-faster | Build faster | [#68](https://github.com/RAVINTIO/ravintio-north-star/pull/68) | 0.51.0 |
 
 ## Measurements
 
@@ -166,6 +169,7 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 | ADR-0076 | Message times | agent |
 | ADR-0077 | Progress watch | agent |
 | ADR-0078 | Ignore harness copies | agent |
+| ADR-0079 | Build faster | agent |
 
 ## Stops
 
@@ -177,7 +181,8 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 
 ## Open items
 
-- None. Row 47 closed backlog 0000099, and row 48 closed backlog 0000097.
+- Backlog 0000104: `merge-guard` blocks read-only commands. The goal asked for this fix, and the agent left it to the human.
+- Row 47 closed backlog 0000099, and row 48 closed backlog 0000097.
 
 ## Departures
 
@@ -190,3 +195,5 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 - Row 48 limits the watch to background runs, although the backlog entry asks for one with each feature (ADR-0077).
 - Row 49 came from a chat request. The agent wrote the goal line and set the status to `active`.
 - Row 49 held an empty PR cell, so `post-squash.mjs` refused once, as in row 41.
+- Row 50 came from a chat request. The agent wrote the goal and set the status to `active`.
+- Row 50 built its units inline, although its plan put them in one parallel batch.
