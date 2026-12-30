@@ -61,9 +61,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-30T19:57:24Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-30T20:00:53Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `209` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -85,3 +85,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U4 (code, inline, none, 2026-12-30T19:59:15Z)
 - U5: living docs updated (2026-12-30T19:59:16Z)
 - Rework: REQ-001 (U1): the loop skill passed its size cap. The next-goal steps moved to north-star-files.md (2026-12-30T20:00:12Z)
+- Tests run: REQ-001 to REQ-004: build-speed.test.mjs 10 passed (2026-12-30T20:00:52Z)
+- Tests run: full suite: 318 passed, 0 failed, 2 skipped (2026-12-30T20:00:52Z)
+- Departure: the plan put U1 to U4 in one batch. The lead built them inline, because each one is a small edit (2026-12-30T20:00:52Z)
+- Complete: P2 (2026-12-30T20:00:53Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-30T20:00:53Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
