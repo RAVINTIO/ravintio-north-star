@@ -35,3 +35,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 308 passed, 0 failed, 2 skipped (2026-12-30T19:57:19Z)
+- Track: light, because the bundle adds no component and changes no schema (2026-12-30T19:57:19Z)
+- merge-guard stays unchanged in this run. The agent does not loosen a guard on its own actions, so backlog 0000104 holds the fix (2026-12-30T19:57:20Z)
