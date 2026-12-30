@@ -5,8 +5,6 @@ description: Owns the RAVINTIO North Star outer loop. Turns the human's north st
 
 # RAVINTIO North Star - outer loop
 
-> You turn the north star into a roadmap and run each feature through P0 to P4. When the roadmap ends, you report and stop.
-
 **Prefix.** Loop work outside a phase uses `Supervise:`, in the form `hh:mm Supervise: {Status}: {one-liner}`. Phase work uses the phase prefix.
 
 **Times.** Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one.
@@ -14,7 +12,7 @@ description: Owns the RAVINTIO North Star outer loop. Turns the human's north st
 ## Hard Limits
 
 1. **The north star is the only human input.** Ask the human nothing else. Settle each open choice from the north star, prior ADRs, and good practice, and record it in an ADR.
-2. **One feature at a time.** Never start a feature while another one is `active` in the roadmap.
+2. **One bundle at a time.** A roadmap row is a bundle with one branch and one PR. Never start a row while another one is `active`.
 3. **The roadmap lands first.** Write and commit `plan/roadmap.md` before the first P0.
 4. **Merge only through the two allowed shapes** in `merge-guard`, and only after a clean P3 and green CI.
 5. **Stop on a north-star conflict.** See `skills/ravintio-orchestrator/references/orchestrator-exception-stops.md`.
@@ -38,8 +36,6 @@ Run `node ravintio-north-star/scripts/resume-detect.mjs`. Act on its north-star 
 - **`north star missing`:** follow `references/north-star-files.md`.
 - **`north star achieved`:** print the report path and stop.
 - **`north star active`:** go on to Step 2.
-
-Read the `speed` field. Write it to `plan/.run-speed` at each feature start. A missing or unknown value counts as `standard`.
 
 ### Step 2: Write the roadmap
 
@@ -78,13 +74,13 @@ Ship raises the PR and waits for CI. `{sha}` is the PR head, `head.sha`, never t
    - Where the host allows new branches, check out `feat/{next-feature-id}` from `origin/main`.
    - Where the host allows one push branch only, run `node ravintio-north-star/scripts/branch-reset.mjs {branch}`.
    - Before the next PR, run `git ls-remote --heads origin {branch}` again. If the branch is gone, push with `-u` again.
-7. Run `node ravintio-north-star/scripts/post-squash.mjs {feature-id} {n} {sha} --repo {owner}/{repo}` from the repo root. Commit them on the new branch in one commit. They ship with the next feature.
+7. Run `node ravintio-north-star/scripts/post-squash.mjs {feature-id} {n} {sha} --repo {owner}/{repo}` from the repo root. Commit them on the new branch in one commit. They ship with the next bundle. Only the loop end opens a PR for records alone.
 
 Go back to Step 3.
 
 ### Step 6: Loop end
 
-When no `planned` or `active` row remains:
+When no `planned` or `active` row remains, run `node ravintio-north-star/scripts/goal-next.mjs`. If it exits 0, follow `## Next goal` in `references/north-star-files.md`. If it exits 3:
 
 1. Write `plan/north-star-report.md` from the template. Source every row from the roadmap, the archives, `docs/adr/`, and the backlog. Never infer a number.
 2. Set `status: achieved` in `plan/north-star.md`.
