@@ -73,6 +73,10 @@ Then cut the hours from a goal to working software. The human set this on 2026-1
 - Measure the hours from goal to merge.
 - Stop `merge-guard` from blocking read-only commands.
 
+## Next goals
+
+None.
+
 ## Limits
 
 None.

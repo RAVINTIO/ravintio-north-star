@@ -14,7 +14,7 @@ description: Owns the RAVINTIO North Star outer loop. Turns the human's north st
 ## Hard Limits
 
 1. **The north star is the only human input.** Ask the human nothing else. Settle each open choice from the north star, prior ADRs, and good practice, and record it in an ADR.
-2. **One feature at a time.** Never start a feature while another one is `active` in the roadmap.
+2. **One bundle at a time.** A roadmap row is a bundle: about four features, or up to ten small fixes. It has one id, branch, log, and PR. Never start a row while another one is `active`.
 3. **The roadmap lands first.** Write and commit `plan/roadmap.md` before the first P0.
 4. **Merge only through the two allowed shapes** in `merge-guard`, and only after a clean P3 and green CI.
 5. **Stop on a north-star conflict.** See `skills/ravintio-orchestrator/references/orchestrator-exception-stops.md`.
@@ -78,13 +78,13 @@ Ship raises the PR and waits for CI. `{sha}` is the PR head, `head.sha`, never t
    - Where the host allows new branches, check out `feat/{next-feature-id}` from `origin/main`.
    - Where the host allows one push branch only, run `node ravintio-north-star/scripts/branch-reset.mjs {branch}`.
    - Before the next PR, run `git ls-remote --heads origin {branch}` again. If the branch is gone, push with `-u` again.
-7. Run `node ravintio-north-star/scripts/post-squash.mjs {feature-id} {n} {sha} --repo {owner}/{repo}` from the repo root. Commit them on the new branch in one commit. They ship with the next feature.
+7. Run `node ravintio-north-star/scripts/post-squash.mjs {feature-id} {n} {sha} --repo {owner}/{repo}` from the repo root. Commit them on the new branch in one commit. They ship with the next bundle. Never open a PR for records alone, except at the loop end.
 
 Go back to Step 3.
 
 ### Step 6: Loop end
 
-When no `planned` or `active` row remains:
+When no `planned` or `active` row remains, run `node ravintio-north-star/scripts/goal-next.mjs`. If it exits 0, add bundle rows for the goal it prints, commit both files on the next branch, and go back to Step 3. Write no report between goals. If it exits 3, the queue is empty:
 
 1. Write `plan/north-star-report.md` from the template. Source every row from the roadmap, the archives, `docs/adr/`, and the backlog. Never infer a number.
 2. Set `status: achieved` in `plan/north-star.md`.

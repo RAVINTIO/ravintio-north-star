@@ -1,7 +1,7 @@
 ---
 title: "ADR 0079: Build faster"
 summary: "A roadmap row holds a bundle, goals queue, light runs write fewer records, and a script measures lead time."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

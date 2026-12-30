@@ -71,3 +71,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Design confirmed: agent (2026-12-30T19:57:51Z)
+- RED: U1 (2026-12-30T19:57:52Z)
+- RED: U2 (2026-12-30T19:57:54Z)
+- RED: U3 (2026-12-30T19:57:56Z)
+- RED: U4 (2026-12-30T19:57:58Z)
+- GREEN: U1 (2026-12-30T19:59:11Z)
+- Done: U1 (content, inline, none, 2026-12-30T19:59:11Z)
+- GREEN: U2 (2026-12-30T19:59:12Z)
+- Done: U2 (code, inline, none, 2026-12-30T19:59:12Z)
+- GREEN: U3 (2026-12-30T19:59:14Z)
+- Done: U3 (code, inline, none, 2026-12-30T19:59:14Z)
+- GREEN: U4 (2026-12-30T19:59:15Z)
+- Done: U4 (code, inline, none, 2026-12-30T19:59:15Z)
+- U5: living docs updated (2026-12-30T19:59:16Z)

@@ -10,7 +10,9 @@
 | `plan/roadmap.md` | this skill | Ordered features and their status. Template: `ravintio-north-star/templates/roadmap.template.md` |
 | `plan/north-star-report.md` | this skill | The final report. Template: `ravintio-north-star/templates/north-star-report.template.md` |
 
-The agent may update `status` in `plan/north-star.md` and nothing else in that file.
+The agent may update `status` in `plan/north-star.md`, and `goal-next.mjs` may move a queued goal. When the human states a goal or a limit in chat, the agent writes it there. The agent changes nothing else in that file.
+
+The human queues goals as bullets under `## Next goals`. The loop starts each one without a stop.
 
 - **`north star missing`:** ask one question, then wait. `hh:mm Supervise: Question: Write the north star for this repo: the goal, any limits, and the quality bar.` Write the answer to `plan/north-star.md` from the template, and commit it.
 

@@ -35,7 +35,7 @@ exceptions:
   - "Does not generate application code. That is the implement phase's job in consumer projects."
   - "Supports Claude Code only."
   - "Has no run modes and no human gates. The north star is the only routine human input."
-  - "Runs one feature at a time. It has no parallel feature runs and no background driver."
+  - "Runs one bundle of features at a time, on one branch. It uses no worktrees and no background driver."
   - "Does not clear or compact its own context, and never asks the human to clear it. It commits every artifact at each context bookend."
 
 stack:
