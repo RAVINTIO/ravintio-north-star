@@ -1,7 +1,7 @@
 ---
 title: "North Star"
-status: "achieved"
-speed: "standard"
+status: "active"
+speed: "fast"
 ---
 # North Star
 
@@ -61,6 +61,17 @@ Then close the two open backlog entries:
 - Ship a script that prints one line per phase change, pull request change, push, and check result of a feature. Have the orchestrator relay each line (backlog 0000097).
 
 Then keep every harness copy out of git, because `ravintio-north-star/` already holds the source. Follow the approach of the `zero` and `framework` packs: list the harness folders and boot files in `.gitignore`. `.claudeignore` stays tracked.
+
+Then cut the hours from a goal to working software. The human set this on 2026-12-30, after the logs of nine projects showed that the process costs more time than the coding. Token use no longer limits a run. Ship these as one bundle:
+
+- Build about four features on one branch, with one PR and one set of records. Group small fixes in tens.
+- Run parallel subagents on that branch, each with its own files, and one lead that commits. Use no worktrees.
+- Keep PR checks to the essentials. Run mutation and soak tests nightly.
+- Never wait on a routine choice. Log a record-keeping fault and carry on.
+- Queue several goals, so the loop starts the next one itself.
+- Shrink the records of a run.
+- Measure the hours from goal to merge.
+- Stop `merge-guard` from blocking read-only commands.
 
 ## Limits
 
