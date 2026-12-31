@@ -36,3 +36,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: clean clone, 379 passed, 0 failed, 2 skipped (2026-12-31T06:53:23Z)
+- Design confirmed: agent (2026-12-31T06:53:41Z)
+- Track: light, because the bundle adds no component, no schema change, and no change to access rules (2026-12-31T06:53:42Z)
+- P0 exchange (guard): Q: where does the wider tripwire go? / A: into the proposal of backlog 0000104, and the live hook stays unchanged (source: north star, ADR-0080) (2026-12-31T06:53:42Z)
+- P0 exchange (email): Q: does the run start refuse an email that GitHub may reject? / A: no, it warns, because the script cannot read the privacy setting of the account (source: good practice) (2026-12-31T06:53:42Z)
+- Backlog pickup: 0000106 and 0000109 pulled in. 0000104 stays open until the human applies its patch (2026-12-31T06:53:43Z)
+- Run speed: fast (2026-12-31T06:53:43Z)
