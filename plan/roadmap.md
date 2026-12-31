@@ -70,7 +70,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 56 | 0000114-language-standards | Language standards | The 30 placeholder files across 15 languages hold standards from official documentation | shipped | [#75](https://github.com/RAVINTIO/ravintio-north-star/pull/75) |
 | 57 | 0000115-remeasure-run-16 | Sixteenth re-measure run | The same small run after `/clear`, after rows 52 to 56 | shipped | [#76](https://github.com/RAVINTIO/ravintio-north-star/pull/76) |
 | 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | A repeat of row 57 after `/clear`, so the pair shows the spread | shipped | [#77](https://github.com/RAVINTIO/ravintio-north-star/pull/77) |
-| 59 | 0000117-no-clear-wait | No wait for `/clear` | A re-measure row starts in the same session, and its record notes how the session began | planned | - |
+| 59 | 0000117-no-clear-wait | No wait for `/clear` | A re-measure row starts in the same session, and its record notes how the session began | active | - |
 
 ## Change log
 
@@ -212,3 +212,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-31T11:11:44Z: 0000116-remeasure-run-17 set to active (first planned row).
 - 2026-12-31T11:16:43Z: 0000116-remeasure-run-17 set to shipped (PR 77 squashed into main).
 - 2026-12-31T20:27:49Z: row 59 added (the human approved the goal in chat).
+- 2026-12-31T20:27:51Z: 0000117-no-clear-wait set to active (first planned row).
