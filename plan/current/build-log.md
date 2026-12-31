@@ -119,14 +119,50 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T06:38:41Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-31T06:41:16Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `155` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- In progress: P3 docs edit pass (2026-12-31T06:39:58Z)
+- P3 docs edit pass: 1 cycle, final prose-check.mjs exit code 0 (2026-12-31T06:41:14Z)
+- Done: P3 docs edit pass (2026-12-31T06:41:14Z)
+- Complete: P3 (2026-12-31T06:41:16Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T06:41:16Z` |
+| End | `2026-12-31T06:41:19Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- In progress: P3 docs edit pass (2026-12-31T06:39:58Z)
-- P3 docs edit pass: 1 cycle, final prose-check.mjs exit code 0 (2026-12-31T06:41:14Z)
+- Self-corrections: 4 (2026-12-31T06:41:19Z)
+- Complete: P4 (2026-12-31T06:41:19Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `14` |
+| Total wall clock (s) | `888` |
+| Total agents spawned | `5` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `5` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `4` |
+| Phases skipped | `none` |
