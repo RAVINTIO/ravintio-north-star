@@ -49,6 +49,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T06:54:15Z` |
+| End | `2026-12-31T06:54:26Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `11` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2026-12-31T06:54:26Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T06:54:26Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -58,3 +74,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-31T06:55:15Z)
+- RED: U2 (2026-12-31T06:55:16Z)
+- RED: U3 (2026-12-31T06:55:18Z)
+- RED: U4 (2026-12-31T06:55:25Z)
+- GREEN: U1 (2026-12-31T06:57:35Z)
+- Done: U1 (code, inline, none, 2026-12-31T06:57:36Z)
+- Tests run: REQ-001: merge-guard-reads.test.mjs 212 passed and merge-guard.test.mjs 32 passed, on a patched scratch clone (2026-12-31T06:57:36Z)
+- GREEN: U2 (2026-12-31T06:57:36Z)
+- Done: U2 (code, inline, none, 2026-12-31T06:57:37Z)
+- Tests run: REQ-002: build-speed.test.mjs 13 passed, north-star-update.test.mjs 14 passed (2026-12-31T06:57:37Z)
+- GREEN: U3 (2026-12-31T06:57:37Z)
+- Done: U3 (code, inline, none, 2026-12-31T06:57:38Z)
+- Tests run: REQ-003: post-squash.test.mjs 5 passed (2026-12-31T06:57:38Z)
+- GREEN: U4 (2026-12-31T06:57:38Z)
+- Done: U4 (code, inline, none, 2026-12-31T06:57:39Z)
+- Tests run: REQ-004: run-scripts.test.mjs 17 passed (2026-12-31T06:57:39Z)
+- The agent built all four units inline, because each one changes one or two small files. The fast batch of subagents did not run (2026-12-31T06:57:39Z)
+- Rework: REQ-001 (U1): the first word scan tripped on a git log option that ends in pr. The scan now needs pr as a whole word (2026-12-31T06:57:39Z)
