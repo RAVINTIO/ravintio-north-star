@@ -85,3 +85,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-31T07:09:02Z)
 - Done: U3 (code, inline, none, 2026-12-31T07:09:09Z)
 - Tests run: REQ-004: remeasure-draft.test.mjs 7 passed, ship-draft.test.mjs 12 passed (2026-12-31T07:09:09Z)
+- GREEN: U4 (docs, 2026-12-31T07:09:26Z)
+- Done: U4 (docs, inline, none, 2026-12-31T07:09:26Z)
+- Rework: REQ-001 (U4): the architecture overview passed its word limit by 3 words. The new GREEN check caught it (2026-12-31T07:09:27Z)
