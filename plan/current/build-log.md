@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T06:26:31Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-31T06:29:19Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `168` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -41,3 +41,41 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (update): Q: when does a new update step first run? / A: in the install path, because the old lifecycle script runs the copy (source: setup.sh) (2026-12-31T06:28:39Z)
 - P0 exchange (records): Q: where do the records of the last merge go? / A: the report ships in the feature PR, and post-squash.mjs runs at the start of the next bundle (source: north star) (2026-12-31T06:28:39Z)
 - Run speed: fast (2026-12-31T06:28:40Z)
+- Complete: P0 (2026-12-31T06:29:19Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T06:29:19Z` |
+| End | `2026-12-31T06:29:42Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `23` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2026-12-31T06:29:42Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T06:29:42Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- In progress: U1 (2026-12-31T06:29:42Z)
+- In progress: U2 (2026-12-31T06:29:42Z)
+- In progress: U3 (2026-12-31T06:29:43Z)
+- In progress: U4 (2026-12-31T06:29:43Z)
+- In progress: U5 (2026-12-31T06:29:43Z)
+- U1, U2, U4, and U5 go to four parallel subagents on the primary tier. The lead builds U3 inline (2026-12-31T06:29:44Z)
