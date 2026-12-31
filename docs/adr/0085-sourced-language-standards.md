@@ -21,7 +21,7 @@ version: "0.1.0"
 
 1. Each new file ends with a `## Sources` list of official pages and the date of the check.
 2. Official means the language, the framework, or the library's own site or repository. A blog or a ranking site does not count.
-3. An `Avoid` cell names a library only when a source shows it as deprecated, archived, or replaced. Otherwise it reads `N/A`.
+3. An `Avoid` cell names a library only when a source shows it as deprecated, archived, or replaced, or advises against it. Otherwise it reads `N/A`.
 4. The files name no exact version. `_version-policy.md` already asks for the latest stable release.
 5. A second reader checks sampled claims against the cited pages.
 
