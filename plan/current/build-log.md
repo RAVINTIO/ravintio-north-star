@@ -79,3 +79,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: U4 (2026-12-31T06:29:43Z)
 - In progress: U5 (2026-12-31T06:29:43Z)
 - U1, U2, U4, and U5 go to four parallel subagents on the primary tier. The lead builds U3 inline (2026-12-31T06:29:44Z)
+- RED: U3 (2026-12-31T06:31:38Z)
+- GREEN: U3 (2026-12-31T06:32:31Z)
+- Done: U3 (code, inline, none, 2026-12-31T06:32:31Z)
+- Rework: REQ-003 (U3): the skill bodies passed their size cap. The detail moved to north-star-files.md (2026-12-31T06:32:32Z)
+- Tests run: REQ-003: feature-pr-records.test.mjs and 11 affected files passed (2026-12-31T06:32:32Z)

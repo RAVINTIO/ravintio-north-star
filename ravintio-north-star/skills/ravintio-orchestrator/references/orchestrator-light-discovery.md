@@ -100,6 +100,6 @@ A light run follows this section from P1 to P4 in place of the four phase skills
 4. Run `version-files.mjs set {version}` and `version-files.mjs check`, then commit.
 5. Set each ADR of the run to `accepted`, and add its row to `docs/decisions-index.md`.
 6. Run `node ravintio-north-star/scripts/run-archive.mjs {feature-id}`. Commit the paths it prints, each as a literal.
-7. Check that `git ls-files -ci --exclude-standard` prints nothing.
+7. Check that `git ls-files -ci --exclude-standard` prints nothing. For the last bundle on the roadmap, do `ravintio-north-star` Step 6 now.
 8. Push. Run `ship-draft.mjs {feature-id} --pr {file} --title {summary}`, then `gh api repos/{owner}/{repo}/pulls --input {file}` on its own. Keep the PR number and `head.sha`.
 9. Wait and merge as `ravintio-north-star` Step 5 sets. Its `ci-wait.mjs checks` call runs in the foreground.

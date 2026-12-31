@@ -43,7 +43,7 @@ Skip this step if `plan/roadmap.md` exists. Otherwise follow `references/north-s
 
 ### Step 3: Pick the next feature
 
-1. Read `plan/roadmap.md` again. The human may have changed it.
+1. Read `plan/roadmap.md` again. The human may have changed it. Then follow `## Before the next bundle` in `references/north-star-files.md`.
 2. If a row is `active`, resume it. Hand it to the orchestrator's resume detection.
 3. Otherwise take the first `planned` row. If none remains, go to Step 6.
 4. Before the start, check the row against the north star's Limits. If it breaks one, take the north-star conflict stop.
@@ -74,16 +74,16 @@ Ship raises the PR and waits for CI. `{sha}` is the PR head, `head.sha`, never t
    - Where the host allows new branches, check out `feat/{next-feature-id}` from `origin/main`.
    - Where the host allows one push branch only, run `node ravintio-north-star/scripts/branch-reset.mjs {branch}`.
    - Before the next PR, run `git ls-remote --heads origin {branch}` again. If the branch is gone, push with `-u` again.
-7. Run `node ravintio-north-star/scripts/post-squash.mjs {feature-id} {n} {sha} --repo {owner}/{repo}` from the repo root. Commit them on the new branch in one commit. They ship with the next bundle. Only the loop end opens a PR for records alone.
+7. Run `node ravintio-north-star/scripts/post-squash.mjs {feature-id} {n} {sha} --repo {owner}/{repo}` from the repo root. Commit them on the new branch in one commit. <!-- rule: ns-no-records-pr --> They ship with the next bundle, never in a PR of their own.
 
 Go back to Step 3.
 
 ### Step 6: Loop end
 
-When no `planned` or `active` row remains, run `node ravintio-north-star/scripts/goal-next.mjs`. If it exits 0, follow `## Next goal` in `references/north-star-files.md`. If it exits 3:
+When no `planned` or `active` row remains beside the current one, do this in its P4, after the archive and before the push. Run `node ravintio-north-star/scripts/goal-next.mjs`. If it exits 0, follow `## Next goal` in `references/north-star-files.md`. If it exits 3:
 
 1. Write `plan/north-star-report.md` from the template. Source every row from the roadmap, the archives, `docs/adr/`, and the backlog. Never infer a number.
 2. Set `status: achieved` in `plan/north-star.md`.
-3. Commit both, raise a PR, and merge it as in Step 5.
-4. Write the downloadable report from `ravintio-north-star/templates/north-star-review-report.template.md`. Source each number as the template says. Save it in the scratchpad as `north-star-{goal-slug}-report.md`, lowercase and hyphenated. Offer it to the human as a download. `plan/north-star-report.md` stays the repo record.
+3. Commit both, then go on with P4.
+4. After the merge, follow `## Downloadable report` in `references/north-star-files.md`.
 5. Print `hh:mm Supervise: Complete: north star achieved. Report: plan/north-star-report.md` and stop.
