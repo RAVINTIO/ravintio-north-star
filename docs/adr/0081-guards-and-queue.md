@@ -1,6 +1,6 @@
 ---
 title: "ADR 0081: Guards and goal queue"
-summary: "The merge-guard proposal reads joined text, the goal move shares one outline, and the run start warns about the commit email."
+summary: "The merge-guard proposal also reads text without quotes or backslashes. The goal move shares one outline, and the run start warns about the commit email."
 status: "proposed"
 component: "ravintio-north-star"
 version: "0.1.0"
