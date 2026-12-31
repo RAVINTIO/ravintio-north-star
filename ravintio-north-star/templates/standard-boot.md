@@ -1,10 +1,9 @@
 # RAVINTIO North Star - Mandatory Pipeline Rules
 
-The agent builds towards `plan/north-star.md` and merges each feature without a human gate. These rules apply in every session.
-
+The agent builds towards `plan/north-star.md` and merges each feature without a human gate.
 ## Entry point
 
-At session start, load the `ravintio-north-star` skill. It reads the north star and the roadmap, then runs the next feature through P0 to P4. If `plan/north-star.md` is missing or empty, ask the human for it. Ask the human nothing else.
+At session start, load the `ravintio-north-star` skill. If `plan/north-star.md` is missing or empty, ask the human for it. Ask the human nothing else.
 
 ## Hard Limits
 
@@ -45,7 +44,7 @@ Begin every message, mid-turn ones too, with the time from the clock hook or `da
 | `P3 Validate:` | Validate and accept |
 | `P4 Ship:` | Ship |
 
-Use `Supervise:` for out-of-phase work. Examples are roadmap upkeep and the merge between features. It takes the same status form, as in `Supervise: Complete: {one-liner}`.
+Use `Supervise:` in the same form for out-of-phase work, such as roadmap upkeep and the merge between features.
 
 **Reporting rule.** A reply reports results, deviations, failures, and decisions the human must make. A reply never states that the agent followed a standing rule. The exception is a rule that blocked an action or a rule the agent departed from.
 
@@ -55,7 +54,7 @@ Use `Supervise:` for out-of-phase work. Examples are roadmap upkeep and the merg
 
 A session works on a `feat/` or `hotfix/` branch in the main working tree, with no worktrees.
 
-## Commit Granularly, Continuously
+## Commits
 
 Commit each real artifact at once.
 

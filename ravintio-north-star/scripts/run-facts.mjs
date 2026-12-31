@@ -60,10 +60,13 @@ export function roadmapRow(root, fid) {
   return cells && cells.length > 3 ? { order: cells[1], title: cells[3], outcome: cells[4] || null } : null;
 }
 
+// A planned path that starts with a pack folder resolves under the pack.
+export const packPath = (path) => (/^(scripts|skills|standards|templates|hooks|tests)\//.test(path) ? `ravintio-north-star/${path}` : path);
+
 // The newest origin/main commit of a file, or null for an unknown path or a missing git
-// (0000111, ADR-0082). A path that starts with a pack folder resolves under the pack.
+// (0000111, ADR-0082).
 export function branchCommit(root, path) {
-  const full = /^(scripts|skills|standards|templates|hooks|tests)\//.test(path) ? `ravintio-north-star/${path}` : path;
+  const full = packPath(path);
   const r = spawnSync('git', ['log', '-1', '--format=%h', 'origin/main', '--', full], { cwd: root, encoding: 'utf8' });
   return r.status === 0 ? r.stdout.trim() || null : null;
 }

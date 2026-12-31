@@ -4,9 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { PACK } from "./helpers.mjs";
-
-const BODY_CAP = 62100;
-const BOOT_CAP = 4100;
+import { BODY_CAP, BOOT_CAP } from "../scripts/size-caps.mjs";
 
 test("req-001-body-trim: the skill bodies stay under the cap", () => {
   const dir = join(PACK, "skills");

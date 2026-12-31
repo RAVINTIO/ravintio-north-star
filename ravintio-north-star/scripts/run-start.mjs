@@ -13,6 +13,7 @@
 //   7. Prints the baseline command from baseline-command.mjs and the paths to commit.
 //   8. Prints the P0 facts: version, last archive, backlog, skills inbox, and any like run (ADR-0062).
 //   9. Warns when GitHub may reject the commit email. It never prints the address (ADR-0081).
+//  10. Prints a "Size:" line for each capped text with less than 5% room (0000112, ADR-0083).
 //
 // The script never runs a git write. RAVINTIO_MARK_CLOCK replaces the clock for tests.
 // A refusal exits 2 with one stderr line and changes no file.
@@ -22,6 +23,7 @@ import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { archivesByStart } from './run-facts.mjs';
+import { isLow, lineOf, sizeRows } from './size-caps.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SPEEDS = ['standard', 'fast'];
@@ -147,6 +149,8 @@ function commitEmail() {
   return `warning. The ${open.join(' and ')} email is not a GitHub noreply address, so GitHub may reject the push. Run git config user.email with the noreply address from the GitHub email settings, before the first commit.`;
 }
 console.log(`Commit email: ${commitEmail()}`);
+// A tight cap shows before the first edit, so the plan can include a trim.
+for (const row of sizeRows().filter(isLow)) console.log(`Size: ${lineOf(row)}`);
 
 // P0 facts (0000077 REQ-001, ADR-0062). A missing source prints none and never fails the start.
 function dirs(path) {
