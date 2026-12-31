@@ -36,3 +36,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: clean clone, 318 passed, 0 failed, 2 skipped (2026-12-31T06:28:37Z)
+- Design confirmed: agent (2026-12-31T06:28:38Z)
+- Track: light, because the bundle adds no component, no schema change, and no change to access rules (2026-12-31T06:28:39Z)
+- P0 exchange (update): Q: when does a new update step first run? / A: in the install path, because the old lifecycle script runs the copy (source: setup.sh) (2026-12-31T06:28:39Z)
+- P0 exchange (records): Q: where do the records of the last merge go? / A: the report ships in the feature PR, and post-squash.mjs runs at the start of the next bundle (source: north star) (2026-12-31T06:28:39Z)
+- Run speed: fast (2026-12-31T06:28:40Z)
