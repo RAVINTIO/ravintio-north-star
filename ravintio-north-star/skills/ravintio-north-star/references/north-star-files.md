@@ -31,7 +31,7 @@ The human queues goals as bullets under `## Next goals`. The loop starts each on
 If the last shipped row is a re-measure, draft the records in one call after the merge record. Run `node ravintio-north-star/scripts/remeasure-draft.mjs {feature-id} --pr {n} --body {file}` (ADR-0073). Keep `{file}` in the scratchpad.
 
 - The script appends the re-measure section to `plan/token-baseline.md`.
-- It adds the run's rows, the `**Achieved:**` time, and the results bullets to `plan/north-star-report.md`.
+- It adds the run's rows and the results bullets to `plan/north-star-report.md`. It sets the `**Achieved:**` time only when no other row is open.
 - It writes the loop-end PR body to `{file}`.
 
 Fix each `Review:` line it prints, then commit the records on the next bundle's branch. They ship in its PR. If the script exits 2, write the records by hand.

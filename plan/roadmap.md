@@ -63,8 +63,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 49 | 0000102-ignore-harness-copies | Ignore harness copies | The repo and pack `.gitignore` list every harness folder and boot file, as the `zero` and `framework` packs do | shipped | [#66](https://github.com/RAVINTIO/ravintio-north-star/pull/66) |
 | 50 | 0000103-build-faster | Build faster | One bundle: bundled features on one branch, parallel subagents, lean PR checks, no routine stops, a goal queue, fewer records, and a lead-time script | shipped | [#68](https://github.com/RAVINTIO/ravintio-north-star/pull/68) |
 | 51 | 0000105-self-applied-speed | Self-applied build speed | One bundle: a complete pack update, measured CI lanes with a nightly template, no records-only PR, a stale-clone warning, a `merge-guard` proposal, and a live parallel run | shipped | [#70](https://github.com/RAVINTIO/ravintio-north-star/pull/70) |
-| 52 | 0000110-guards-and-queue | Guards and goal queue | One bundle: `merge-guard` catches split merge calls, `goal-next.mjs` keeps fences and line endings, `post-squash.mjs` takes an empty PR cell, and the run start checks the commit email | active | - |
-| 53 | 0000111-run-logs-and-drafts | Run logs and drafts | One bundle: true marker times from subagents, a tested GREEN, stricter log lines, fresh facts in every draft, and no early `Achieved` time | planned | - |
+| 52 | 0000110-guards-and-queue | Guards and goal queue | One bundle: `merge-guard` catches split merge calls, `goal-next.mjs` keeps fences and line endings, `post-squash.mjs` takes an empty PR cell, and the run start checks the commit email | shipped | [#71](https://github.com/RAVINTIO/ravintio-north-star/pull/71) |
+| 53 | 0000111-run-logs-and-drafts | Run logs and drafts | One bundle: true marker times from subagents, a tested GREEN, stricter log lines, fresh facts in every draft, and no early `Achieved` time | active | - |
 | 54 | 0000112-earlier-checks | Earlier checks | One bundle: size-cap warnings, room in the capped files, plans that list the living docs, a named prose command, and ranked token sources | planned | - |
 | 55 | 0000113-live-proof | Live proof | One bundle: `setup.ps1 --update` and the nightly workflow run for real, and the record holds the lead time of rows 52 to 54 | planned | - |
 | 56 | 0000114-language-standards | Language standards | The 30 placeholder files across 15 languages hold standards from official documentation | planned | - |
@@ -197,3 +197,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-31T06:49:59Z: 0000105-self-applied-speed set to shipped (PR 70 squashed into main).
 - 2026-12-31T06:50:01Z: rows 52 to 58 added as planned (the human approved five bundles, and each re-measure gets its own row at the end).
 - 2026-12-31T06:50:11Z: 0000110-guards-and-queue set to active (first planned row).
+- 2026-12-31T07:02:32Z: 0000110-guards-and-queue set to shipped (PR 71 squashed into main).
+- 2026-12-31T07:02:57Z: 0000111-run-logs-and-drafts set to active (first planned row).

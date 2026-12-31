@@ -186,6 +186,31 @@ test("req-001-remeasure-draft: AC-2 updates the report", (t) => {
   assert.match(text, /The results:\n\n- In 0000099, the run used 3 responses against 4 in 0000098\.\n/);
 });
 
+// 0000111 REQ-004: the Achieved time waits for the loop end (ADR-0082).
+test("req-004-achieved-time: AC-1 an open row keeps the old time and the status claim out", (t) => {
+  for (const status of ["planned", "active"]) {
+    const root = fixture(t);
+    writeFileSync(join(root, "plan/roadmap.md"), `${ROADMAP}| 10 | 0000100-next-thing | Next | More work | ${status} | - |\n`);
+    const r = run(root);
+    assert.equal(r.status, 0, r.stderr);
+    const report = readFileSync(join(root, "plan/north-star-report.md"), "utf8");
+    assert.match(report, /\*\*Achieved:\*\* 2026-12-12T03:04:32Z/);
+    assert.match(report, /\| 9 \| 0000099-remeasure-run-9 /);
+    const body = readFileSync(join(root, "body.md"), "utf8");
+    assert.doesNotMatch(body, /status: achieved/);
+    assert.match(body, /The loop goes on with 0000100-next-thing/);
+    assert.match(r.stdout, /Achieved: not set, because 0000100-next-thing is \w+/);
+  }
+});
+
+test("req-004-achieved-time: AC-2 its own open row does not count, and the loop end sets the time", (t) => {
+  const root = fixture(t);
+  writeFileSync(join(root, "plan/roadmap.md"), ROADMAP.replace("| shipped |", "| active |"));
+  assert.equal(run(root).status, 0);
+  assert.match(readFileSync(join(root, "plan/north-star-report.md"), "utf8"), /\*\*Achieved:\*\* 2026-12-13T10:30:00Z/);
+  assert.match(readFileSync(join(root, "body.md"), "utf8"), /Sets `status: achieved`/);
+});
+
 test("req-001-remeasure-draft: AC-3 writes the PR body and refuses a second run", (t) => {
   const root = fixture(t);
   assert.equal(run(root).status, 0);

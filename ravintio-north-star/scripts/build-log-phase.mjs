@@ -12,10 +12,13 @@
 //        Fills End, Wall clock, and Wall clock (s), sets any counts given, and adds
 //        "- Complete: P<n> ({time})". Refuses a missing or closed block.
 //   line <text>
-//        Adds "- {text} ({time})" inside the newest block.
+//        Adds "- {text} ({time})" inside the newest block. Refuses a typed time in the text,
+//        as open and next do for their flags (0000111, ADR-0082).
 //   summary --self-corrections N [--skipped list]
 //        Closes P4 and appends the Summary, with each total worked out from the blocks.
 //   confirm [--design F]: the design stamp and the confirmed line (0000081)
+//        Refuses a leftover {{gap}} in the design, or in discovery.md or feature-brief.md
+//        beside it (0000111, ADR-0082).
 //   next <n> --skills S: closes P<n> and opens P<n+1>, with the close and open flags (0000083)
 //        Refuses an existing Summary or a P4 block that is not open.
 //
@@ -25,8 +28,10 @@
 // changes no file. build-log-close.mjs still resets P4 at the squash (ADR-0020).
 
 import { readFileSync, writeFileSync, lstatSync, existsSync, mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import { checkText } from '../hooks/enforcement/prose-rules.mjs';
+import { hasTypedTime, lockLog, TYPED_TIME } from './build-log-write.mjs';
+import { holdsGap } from './run-facts.mjs';
 
 const NAMES = ['Discovery', 'Plan', 'Implement', 'Validate and Accept', 'Ship'];
 // The argument form of each command, printed on an unknown command (0000077 REQ-003).
@@ -66,6 +71,7 @@ for (let i = 0; i < args.length; i++) {
 }
 for (const [name, value] of Object.entries(flags)) {
   if (/[\r\n|`]/.test(value)) refuse(`--${name} holds a line break, a pipe, or a backtick`);
+  if (name !== 'log' && name !== 'design' && hasTypedTime(value)) refuse(`--${name}: ${TYPED_TIME}`);
 }
 
 const clock = process.env.RAVINTIO_MARK_CLOCK;
@@ -82,7 +88,9 @@ const whole = (name) => {
   return flags[name];
 };
 
+// Every command that changes an existing log reads it first, so the lock starts here.
 function read() {
+  if (!lockLog(log)) refuse(`another writer holds ${log}.lock`);
   try {
     if (lstatSync(log).isSymbolicLink()) refuse(`${log} is a symlink`);
     return readFileSync(log, 'utf8');
@@ -231,6 +239,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
   const textLine = positional.join(' ').trim();
   if (!textLine) refuse('line needs text');
   if (/[\r\n]/.test(textLine)) refuse('the text holds a line break');
+  if (hasTypedTime(textLine)) refuse(TYPED_TIME);
   const logLine = `- ${textLine} (${time})`;
   // Checks the line against the prose rules before it is written (0000060 ADR-0050).
   const breaches = checkText(logLine);
@@ -250,6 +259,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
     refuse(`no design at ${designFile}`);
   }
   if (/^Agent confirmed against/m.test(design)) refuse(`${designFile} already holds a confirmation line`);
+  for (const file of [designFile, ...['discovery.md', 'feature-brief.md'].map((f) => join(dirname(designFile), f))]) {
+    if (existsSync(file) && holdsGap(readFileSync(file, 'utf8'))) refuse(`${file} holds a leftover {{gap}}. Write the fact it names`);
+  }
   const text = read();
   if (!blocks(text).length) refuse('the log has no phase block');
   const d = new Date(time);

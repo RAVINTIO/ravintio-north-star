@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // Appends a RED, GREEN, or Done marker line to the build log (0000575 ADR-0348).
 //
-// Usage: node build-log-mark.mjs <RED|GREEN|Done> <unit> [--class C --tier T --effort E] [--log path]
+// Usage: node build-log-mark.mjs <RED|GREEN|Done> <unit> [--class C --tier T --effort E] [--log path] [-- <check command>]
+// GREEN needs the check of the unit after "--". The script runs it with no shell, and logs the
+// line only on exit code 0. RED takes the check too, and logs the line only when it fails.
+// A check with the wrong result exits 1, prints the end of its output, and changes no file (0000111, ADR-0082).
 // RED and GREEN take an optional --class. A unit with no executable check logs class docs (0000580).
 //
 // The script reads the clock and writes the time itself, so no session types one.
@@ -13,11 +16,13 @@
 // With no heading it goes at the end.
 // A refusal exits 2 with one stderr line and changes no file. A refusal is a bad kind, a GREEN in
 // the same second as the unit's latest RED under the test clock (0000032), a malformed RAVINTIO_MARK_CLOCK,
-// a missing unit, a missing Done flag, a class outside the five unit classes, an inline or docs
-// unit with no earlier RED and GREEN line (0000653), a log that does not exist, or a symlinked log.
+// a missing unit, a typed time in the unit, a missing Done flag, a class outside the five unit classes, an inline
+// unit with no earlier RED and GREEN line (0000653), a docs unit with no GREEN line, a log that does not exist, or a symlinked log.
 // Under the real clock, that GREEN waits for the next second instead (0000081).
 
 import { readFileSync, writeFileSync, lstatSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { hasTypedTime, lockLog, TYPED_TIME } from './build-log-write.mjs';
 
 const KINDS = { red: 'RED', green: 'GREEN', done: 'Done' };
 const CLASSES = ['content', 'code', 'test', 'config', 'docs'];
@@ -29,7 +34,10 @@ function refuse(message) {
 
 const positional = [];
 const flags = {};
-const args = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const cut = argv.indexOf('--');
+const args = cut < 0 ? argv : argv.slice(0, cut);
+const check = cut < 0 ? [] : argv.slice(cut + 1);
 for (let i = 0; i < args.length; i++) {
   if (args[i].startsWith('--')) {
     const name = args[i].slice(2);
@@ -47,6 +55,9 @@ if (!kind) refuse(`unknown kind ${positional[0]}`);
 const unit = positional.slice(1).join(' ').trim();
 if (!unit) refuse('the unit is missing');
 if (/[\r\n]/.test(unit)) refuse('the unit holds a line break');
+if (hasTypedTime(unit)) refuse(TYPED_TIME);
+if (kind === 'GREEN' && !check.length) refuse('GREEN needs its check: build-log-mark.mjs GREEN {unit} -- {command}');
+if (kind === 'Done' && check.length) refuse('Done takes no check');
 
 // RAVINTIO_MARK_CLOCK replaces the clock for tests, in the ISO-8601 UTC form (0000032).
 const clock = process.env.RAVINTIO_MARK_CLOCK;
@@ -54,11 +65,24 @@ if (clock !== undefined && clock !== '' && !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.
   refuse('RAVINTIO_MARK_CLOCK must be an ISO-8601 UTC time');
 }
 const now = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
-let time = clock || now();
-let line;
 for (const name of ['class', 'tier', 'effort']) {
   if (flags[name] !== undefined && /[\r\n,()]/.test(flags[name])) refuse(`--${name} holds a character that breaks the line`);
 }
+if (check.length) {
+  const r = spawnSync(check[0], check.slice(1), { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  if (r.error) refuse(`cannot run the check: ${r.error.message}`);
+  const passed = r.status === 0;
+  if (passed !== (kind === 'GREEN')) {
+    const tail = `${r.stdout}${r.stderr}`.trimEnd().split('\n').slice(-20).join('\n');
+    const result = passed ? 'passed, so the unit is not RED' : `failed with ${r.status === null ? `signal ${r.signal}` : `exit code ${r.status}`}`;
+    process.stderr.write(`build-log-mark: the check of ${unit} ${result}\n${tail}\n`);
+    process.exit(1);
+  }
+}
+
+// The clock is read after the check, so the line holds the time of the result.
+let time = clock || now();
+let line;
 if (kind === 'Done') {
   for (const need of ['class', 'tier', 'effort']) {
     if (!flags[need]) refuse(`Done needs --${need}`);
@@ -70,6 +94,7 @@ if (kind === 'Done') {
 }
 
 const log = flags.log ?? 'plan/current/build-log.md';
+if (!lockLog(log)) refuse(`another writer holds ${log}.lock`);
 let text;
 try {
   if (lstatSync(log).isSymbolicLink()) refuse(`${log} is a symlink`);
@@ -79,11 +104,12 @@ try {
 }
 
 if (kind === 'Done' && (flags.tier === 'inline' || flags.class === 'docs')) {
-  // An inline or docs unit needs both markers before Done, as check 7 of build-log-check.mjs requires (0000653).
+  // An inline unit needs both markers before Done, as check 7 of build-log-check.mjs requires (0000653).
+  // A docs unit has no failing test, so it needs GREEN only (0000111).
   const escaped = unit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  for (const word of ['RED', 'GREEN']) {
+  for (const word of flags.class === 'docs' ? ['GREEN'] : ['RED', 'GREEN']) {
     if (!new RegExp(`^\\s*(?:[-*]\\s*)?${word}:\\s*${escaped}\\s+\\(`, 'm').test(text)) {
-      refuse(`${flags.tier === 'inline' ? 'an inline' : 'a docs'} unit needs a "${word}: ${unit}" line before Done`);
+      refuse(`${flags.class === 'docs' ? 'a docs' : 'an inline'} unit needs a "${word}: ${unit}" line before Done`);
     }
   }
 }

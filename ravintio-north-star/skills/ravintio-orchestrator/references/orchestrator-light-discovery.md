@@ -63,7 +63,7 @@ A light run follows this section from P1 to P4 in place of the four phase skills
 
 ### P1: Plan
 
-1. If `run-start.mjs` printed a `Like run:` line, run its `p0-draft.mjs` command with `--phase 1`. Fix each `Review:` line and each fact that differs from this run.
+1. If `run-start.mjs` printed a `Like run:` line, run its `p0-draft.mjs` command with `--phase 1`. Fill each `{{gap: ...}}` and fix each `Review:` line. A leftover gap fails the consistency check and the archive.
 2. Without a like run, write each artifact from its template in `ravintio-north-star/templates/`:
    - `execution-plan.md` and `scope.md`. A light run needs no story map, risk register, or glossary.
    - one requirement file per story under `requirements/`, with `Given`, `When`, and `Then` bullets
@@ -74,8 +74,8 @@ A light run follows this section from P1 to P4 in place of the four phase skills
 
 ### P2: Implement
 
-1. For each unit, write the failing test or check and run it. Then run `node ravintio-north-star/scripts/build-log-mark.mjs RED {unit}`.
-2. Make the change and run the check again. Then run the script with `GREEN {unit}`, then with `Done {unit} --class content --tier inline --effort none`.
+1. For each unit, write the failing test or check. Then run `node ravintio-north-star/scripts/build-log-mark.mjs RED {unit} -- {check command}`. A docs unit skips this line.
+2. Make the change. Then run the script with `GREEN {unit} -- {check command}`, which runs the check and logs a pass only. Then run it with `Done {unit} --class content --tier inline --effort none`.
 3. Copy each changed pack skill file to its `.claude/` path in the same commit.
 4. Run `node ravintio-north-star/scripts/prose-check.mjs check --files {changed docs}` and `node ravintio-north-star/scripts/docs-check.mjs ship --base origin/main`.
 5. Run the full suite once in the foreground, with the command that `baseline-command.mjs` prints.

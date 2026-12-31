@@ -7,8 +7,9 @@
 // The script meters the newest archived build log of the feature, without and with
 // --until at the clock. It then writes three records:
 //   1. a "## Re-measure: <feature-id>" section at the end of plan/token-baseline.md
-//   2. the shipped row, the measurement row, the Achieved time, and the results
-//      bullets in plan/north-star-report.md
+//   2. the shipped row, the measurement row, and the results bullets in
+//      plan/north-star-report.md. The Achieved time changes only when the roadmap
+//      holds no other planned or active row (0000111, ADR-0082).
 //   3. the loop-end PR body in <file>
 // The record compares with the baseline and the last two re-measure sections.
 // It prints one "Review:" line for each part the agent checks by hand.
@@ -100,7 +101,13 @@ if (!prUrl) refuse('no PR link to copy the repo URL from');
 const prLink = `[#${pr}](${prUrl}${pr})`;
 const row = roadmapRow('.', fid);
 if (!row) refuse(`plan/roadmap.md has no row for ${fid}`);
-const goal = read('plan/roadmap.md').split('\n').find((l) => l.includes(`| ${fid} |`)).split('|')[4].trim();
+const roadmapText = read('plan/roadmap.md');
+// The first other row that is still open, or undefined at the loop end.
+const open = roadmapText.split('\n')
+  .filter((l) => /^\|\s*\d+\s*\|/.test(l))
+  .map((l) => l.split('|').map((c) => c.trim()))
+  .find((c) => c[2] !== fid && ['planned', 'active'].includes(c[5]));
+const goal = roadmapText.split('\n').find((l) => l.includes(`| ${fid} |`)).split('|')[4].trim();
 const version = versionOf('.')?.current;
 if (!version) refuse('product.yml has no version');
 
@@ -205,7 +212,7 @@ const insertAfterTable = (text, heading, line) => {
   lines.splice(lastRow + 1, 0, line);
   return lines.join('\n');
 };
-let report = reportText.replace(/^\*\*Achieved:\*\* .*$/m, `**Achieved:** ${now}`);
+let report = open ? reportText : reportText.replace(/^\*\*Achieved:\*\* .*$/m, `**Achieved:** ${now}`);
 report = insertAfterTable(report, '## Shipped features', `| ${row.order} | ${fid} | ${row.title} | ${prLink} | ${version} |`);
 report = insertAfterTable(report, '## Measurements', `| ${short} ${row.title} | ${run.total} | ${run.responses} | ${runMean} | ${pct(run.total, baseline.total)} | ${pct(runMean, baseMean)} |`);
 const bullets = /^The results:\n\n(?:- .*\n)+/m;
@@ -218,7 +225,7 @@ const body = [
   '',
   `- Records the merge of PR #${pr} and the re-measure of ${fid} in \`${BASELINE}\`.`,
   `- Updates \`${REPORT}\` with row ${row.order}.`,
-  '- Sets `status: achieved` in `plan/north-star.md`, since no planned row remains.',
+  open ? `- The loop goes on with ${open[2]}.` : '- Sets `status: achieved` in `plan/north-star.md`, since no planned row remains.',
   '',
   '## Result',
   '',
@@ -235,6 +242,7 @@ writeFileSync(REPORT, report);
 writeFileSync(bodyFile, body);
 process.stdout.write([
   `remeasure-draft: wrote ${BASELINE}, ${REPORT}, and ${bodyFile}`,
+  open ? `Achieved: not set, because ${open[2]} is ${open[5]}` : `Achieved: ${now}`,
   `Review: ${BASELINE} Notes: add the run context, such as avoidable errors and the session start.`,
   `Review: ${REPORT} Summary: rewrite the opening paragraph for row ${row.order}.`,
   `Review: ${REPORT} Measurements: fix the run label and add a note under the table.`,

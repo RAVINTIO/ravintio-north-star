@@ -146,6 +146,39 @@ test("req-002-pr-request: the request holds the title, head, base, and every bod
   assert.match(r.stdout, /gh api repos\/\{owner\}\/\{repo\}\/pulls --input out\/pr\.json/);
 });
 
+// 0000111 REQ-003: no result of the like run and no front matter reaches a P4 record (ADR-0082).
+test("req-003-fresh-drafts: AC-2 a count from the like run becomes a gap with a Review line", (t) => {
+  const dir = repo(t);
+  writeFileSync(join(dir, LIKE, "build-report.md"), REPORT(OLD).replace("Stops: none", "Self-corrections: 4.\n\nStops: none"));
+  const r = draft(dir);
+  assert.equal(r.status, 0, r.stderr);
+  const log = readFileSync(join(dir, `plan/changelog/${NEW}-2026-12-05.md`), "utf8");
+  assert.match(log, /- Full suite: \{\{gap: test counts of this run\}\}\./);
+  assert.match(readFileSync(join(dir, "plan/current/build-report.md"), "utf8"), /^Self-corrections: \{\{gap: count from this build log\}\}\.$/m);
+  assert.match(r.stdout, /Review: plan\/changelog\/[^\n]*\{\{gap: test counts/);
+});
+
+test("req-003-fresh-drafts: AC-3 the PR request refuses a leftover gap", (t) => {
+  const dir = shipped(t, "- {{gap: test counts of this run}}\n");
+  const r = pr(dir);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /gap/);
+  assert.ok(!existsSync(join(dir, "out/pr.json")));
+});
+
+test("req-003-fresh-drafts: the PR body holds no front matter of the evidence", (t) => {
+  const dir = shipped(t);
+  const path = join(dir, `plan/_archive/${NEW}-2026-12-05/acceptance-evidence.md`);
+  for (const eol of ["\n", "\r\n"]) {
+    const plain = readFileSync(path, "utf8").replace(/^---[\s\S]*?---\r?\n/, "").replace(/\r\n/g, "\n");
+    writeFileSync(path, `---\ntitle: "Acceptance evidence"\nsummary: "Checks."\n---\n${plain}`.replaceAll("\n", eol));
+    assert.equal(pr(dir).status, 0);
+    const { body } = JSON.parse(readFileSync(join(dir, "out/pr.json"), "utf8"));
+    assert.doesNotMatch(body, /title: |summary: |^---\s*$|# Acceptance evidence - /m);
+    assert.match(body, /## Acceptance evidence\s+## Checks/);
+  }
+});
+
 test("req-002-pr-request: an attribution line stops the request", (t) => {
   const dir = shipped(t, "Co-Authored-By: Claude <noreply@anthropic.com>\n");
   const r = pr(dir);

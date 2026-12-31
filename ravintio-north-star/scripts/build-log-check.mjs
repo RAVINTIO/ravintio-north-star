@@ -19,7 +19,7 @@
  *      is compared with the current clock (0000358).
  *
  *   7. Every "GREEN: {unit}" line has an earlier "RED: {unit}" line, and every
- *      "Done: {unit} (..., inline, ...)" line has both markers (0000386). A "Done:" line of class docs needs both markers too (0000580).
+ *      "Done: {unit} (..., inline, ...)" line has both markers (0000386). A docs unit needs a GREEN line and no RED line (0000580, 0000111).
  *      A unit name is the text between the marker and " (".
  *
  *   8. A "Pin update: {suite}: ..." line names a suite file that the
@@ -175,6 +175,8 @@ function commitTimes(path) {
     const m = new RegExp(`^\\s*(?:[-*]\\s*)?${word}:\\s*(.+?)\\s+\\(`).exec(row);
     return m ? m[1] : null;
   };
+  // A docs unit has no failing test. Its GREEN or Done line names the class first.
+  const docs = new Set([...text.matchAll(/^\s*(?:[-*]\s*)?(?:GREEN|Done):\s*(.+?)\s+\(docs,/gm)].map((m) => m[1]));
   let fence = null;
   for (const row of text.split("\n")) {
     const f = /^\s*(```|~~~)/.exec(row);
@@ -184,7 +186,7 @@ function commitTimes(path) {
     if (r !== null) { red.add(r); continue; }
     const g = marker(row, "GREEN");
     if (g !== null) {
-      if (!red.has(g)) flag(`Unit ${g}: "GREEN: ${g}" has no earlier "RED: ${g}" line`);
+      if (!red.has(g) && !docs.has(g)) flag(`Unit ${g}: "GREEN: ${g}" has no earlier "RED: ${g}" line`);
       green.add(g);
       continue;
     }
@@ -198,7 +200,7 @@ function commitTimes(path) {
       flag(`Unit ${d[1]}: "Done:" line has docs in field ${fields.indexOf("docs") + 1}, but the class field is first`);
     }
     if (d && (std.includes("inline") || std.includes("docs"))) {
-      if (!red.has(d[1])) flag(`Unit ${d[1]}: inline "Done:" line has no "RED: ${d[1]}" line`);
+      if (!red.has(d[1]) && !docs.has(d[1])) flag(`Unit ${d[1]}: inline "Done:" line has no "RED: ${d[1]}" line`);
       if (!green.has(d[1])) flag(`Unit ${d[1]}: inline "Done:" line has no "GREEN: ${d[1]}" line`);
     }
   }

@@ -7,6 +7,8 @@
 //     run's changelog, and plan/current/build-report.md from its agent sections. It swaps
 //     the id, the slug, the version, the date, and the PR line. It keeps a file that
 //     exists, and prints a "Review:" line for each draft line that names another id.
+//     A test count or a self-correction count of the like run becomes a {{gap: ...}},
+//     which --pr refuses (0000111, ADR-0082).
 //   node ship-draft.mjs <feature-id> --pr <file> --title <text> [--head <branch>]
 //     After the archive. Writes the PR request JSON from the changelog, the acceptance
 //     evidence, and the governance section. It runs check-attribution.mjs and a
@@ -20,7 +22,7 @@ import { basename, dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { roadmapRow } from './run-facts.mjs';
+import { holdsGap, roadmapRow } from './run-facts.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REVIEW_CAP = 20;
@@ -73,7 +75,9 @@ function draft(from) {
 
   const swap = (text) => text
     .replace(exact(oldId), '\u0000A').replace(exact(oldId.slice(8)), '\u0000B')
-    .split('\u0000A').join(fid).split('\u0000B').join(fid.slice(8));
+    .split('\u0000A').join(fid).split('\u0000B').join(fid.slice(8))
+    .replace(/\d[\d,]* passed(?:(?:,| and) \d[\d,]* (?:failed|skipped))*/g, '{{gap: test counts of this run}}')
+    .replace(/^((?:- )?Self-corrections: )\d+/gm, '$1{{gap: count from this build log}}');
   const reviews = [];
   let titleCheck = false;
   const write = (target, text) => {
@@ -83,7 +87,7 @@ function draft(from) {
     console.log(`wrote ${target}`);
     text.split('\n').forEach((line, i) => {
       const ids = line.match(/(?<!\d)\d{7}(?!\d)/g) ?? [];
-      if (ids.some((id) => id !== fid.slice(0, 7)) || (titleCheck && line.startsWith('**Feature:**'))) reviews.push(`Review: ${target}:${i + 1}: ${line.trim().slice(0, 120)}`);
+      if (holdsGap(line) || ids.some((id) => id !== fid.slice(0, 7)) || (titleCheck && line.startsWith('**Feature:**'))) reviews.push(`Review: ${target}:${i + 1}: ${line.trim().slice(0, 120)}`);
     });
   };
 
@@ -128,7 +132,7 @@ function request(out, title, head) {
   const archive = join('plan/_archive', archives.pop());
   const changelog = readFileSync(log, 'utf8');
   const evidence = existsSync(join(archive, 'acceptance-evidence.md'))
-    ? readFileSync(join(archive, 'acceptance-evidence.md'), 'utf8').split('\n').slice(1).join('\n').trim()
+    ? readFileSync(join(archive, 'acceptance-evidence.md'), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').replace(/^\s*# .*\r?\n/, '').trim()
     : 'not recorded';
   const report = existsSync(join(archive, 'build-report.md')) ? readFileSync(join(archive, 'build-report.md'), 'utf8') : '';
   const governance = section(report, '## Workflow governance');
@@ -140,6 +144,7 @@ function request(out, title, head) {
     governance ? `## Workflow governance\n\n${governance}` : 'Workflow governance: not measured (no section in the build report)',
   ].join('\n\n') + '\n';
 
+  if (holdsGap(body)) refuse('the PR body holds a {{gap}}. Fill it in the changelog, the evidence, or the build report');
   const scratch = mkdtempSync(join(tmpdir(), 'ship-draft-'));
   try {
     writeFileSync(join(scratch, 'body.md'), body);
