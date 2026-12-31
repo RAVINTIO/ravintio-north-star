@@ -26,6 +26,7 @@ test("req-003-feature-pr-records: a failed nightly run opens the next bundle", (
   const steps = read("skills/ravintio-north-star/references/north-star-files.md").split("## Before the next bundle")[1];
   assert.match(steps, /records pending/);
   assert.match(steps, /ci-lanes\.mjs nightly/);
+  assert.match(steps, /standards\/reference\/ci-lanes\.md/);
 });
 
 const ROW = "| 1 | 0000002-send | Send | sends | active | - |\n| 2 | 0000003-read | Read | reads | planned | - |\n";

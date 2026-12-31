@@ -98,3 +98,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U4 (code, primary, high, 2026-12-31T06:35:25Z)
 - U4 unit report: RED at 06:32:44 and GREEN at 06:34:10 UTC, read by the subagent. The lead logged both markers after its review (2026-12-31T06:35:25Z)
 - Tests run: REQ-004: clone-check.test.mjs 20 passed (2026-12-31T06:35:25Z)
+- RED: U2 (2026-12-31T06:35:43Z)
+- GREEN: U2 (2026-12-31T06:35:44Z)
+- Done: U2 (code, primary, high, 2026-12-31T06:35:45Z)
+- U2 unit report: RED at 06:33:25 and GREEN at 06:34:58 UTC, read by the subagent. The lead logged both markers after its review (2026-12-31T06:35:45Z)
+- Tests run: REQ-002: ci-lanes.test.mjs 23 passed, build-speed.test.mjs 10 passed (2026-12-31T06:35:45Z)

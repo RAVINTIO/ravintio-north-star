@@ -20,6 +20,7 @@ The human queues goals as bullets under `## Next goals`. The loop starts each on
 
 1. If the resume finding reads `roadmap: records pending: {id}`, run `gh api 'repos/{owner}/{repo}/pulls?state=closed&head={owner}:{branch}'` for its PR. If the PR merged, cut the next branch and run Step 5 item 7 with its number and `head.sha`. If it did not merge, go on from Ship Step 9.
 2. Run `node ravintio-north-star/scripts/ci-lanes.mjs nightly --repo {owner}/{repo}`. If it exits 1, the fix is the first row of the next bundle.
+3. If the repo has no `.github/workflows/nightly.yml` and no ADR on CI lanes, follow `ravintio-north-star/standards/reference/ci-lanes.md`. A move is a feature of the next bundle.
 
 ## Next goal
 
