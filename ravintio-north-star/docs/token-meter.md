@@ -34,6 +34,7 @@ A repeat after a context cut shows the spread at the lower context, as 0000092 r
 A re-measure on a new model or tool layer names both, because each one changes the response count and the mean, as 0000095 does.
 A repeat on that layer shows the spread there, as 0000096 repeats 0000095 (ADR-0063).
 A re-measure after several bundles names every row since the last one, as 0000115 names rows 47 to 56 (ADR-0060).
+A repeat after several bundles shows the spread of that block, as 0000116 repeats 0000115 (ADR-0063).
 Each re-measure plan names `U1 (living docs)` with `none` in its Writes cell because the run changes no doc (ADR-0053).
 At the loop end, `remeasure-draft.mjs {feature-id} --pr {n} --body {file}` runs the meter with and without `--until` and writes the re-measure section. The section compares the run with the baseline and the last two re-measures (ADR-0073).
 
