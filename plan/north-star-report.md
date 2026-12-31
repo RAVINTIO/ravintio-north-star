@@ -4,7 +4,7 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-31T06:41:39Z
+**Achieved:** 2026-12-31T11:14:56Z
 **North star:** `plan/north-star.md`
 
 ## Summary
@@ -24,7 +24,7 @@ On 2026-12-31, the human asked for the pack to apply the build-speed rules itsel
 - a warning about a stale clone
 - a `merge-guard` patch that waits for the human
 
-Later on 2026-12-31, the human approved every outstanding fix. Rows 52 to 56 ship them as five bundles. Row 57 measured the small run again, and row 58 repeats it.
+Later on 2026-12-31, the human approved every outstanding fix. Rows 52 to 56 shipped them as five bundles. Row 57 measured the small run again, and row 58 repeated it with no pack change between.
 
 The results:
 
@@ -95,6 +95,7 @@ The results:
 | 55 | 0000113-live-proof | Live proof | [#74](https://github.com/RAVINTIO/ravintio-north-star/pull/74) | 0.56.0 |
 | 56 | 0000114-language-standards | Language standards | [#75](https://github.com/RAVINTIO/ravintio-north-star/pull/75) | 0.57.0 |
 | 57 | 0000115-remeasure-run-16 | Sixteenth re-measure run | [#76](https://github.com/RAVINTIO/ravintio-north-star/pull/76) | 0.58.0 |
+| 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | the PR that carries this report | 0.59.0 |
 
 ## Speed
 
@@ -118,6 +119,18 @@ After the merge of row 54, the same command printed these figures for rows 51 to
 
 Goal to merge: 1.3 hours across 4 runs
 Active: 1.1 hours. Ship share: 9%
+
+Before the merge of row 58, the command printed these figures for the later rows:
+
+| Run | Lead (min) | Active (min) | Idle (min) | Ship share |
+|-----|------------|--------------|------------|------------|
+| 0000113-live-proof-2026-12-31 | 7 | 7 | 0 | 20% |
+| 0000114-language-standards-2026-12-31 | 15 | 15 | 0 | 10% |
+| 0000115-remeasure-run-16-2026-12-31 | 5 | 5 | 0 | 40% |
+| 0000116-remeasure-run-17-2026-12-31 | 3 | 3 | 0 | 17% |
+
+Goal to merge: 4.8 hours across 8 runs
+Active: 1.6 hours. Ship share: 12%
 
 ## Live proof
 
@@ -222,6 +235,11 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 | ADR-0078 | Ignore harness copies | agent |
 | ADR-0079 | Build faster | agent |
 | ADR-0080 | Self-applied build speed | agent |
+| ADR-0081 | Guards and goal queue | agent |
+| ADR-0082 | Run logs and drafts | agent |
+| ADR-0083 | Earlier checks | agent |
+| ADR-0084 | Live proof | agent |
+| ADR-0085 | Sourced language standards | agent |
 
 ## Stops
 
@@ -230,13 +248,13 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 | 0000050-response-cut | `ci-wait.mjs` timed out because the `prose` check run kept the status `in_progress` with a `success` result | The human approved the merge. A later read showed every check complete. The stop is not in the build log |
 | between 0000068 and 0000062 | The agent ended its turn after the PR #18 merge while planned rows remained. The run sat idle from 23:36 to 00:07 UTC | The human asked for a status. The agent resumed and filed backlog 0000069 |
 | 0000096-remeasure-run-15 | GitHub rejected a P3 push with GH007, over email privacy. The run waited from 02:15 to 05:40 UTC | The human chose the `noreply` address. The agent set it for this repo and rewrote five unpushed commits |
+| between 0000115 and 0000116 | The skill told the agent to ask for `/clear` before a re-measure row. The run waited from 09:23 to 11:11 UTC | The human ran `/clear` and said to go on. They then asked the agent not to wait next time |
 
 ## Open items
 
 - Backlog 0000104: `merge-guard` blocks read-only commands. A tested patch and its apply steps wait for the human.
-- Backlog 0000109: `merge-guard` misses a merge call when quotes split a word. The live hook has this gap now.
-- Backlog 0000106: `goal-next.mjs` ignores code fences and changes CRLF line endings.
-- The roadmap row of 0000105 reads `active` until the next bundle writes its merge records (ADR-0080).
+- The `ravintio-north-star` skill still tells the agent to ask for `/clear` before a re-measure row. The human asked on 2026-12-31 for no such wait.
+- Row 52 closed backlog 0000106 and 0000109.
 - Row 47 closed backlog 0000099, and row 48 closed backlog 0000097.
 
 ## Departures
