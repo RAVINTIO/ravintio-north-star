@@ -61,14 +61,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T07:25:19Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-31T07:32:15Z` |
+| Wall clock | `6` |
+| Wall clock (s) | `416` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - In progress: U1 (2026-12-31T07:25:19Z)
 - In progress: U2 (2026-12-31T07:25:19Z)
@@ -94,3 +94,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-31T07:30:57Z)
 - Done: U2 (code, primary, high, 2026-12-31T07:31:39Z)
 - Tests run: REQ-002: trimmed-text.test.mjs passed. The bodies went from 62,013 to 58,499 characters (2026-12-31T07:31:39Z)
+- Tests run: full suite: 438 passed, 0 failed (2026-12-31T07:32:14Z)
+- Complete: P2 (2026-12-31T07:32:15Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T07:32:15Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
