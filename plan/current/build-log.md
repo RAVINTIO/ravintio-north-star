@@ -35,3 +35,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, output /private/tmp/claude-501/s/463020345656/scratchpad/baseline.tap (2026-12-31T11:12:13Z)
+- Backlog: 0000104 left open, because the human applies its proposal (2026-12-31T11:12:14Z)
+- Track: light, because the run changes one doc line (2026-12-31T11:12:15Z)
+- Design confirmed: agent (2026-12-31T11:12:15Z)
