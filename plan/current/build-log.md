@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T06:50:11Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-31T06:54:15Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `244` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -42,3 +42,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (email): Q: does the run start refuse an email that GitHub may reject? / A: no, it warns, because the script cannot read the privacy setting of the account (source: good practice) (2026-12-31T06:53:42Z)
 - Backlog pickup: 0000106 and 0000109 pulled in. 0000104 stays open until the human applies its patch (2026-12-31T06:53:43Z)
 - Run speed: fast (2026-12-31T06:53:43Z)
+- Complete: P0 (2026-12-31T06:54:15Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T06:54:15Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
