@@ -1,0 +1,66 @@
+# Nightly lane of the pack's own repo (feature 0000113, ADR-0084). The PR lane runs on
+# Linux only, so these jobs cover Windows and macOS. Read the result with:
+#   node ravintio-north-star/scripts/ci-lanes.mjs nightly --repo <owner/repo>
+name: RAVINTIO Nightly
+
+# No push or pull_request trigger: these jobs never run for a PR.
+on:
+  schedule:
+    # Minute 0 is the busiest minute, so GitHub can delay or drop a run set for it.
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      prove_failure:
+        description: Fail one job on purpose, to test the failure path
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A manual start waits for the running one, so no run stops half way.
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  setup-windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      # The test skips without PowerShell 7, so this step fails first.
+      - name: Show the PowerShell and Node versions
+        run: |
+          pwsh --version
+          node --version
+
+      - name: Update a pack with setup.ps1
+        run: node --test ravintio-north-star/tests/setup-ps1-update.test.mjs
+
+  pack-tests-macos:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Show the Node version
+        run: node --version
+
+      - name: Run the pack suite
+        run: node --test ravintio-north-star/tests/*.test.mjs
+
+  prove-failure:
+    if: github.event_name == 'workflow_dispatch' && inputs.prove_failure
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail on purpose
+        run: |
+          echo "::error title=Planned failure::This job failed because prove_failure was set."
+          exit 1
