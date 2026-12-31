@@ -82,7 +82,7 @@ Resolve each gap by this rule:
 
 ## Branch-point reread
 
-Run this step after the Test impact scan.
+Run this step after the Test impact scan and before you write the execution plan.
 
 <!-- rule: plan-branch-point-reread -->
 List every file a unit edits. Run `git fetch origin`, then read each file from the tip of the PR base branch with `git show origin/{base}:{path}`. Write a row for each file in the `## Branch-point reads` table of the execution plan. Name the last commit that changed it, from `git log -1 --format=%h origin/{base} -- {path}`. Write `new` for a file the unit creates.

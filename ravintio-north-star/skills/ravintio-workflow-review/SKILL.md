@@ -57,8 +57,8 @@ Group findings that one change fixes into one entry. Never file an entry for a f
 
 <!-- rule: wr-report --> Write the report from `ravintio-north-star/templates/workflow-review.template.md`. Fill each section:
 
-- `Scope`, `Summary`, `Findings`, `Gaps in the record`, and `Backlog filed` hold what the template names.
-- `What worked` holds rules that ran as written and caught a real problem.
+- For `Scope`, `Summary`, `Findings`, `Gaps in the record`, and `Backlog filed`, follow the template.
+- Under `What worked`, list rules that ran as written and caught a real problem.
 
 <!-- rule: wr-sourcing --> Take every number from a source. If no source holds it, write `not recorded`. Name actors by role, such as "the human" or "the agent". Name no colleague. If a credential appears in any source, flag it and leave it out.
 

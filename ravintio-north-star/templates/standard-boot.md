@@ -1,6 +1,7 @@
 # RAVINTIO North Star - Mandatory Pipeline Rules
 
 The agent builds towards `plan/north-star.md` and merges each feature without a human gate.
+
 ## Entry point
 
 At session start, load the `ravintio-north-star` skill. If `plan/north-star.md` is missing or empty, ask the human for it. Ask the human nothing else.

@@ -36,7 +36,7 @@ Read `ravintio-north-star/templates/{artifact}.template.md` immediately before y
 |--------------------|------------|
 | Any loop (before entering it) | Load the `ravintio-loop-runner` skill |
 | A hard limit or a reply convention that `CLAUDE.md` names | `references/orchestrator-hard-limits.md` |
-| Before you spawn a subagent | `references/orchestrator-subagent-dispatch.md` |
+| Spawning a subagent | `references/orchestrator-subagent-dispatch.md` |
 | A brief that describes a fix or a small change | `references/orchestrator-light-discovery.md` |
 | Opening a fresh P0, or sizing and splitting a release | `references/orchestrator-discovery-coaching.md` |
 | Detecting or confirming an adoption mode, or a retrofit scan | `references/orchestrator-adoption-modes.md` |
