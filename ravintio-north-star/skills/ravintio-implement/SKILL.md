@@ -56,9 +56,9 @@ For each component at `src/{component-id}/`, build application code, shared type
 ## Inline units
 
 <!-- rule: implement-inline-unit -->
-- **An inline unit runs the TDD loop in your own context.** It is a unit of class `content` that applies agreed text or changes one file. Write its failing test, then run `node ravintio-north-star/scripts/build-log-mark.mjs RED {unit}`. Make the change, run the test, then run the script with `GREEN {unit}`. Then run it with `Done {unit} --class content --tier inline --effort none`. The script reads the clock and appends the `RED:`, `GREEN:`, and `Done:` lines, so never type a time. It dispatches no subagent and skips the refactor step and the improvement loop.
+- **An inline unit runs the TDD loop in your own context.** It is a unit of class `content` that applies agreed text or changes one file. Write its failing test, then run `node ravintio-north-star/scripts/build-log-mark.mjs RED {unit} -- {check command}`. Make the change, then run the script with `GREEN {unit} -- {check command}`. Then run it with `Done {unit} --class content --tier inline --effort none`. The script runs the check, reads the clock, and appends each line. It dispatches no subagent and skips the refactor step and the improvement loop.
 
-<!-- rule: imp-marker-timing --> **Run the unit's check between RED and GREEN.** A code unit runs its failing test. A docs unit runs a test that reads the doc, or the docs ship check, `node ravintio-north-star/scripts/docs-check.mjs ship --base origin/main`. A GREEN in the same second as its RED waits for the next second.
+<!-- rule: imp-marker-timing --> **The unit's check runs between RED and GREEN.** A code unit's check is its failing test. A docs unit logs no RED. Its check is a test that reads the doc, or the docs ship check. A GREEN in the same second as its RED waits for the next second.
 
 <!-- rule: orc-impl-rework --> For each attempt on a requirement after the first, append `Rework: REQ-{nnn} ({unit}): {reason} ({ISO-8601 timestamp})` to the build log. Name the unit whose code or test the fix touched. The marker forms are in `ravintio-north-star/standards/workflow-governance-standards.md`.
 

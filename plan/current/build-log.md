@@ -49,6 +49,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T07:05:11Z` |
+| End | `2026-12-31T07:05:21Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `10` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2026-12-31T07:05:21Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T07:05:21Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -58,3 +74,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- In progress: U1 (2026-12-31T07:06:13Z)
+- RED: U1 (2026-12-31T07:06:14Z)
+- GREEN: U1 (2026-12-31T07:07:40Z)
+- Done: U1 (code, inline, none, 2026-12-31T07:07:40Z)
+- Tests run: REQ-001 and REQ-002: true-markers.test.mjs 9 passed, and 7 affected files passed (2026-12-31T07:07:41Z)
+- In progress: U2 (2026-12-31T07:07:41Z)
+- In progress: U3 (2026-12-31T07:07:41Z)

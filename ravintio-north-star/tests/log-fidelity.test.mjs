@@ -48,7 +48,7 @@ function mark(text, args, clock) {
   const dir = temp();
   const file = join(dir, "build-log.md");
   writeFileSync(file, text);
-  const r = runScript("scripts/build-log-mark.mjs", [...args, "--log", file], { env: { RAVINTIO_MARK_CLOCK: clock } });
+  const r = runScript("scripts/build-log-mark.mjs", [...args, "--log", file, ...(args[0] === "GREEN" ? ["--", process.execPath, "-e", "0"] : [])], { env: { RAVINTIO_MARK_CLOCK: clock } });
   return { r, after: readFileSync(file, "utf8") };
 }
 
@@ -97,7 +97,7 @@ test("req-002-green-wait: a GREEN right after its RED waits for the next second"
   const file = join(dir, "build-log.md");
   writeFileSync(file, "# Build Log\n\n### P2: Implement\n");
   for (const kind of ["RED", "GREEN"]) {
-    const r = runScript("scripts/build-log-mark.mjs", [kind, "U1", "--log", file], { env: { RAVINTIO_MARK_CLOCK: "" } });
+    const r = runScript("scripts/build-log-mark.mjs", [kind, "U1", "--log", file, ...(kind === "GREEN" ? ["--", process.execPath, "-e", "0"] : [])], { env: { RAVINTIO_MARK_CLOCK: "" } });
     assert.equal(r.status, 0, r.stderr);
   }
   const text = readFileSync(file, "utf8");

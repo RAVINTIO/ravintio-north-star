@@ -72,8 +72,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: {unit} ({ISO-8601 timestamp})
 - RED: {unit} ({ISO-8601 timestamp})
 - GREEN: {unit} ({ISO-8601 timestamp})
-- RED: {unit} ({class}, {ISO-8601 timestamp}), a unit with no executable check logs class docs
-- GREEN: {unit} ({class}, {ISO-8601 timestamp})
+- GREEN: {unit} ({class}, {ISO-8601 timestamp}), a docs unit logs class docs and no RED line
 - Done: {unit} ({class}, {tier}, {effort}, {ISO-8601 timestamp})
 - Pin update: {suite file}: {reason} ({ISO-8601 timestamp}), a planned pin edit that the plan names
 - Resumed after interruption: {unit} rerun, {stash note}

@@ -76,10 +76,10 @@ The table's tier replaces the skill's `recommended_model` for that dispatch. The
 A human does not override a tier. Effort maps to the Agent tool `effort` value on Claude Code. A host with no effort control records the effort and passes nothing.
 
 <!-- rule: dispatch-done-line -->
-The unit's `Done:` line takes the form `- Done: {unit} ({class}, {tier}, {effort}, {ISO-8601 timestamp})`. Write the fields with class first and tier second. An inline unit logs tier `inline` and effort `none`. `ravintio-north-star/scripts/build-log-mark.mjs` appends the line with a clock-read time. The script refuses a class outside the five and an inline or docs unit with no earlier `RED:` and `GREEN:` line. `build-log-check.mjs` finds `inline` or `docs` in any of the first three fields, and it flags a value outside its own field.
+The unit's `Done:` line takes the form `- Done: {unit} ({class}, {tier}, {effort}, {ISO-8601 timestamp})`. Write the fields with class first and tier second. An inline unit logs tier `inline` and effort `none`. `ravintio-north-star/scripts/build-log-mark.mjs` appends the line with a clock-read time. The script refuses a class outside the five and an inline unit with no earlier `RED:` and `GREEN:` line. A docs unit needs its `GREEN:` line only. `build-log-check.mjs` finds `inline` or `docs` in any of the first three fields, and it flags a value outside its own field.
 
 <!-- rule: dispatch-docs-markers -->
-A `docs` unit has no failing test, but it still logs a `RED:` and a `GREEN:` line. Run `node ravintio-north-star/scripts/build-log-mark.mjs RED {unit} --class docs`, then the same command with `GREEN`. Each line carries the class, and the script reads the clock. The `GREEN:` line follows a check that passed, such as the prose check. Then log `Done` with class `docs`. `build-log-check.mjs` requires both markers for a `docs` `Done:` line. Backlog entry 0000410 filed the rule.
+A `docs` unit has no failing test, so it logs no `RED:` line. Run `node ravintio-north-star/scripts/build-log-mark.mjs GREEN {unit} --class docs -- {command}` with a check such as the prose check. Then log `Done` with class `docs`. `build-log-check.mjs` requires the `GREEN:` line for a `docs` `Done:` line.
 
 ### Unit report
 
@@ -165,7 +165,7 @@ After ravintio-refactor confirms all-suite GREEN, ravintio-implement runs up to 
 
 The run speed is in `plan/.run-speed`. It holds `fast` or `standard`. A missing or unknown value counts as `standard`. See the orchestrator skill.
 
-<!-- rule: ob-bundle-branch --> **Bundles.** At either speed, P2 builds the independent features of a bundle in parallel on the one branch, in the main folder. Use no worktree. The lead builds the shared pieces first, and then dispatches one subagent per feature with the files it may write. Subagents write code and tests and commit nothing. The lead runs the suite, logs the markers, and makes one commit per feature, so a failed check points at its feature. This replaces the commit rules below for a bundle.
+<!-- rule: ob-bundle-branch --> **Bundles.** At either speed, P2 builds the independent features of a bundle in parallel on the one branch, in the main folder. Use no worktree. The lead builds the shared pieces first, and then dispatches one subagent per feature with the files it may write. Subagents write code and tests and commit nothing. Each subagent logs its own `RED` and `GREEN` with `build-log-mark.mjs`, so the times are the real ones. The lead runs the suite, logs `Done`, and makes one commit per feature, so a failed check points at its feature. This replaces the commit rules below for a bundle.
 
 At `fast`, a phase dispatches every unit of its fast batch in one message. It makes one `Agent` call per unit and passes `model` on each.
 
