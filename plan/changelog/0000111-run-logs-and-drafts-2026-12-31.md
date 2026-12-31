@@ -42,7 +42,7 @@ The run log and the drafts stated things that no check confirmed. The human aske
 
 ## Validation results
 
-- Full suite in a clean clone: 407 passed, 0 failed, 2 skipped.
+- Full suite in a clean clone: 410 passed, 0 failed, 2 skipped.
 - One subagent logged its own markers in this run. Its `RED` and `GREEN` stand 158 seconds apart.
 - A draft for roadmap row 57 in a scratch clone held a gap for each stale fact that the script knows.
 - Judgements such as "none new, none inherited" stay as text in a P3 draft, so the agent must check each one.
