@@ -104,7 +104,9 @@ At P0, the run records the suites that fail on the base commit in `plan/current/
 
 <!-- rule: ci-lanes --> **CI lanes.** A PR runs lint, types, unit and integration tests, a build, and the browser tests. Keep it under the target above:
 
-- Run mutation, soak, load, and extra-browser suites in a nightly workflow. A nightly failure becomes a backlog entry.
+- Run mutation, soak, load, and extra-browser suites in a nightly workflow. Start it from `templates/nightly-workflow.template.yml`.
+- Measure with `scripts/ci-lanes.mjs` and follow the [CI lanes steps](reference/ci-lanes.md) before you move a job. If the saving is small, move nothing.
+- A failed nightly run becomes the first row of the next bundle.
 - Split the slowest suite into parallel jobs, by browser or by shard.
 - Skip the app jobs on a PR that changes only `plan/`, `docs/`, or Markdown files.
 - Set `timeout-minutes` on every job, at two to three times its usual length.

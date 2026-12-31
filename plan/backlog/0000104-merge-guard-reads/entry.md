@@ -28,3 +28,64 @@ Let one command through when it is a `gh pr list`, `gh pr view`, or `gh run list
 ## Why Deferred
 
 The hook guards the agent's own merges. The agent does not loosen a guard on its own actions, so the human makes or applies this change.
+
+## Proposal
+
+`merge-guard.patch` in this folder changes the pack hook so that plain read-only `gh` calls pass. `merge-guard-reads.test.mjs` holds its tests. This bundle changes neither the live hook nor the pack hook.
+
+### What the patch allows
+
+The tripwire and the two squash-merge shapes stay as they are. A tripped command also passes when the whole command is one of these calls:
+
+- `gh pr list`, `gh pr view`, or `gh run list`, with the read flags that `READ_FLAGS` lists.
+- `gh api` with one REST path and these flags: `-q`, `--jq`, `-t`, `--template`, `-i`, `--include`, `--paginate`, `--slurp`, and `--silent`.
+
+Quoted arguments work. Single quotes can hold any text on one line. Double quotes cannot hold `$`, a backtick, a backslash, or `!`.
+
+A GET on a merge path, such as `gh api repos/{owner}/{repo}/pulls/12/merge`, now passes. It asks GitHub for the merge state of the PR and changes nothing.
+
+### What the patch still blocks
+
+- Every word that starts with a hyphen and is not in the flag list. That covers each method, field, input, header, and browser flag in any spelling.
+- The `graphql` endpoint, a full URL, a path with a `%` sign, and a `..` path segment.
+- A chain, pipe, redirect, or substitution.
+- A newline or other control character.
+- A glob, brace, backslash, or comment.
+- A variable assignment or another program before `gh`.
+- Every other `gh` command that trips the wire.
+
+### Known limits
+
+- The hook does not see `gh` aliases, shell aliases, shell functions, or another `gh` on the `PATH`.
+- The word rules assume bash or zsh. Another shell, such as PowerShell under Codex on Windows, can read quotes and commas differently.
+- The patch keeps the tripwire. A merge call with split words misses it, as backlog 0000109 describes.
+- The flag lists come from the agent's knowledge of `gh`. No `gh help` output confirmed them.
+- Some reads stay blocked:
+  - a path with `{owner}` or `{repo}` placeholders
+  - a short flag with its value attached, such as `-L5`
+  - a flag value that starts with a hyphen, unless `=` joins it to a long flag
+  - a read with `2>&1` or `| head` after it
+  - `gh run view` and `gh repo view`
+
+### Apply steps
+
+Run each step from the repo root.
+
+1. Apply the patch: `git apply plan/backlog/0000104-merge-guard-reads/merge-guard.patch`.
+2. Move the test file: `mv plan/backlog/0000104-merge-guard-reads/merge-guard-reads.test.mjs ravintio-north-star/tests/`.
+3. Run both test files: `node --test ravintio-north-star/tests/merge-guard.test.mjs ravintio-north-star/tests/merge-guard-reads.test.mjs`.
+4. Copy the hook: `cp ravintio-north-star/hooks/enforcement/merge-guard.mjs .claude/hooks/enforcement/`. A rerun of setup does the same.
+5. In `ravintio-north-star/standards/hook-enforcement.md`, add this sentence to the `merge-guard` rule: "A plain read-only `gh pr list`, `gh pr view`, `gh run list`, or `gh api` GET call also passes."
+6. Delete the folder `plan/backlog/0000104-merge-guard-reads`.
+7. Update the index: `node ravintio-north-star/scripts/backlog-index.mjs`.
+8. Commit the changes.
+
+### Test result
+
+The agent ran these on 2026-12-31 with Node v26.15.1, on scratch copies.
+
+| Run | Result |
+|-----|--------|
+| New tests, unpatched hook | 160 pass, 24 fail. Each failure is a read that the hook blocks |
+| New tests, patched hook | 184 pass, 0 fail |
+| `merge-guard.test.mjs`, patched hook | 32 pass, 0 fail |

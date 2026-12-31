@@ -73,6 +73,19 @@ Then cut the hours from a goal to working software. The human set this on 2026-1
 - Measure the hours from goal to merge.
 - Stop `merge-guard` from blocking read-only commands.
 
+Then make the pack apply the build-speed improvements itself, so a product repo needs no hand-written prompt. The human set this on 2026-12-31. Version 0.51.0 already ships the bundle rules, the goal queue, the lean records, `goal-next.mjs`, and `lead-time.mjs`. Read ADR-0079 first, and do not rebuild those. Ship these as one bundle, on one branch with one PR:
+
+- **Complete update:** After the pack copy, `setup.sh --update` and `setup.ps1` add a missing `## Next goals` section to `plan/north-star.md`. If `speed` is `standard`, they offer `fast` and change it only when the human agrees. They never touch the goals, the status, or the quality bar.
+- **CI lanes:** A script reads recent PR runs with `gh` and prints the time per job. It flags mutation, soak, load, and extra-browser jobs, and estimates the wall time that a move to nightly saves. A nightly workflow template and its steps ship with it. A move keeps the score floors, client counts, and durations. Make no move if the saving is small, or if the quality bar requires the tests on every PR. An ADR in the product repo records that exception.
+- **CI lane test cases:** Proximity chat runs parallel PR jobs of 18 minutes (mutation), 10 (long soak), and 9 (end-to-end), so the first two move. Event-storming runs parallel jobs of 5 to 7 minutes, so nothing moves.
+- **Nightly runs:** They start on `schedule` and `workflow_dispatch` only, never on a push. A failed nightly run becomes the first row of the next bundle.
+- **Post-merge records:** No PR holds only records. They go in the feature PR or the next bundle.
+- **Stale clones:** At session start, fetch. Warn when the clone is behind GitHub `main`, or sits on a branch whose feature has shipped. Never discard uncommitted work.
+- **`merge-guard` (backlog 0000104):** Do not change the live hook. Write the read-only fix and its tests as a proposal for the human to apply. This replaces the `merge-guard` line of the goal before it.
+- **Live proof:** Build this bundle with parallel subagents on the one branch. Run `lead-time.mjs` on the run. Report lead, active, idle, and Ship share, and whether the subagents worked without a clash.
+
+Do not change the event-storming or proximity chat repos in this goal.
+
 ## Next goals
 
 None.
