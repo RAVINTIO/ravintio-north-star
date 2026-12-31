@@ -103,3 +103,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, primary, high, 2026-12-31T06:35:45Z)
 - U2 unit report: RED at 06:33:25 and GREEN at 06:34:58 UTC, read by the subagent. The lead logged both markers after its review (2026-12-31T06:35:45Z)
 - Tests run: REQ-002: ci-lanes.test.mjs 23 passed, build-speed.test.mjs 10 passed (2026-12-31T06:35:45Z)
+- Rework: REQ-003 (U3): one test of the review report read Step 6 for text that moved to north-star-files.md. The test now reads both files (2026-12-31T06:36:28Z)
