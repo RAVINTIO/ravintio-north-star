@@ -66,7 +66,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 52 | 0000110-guards-and-queue | Guards and goal queue | One bundle: `merge-guard` catches split merge calls, `goal-next.mjs` keeps fences and line endings, `post-squash.mjs` takes an empty PR cell, and the run start checks the commit email | shipped | [#71](https://github.com/RAVINTIO/ravintio-north-star/pull/71) |
 | 53 | 0000111-run-logs-and-drafts | Run logs and drafts | One bundle: true marker times from subagents, a tested GREEN, stricter log lines, fresh facts in every draft, and no early `Achieved` time | shipped | [#72](https://github.com/RAVINTIO/ravintio-north-star/pull/72) |
 | 54 | 0000112-earlier-checks | Earlier checks | One bundle: size-cap warnings, room in the capped files, plans that list the living docs, a named prose command, and ranked token sources | shipped | [#73](https://github.com/RAVINTIO/ravintio-north-star/pull/73) |
-| 55 | 0000113-live-proof | Live proof | One bundle: `setup.ps1 --update` and the nightly workflow run for real, and the record holds the lead time of rows 52 to 54 | planned | - |
+| 55 | 0000113-live-proof | Live proof | One bundle: `setup.ps1 --update` and the nightly workflow run for real, and the record holds the lead time of rows 52 to 54 | active | - |
 | 56 | 0000114-language-standards | Language standards | The 30 placeholder files across 15 languages hold standards from official documentation | planned | - |
 | 57 | 0000115-remeasure-run-16 | Sixteenth re-measure run | The same small run after `/clear`, after rows 52 to 56 | planned | - |
 | 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | A repeat of row 57 after `/clear`, so the pair shows the spread | planned | - |
@@ -202,3 +202,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-31T07:22:50Z: 0000111-run-logs-and-drafts set to shipped (PR 72 squashed into main).
 - 2026-12-31T07:23:01Z: 0000112-earlier-checks set to active (first planned row).
 - 2026-12-31T07:43:48Z: 0000112-earlier-checks set to shipped (PR 73 squashed into main).
+- 2026-12-31T07:44:02Z: 0000113-live-proof set to active (first planned row).
