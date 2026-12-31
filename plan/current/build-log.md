@@ -92,3 +92,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-004: run-scripts.test.mjs 17 passed (2026-12-31T06:57:39Z)
 - The agent built all four units inline, because each one changes one or two small files. The fast batch of subagents did not run (2026-12-31T06:57:39Z)
 - Rework: REQ-001 (U1): the first word scan tripped on a git log option that ends in pr. The scan now needs pr as a whole word (2026-12-31T06:57:39Z)
+- RED: U5 (2026-12-31T06:57:53Z)
+- GREEN: U5 (2026-12-31T06:58:07Z)
+- Done: U5 (docs, inline, none, 2026-12-31T06:58:07Z)
+- Rework: REQ-004 (U5): the architecture overview passed its word limit. The agent cut one clause (2026-12-31T06:58:07Z)

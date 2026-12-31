@@ -86,6 +86,7 @@
 | [ADR-0078](adr/0078-ignore-harness-copies.md) | The repo and pack `.gitignore` list every harness folder and boot file, and setup leaves an existing `.gitignore` alone | accepted |
 | [ADR-0079](adr/0079-build-faster.md) | A roadmap row holds a bundle, goals queue, light runs write fewer records, and a script measures lead time | accepted |
 | [ADR-0080](adr/0080-self-applied-speed.md) | Setup completes the north star, a script measures CI lanes, records ride in feature PRs, and a session start checks the clone | accepted |
+| [ADR-0081](adr/0081-guards-and-queue.md) | The merge-guard proposal reads joined text, the goal move shares one outline, and the run start warns about the commit email | proposed |
 
 ## Status key
 
