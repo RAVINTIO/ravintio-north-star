@@ -111,3 +111,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- OS gap: local macos, CI ubuntu (2026-12-31T07:33:05Z)
+- Tests run: P3 suite in a clean clone: 436 passed, 0 failed, 2 skipped. Working tree: 438 passed. Baseline failures: none new (2026-12-31T07:33:06Z)
+- Setup ran on the committed pack, so CLAUDE.md and .claude hold the text of this branch (2026-12-31T07:33:06Z)
+- Next in P3: changelog, security report, docs edit pass, and acceptance evidence. The docs diff passes 30 lines, so one subagent runs the pass. Then P4 with version 0.55.0 (2026-12-31T07:33:06Z)
