@@ -22,7 +22,7 @@ import { basename, dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { roadmapRow } from './run-facts.mjs';
+import { holdsGap, roadmapRow } from './run-facts.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REVIEW_CAP = 20;
@@ -87,7 +87,7 @@ function draft(from) {
     console.log(`wrote ${target}`);
     text.split('\n').forEach((line, i) => {
       const ids = line.match(/(?<!\d)\d{7}(?!\d)/g) ?? [];
-      if (line.includes('{{gap') || ids.some((id) => id !== fid.slice(0, 7)) || (titleCheck && line.startsWith('**Feature:**'))) reviews.push(`Review: ${target}:${i + 1}: ${line.trim().slice(0, 120)}`);
+      if (holdsGap(line) || ids.some((id) => id !== fid.slice(0, 7)) || (titleCheck && line.startsWith('**Feature:**'))) reviews.push(`Review: ${target}:${i + 1}: ${line.trim().slice(0, 120)}`);
     });
   };
 
@@ -144,7 +144,7 @@ function request(out, title, head) {
     governance ? `## Workflow governance\n\n${governance}` : 'Workflow governance: not measured (no section in the build report)',
   ].join('\n\n') + '\n';
 
-  if (body.includes('{{gap')) refuse('the PR body holds a {{gap}}. Fill it in the changelog, the evidence, or the build report');
+  if (holdsGap(body)) refuse('the PR body holds a {{gap}}. Fill it in the changelog, the evidence, or the build report');
   const scratch = mkdtempSync(join(tmpdir(), 'ship-draft-'));
   try {
     writeFileSync(join(scratch, 'body.md'), body);

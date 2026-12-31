@@ -50,7 +50,7 @@ test("req-002-p0-draft: a line with another feature id gets a Review line, and a
   assert.equal(r.status, 0, r.stderr);
   assert.equal(read(dir, "design.md"), "mine\n");
   assert.match(r.stdout, /kept plan\/current\/design\.md/);
-  assert.match(r.stdout, /^Review: plan\/current\/discovery\.md:5: - Comparison run: 0000002/m);
+  assert.match(r.stdout, /^Review: plan\/current\/discovery\.md:5: \{\{gap: this fact named 0000002\}\}$/m);
   assert.doesNotMatch(r.stdout, /Review: [^\n]*0000009-demo-run-3 starts/);
 });
 
@@ -245,8 +245,8 @@ test("req-001-fresh-facts: AC-2 the drafts name the last two re-measures and the
   assert.match(text, /- It compares with 0000006 and 0000004\./);
   assert.match(text, /  - `0000004-demo-run-2`: 8,000\n  - `0000006-r-d`: 7,000\n- In/);
   assert.match(text, /- In 0000006, P0 took 4 responses\./);
-  assert.match(text, /- Rows 0000002 and 0000044 shipped first\./, "a list with a non-re-measure id stays");
-  assert.match(text, /- Runs 0000006 and 0000001 began elsewhere\./, "a list without the comparison run stays");
+  assert.match(text, /^- \{\{gap: this fact named 0000002 and 0000044\}\}$/m, "a list with a non-re-measure id is a gap");
+  assert.match(text, /^- \{\{gap: this fact named 0000006 and 0000001\}\}$/m, "a list without the comparison run is a gap");
   assert.match(text, /- It repeats 0000006, and compares with 0000004 and 0000006\./);
   assert.doesNotMatch(r.stdout, /Review: [^\n]*(compares with|P0 took|`0000006-r-d`)/);
   const p1 = draft(dir, [NEW, "--from", ARCHIVE, "--phase", "1"]);

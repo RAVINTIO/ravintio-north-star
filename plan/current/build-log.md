@@ -88,3 +88,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U4 (docs, 2026-12-31T07:09:26Z)
 - Done: U4 (docs, inline, none, 2026-12-31T07:09:26Z)
 - Rework: REQ-001 (U4): the architecture overview passed its word limit by 3 words. The new GREEN check caught it (2026-12-31T07:09:27Z)
+- RED: U2 (2026-12-31T07:10:41Z)
+- GREEN: U2 (2026-12-31T07:13:19Z)
+- Done: U2 (code, primary, high, 2026-12-31T07:14:27Z)
+- Tests run: REQ-003: draft-gaps.test.mjs 8 passed, and 4 affected files passed (2026-12-31T07:14:28Z)
+- U2 went to one parallel subagent. It logged its own RED and GREEN through the script while the lead built U3 and U4 (2026-12-31T07:14:28Z)

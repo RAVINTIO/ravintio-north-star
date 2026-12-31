@@ -17,6 +17,8 @@
 //   summary --self-corrections N [--skipped list]
 //        Closes P4 and appends the Summary, with each total worked out from the blocks.
 //   confirm [--design F]: the design stamp and the confirmed line (0000081)
+//        Refuses a leftover {{gap}} in the design, or in discovery.md or feature-brief.md
+//        beside it (0000111, ADR-0082).
 //   next <n> --skills S: closes P<n> and opens P<n+1>, with the close and open flags (0000083)
 //        Refuses an existing Summary or a P4 block that is not open.
 //
@@ -26,9 +28,10 @@
 // changes no file. build-log-close.mjs still resets P4 at the squash (ADR-0020).
 
 import { readFileSync, writeFileSync, lstatSync, existsSync, mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import { checkText } from '../hooks/enforcement/prose-rules.mjs';
 import { hasTypedTime, lockLog, TYPED_TIME } from './build-log-write.mjs';
+import { holdsGap } from './run-facts.mjs';
 
 const NAMES = ['Discovery', 'Plan', 'Implement', 'Validate and Accept', 'Ship'];
 // The argument form of each command, printed on an unknown command (0000077 REQ-003).
@@ -256,6 +259,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
     refuse(`no design at ${designFile}`);
   }
   if (/^Agent confirmed against/m.test(design)) refuse(`${designFile} already holds a confirmation line`);
+  for (const file of [designFile, ...['discovery.md', 'feature-brief.md'].map((f) => join(dirname(designFile), f))]) {
+    if (existsSync(file) && holdsGap(readFileSync(file, 'utf8'))) refuse(`${file} holds a leftover {{gap}}. Write the fact it names`);
+  }
   const text = read();
   if (!blocks(text).length) refuse('the log has no phase block');
   const d = new Date(time);

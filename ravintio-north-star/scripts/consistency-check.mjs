@@ -46,6 +46,9 @@
  *  11. ADR decider (ADR-0005): each docs/adr ADR that the run references,
  *      and each proposed one, holds a "**Decided by:** agent | human" line.
  *
+ *  12. Leftover gap (0000111, ADR-0082): no .md file, requirements included,
+ *      holds a "{{gap: ...}}" that p0-draft.mjs left.
+ *
  * A finding that echoes a story map row label prints at most 200 characters of
  * it, with a trailing marker if it cut the label (feature 0000198).
  *
@@ -54,6 +57,7 @@
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { gapFiles } from "./run-facts.mjs";
 
 const dir = process.argv[2] ?? join(process.cwd(), "plan", "current");
 const findings = [];
@@ -353,6 +357,9 @@ if (design === null) {
 } else if (!/^##\s+(Scope|Component Paths)\s*$/im.test(design)) {
   findings.push("design.md: no '## Scope' or '## Component Paths' section — component paths undeclared");
 }
+
+// ---- 12: leftover gap (0000111, ADR-0082) ------------------------------------
+for (const f of gapFiles(dir)) findings.push(`${f}: holds a leftover {{gap}}. Write the fact it names`);
 
 // ---- report ------------------------------------------------------------------
 if (findings.length === 0) {
