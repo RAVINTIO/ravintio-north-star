@@ -12,4 +12,5 @@ Root cause assessment: <code | spec-ambiguity | test-bug | environment | depende
 Recommended action: <what the human should decide>
 ```
 
+- **If a suite fails**, read the failed names. Pack runner output lists them under `Failed suites:`. TAP output prints each as a top-level `not ok` line.
 - **If a failure reveals a requirements ambiguity**, record it in `src/{component-id}/docs/quirks.md` and resolve it from the north star. If the north star can't settle it, take the north-star conflict stop.

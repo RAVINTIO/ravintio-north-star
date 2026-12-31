@@ -5,21 +5,18 @@ description: Archive, build assessment, changelog, version, PR, green CI, and th
 
 # RAVINTIO - ship
 
-> You close the run and squash-merge it. You add no features.
-
 <!-- rule: orc-prefix-p4 --> **Prefix.** Begin every reply with `P4 Ship:`, in the form `{prefix} {Status}: {one-liner}`, as in `P4 Ship: Starting: {one-liner}`.
 
-**Times.** Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one. `build-log-check.mjs` fails a time later than its commit.
+**Times.** Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one.
 
 ## Hard Limits
 
-1. Every response begins with `P4 Ship:`.
-2. Do not modify application code or pack files during this phase.
-3. Never skip the archive step. A populated `plan/current/` breaks resume detection for the next feature.
-4. <!-- rule: rm-ship-hard-limit-mode --> No human gate. Raise the PR without a stop.
-5. <!-- rule: shp-hard-limit-merge --> Merge only after a clean P3 and green CI, with one of the two squash-merge shapes that `merge-guard` allows. The agent never commits to `main` directly. See `references/ship-prs-into-main.md`.
-6. Credentials are never in your context.
-7. No routine questions. Exception stops still apply.
+1. Do not modify application code or pack files during this phase.
+2. Never skip the archive step. A populated `plan/current/` breaks resume detection for the next feature.
+3. <!-- rule: rm-ship-hard-limit-mode --> No human gate. Raise the PR without a stop.
+4. <!-- rule: shp-hard-limit-merge --> Merge only after a clean P3 and green CI, with one of the two squash-merge shapes that `merge-guard` allows. The agent never commits to `main` directly.
+5. Credentials are never in your context.
+6. No routine questions. Exception stops still apply.
 
 ## Pack Index
 
@@ -32,7 +29,7 @@ description: Archive, build assessment, changelog, version, PR, green CI, and th
 
 ## Sequence
 
-Work through the steps in order. Write each step's artifacts to disk and commit them as they land. Do not batch commits.
+Work through the steps in order. Commit each step's artifacts as they land.
 
 ### Step 1: Changelog
 
@@ -58,7 +55,7 @@ If `plan/current/.skips` exists, record its contents in the changelog under `## 
 
 ### Step 3: Build-log summary
 
-Fill the Summary table in `plan/current/build-log.md` with `node ravintio-north-star/scripts/build-log-phase.mjs summary --self-corrections {n}`. Add `--skipped {list}` for any skipped phase. First log a `Self-corrections:` line with `build-log-phase.mjs line`. The script also closes the P4 block.
+Fill the Summary table in `plan/current/build-log.md` with `node ravintio-north-star/scripts/build-log-phase.mjs summary --self-corrections {n}`. Add `--skipped {list}` for any skipped phase. First log a `Self-corrections:` line with `build-log-phase.mjs line`.
 
 <!-- rule: shp-build-log-check-run --> Then run the check before Step 4 and the archive:
 
@@ -78,10 +75,9 @@ node ravintio-north-star/scripts/build-log-check.mjs plan/current/build-log.md
 
 1. Search the repo for links pointing at `plan/current/...` (living docs, `docs/decisions-index.md`, `src/*/docs/`). Update each to the archive path that Step 5.4 prints.
 2. <!-- rule: shp-archive-adrs --> Set each of the run's ADRs in `docs/adr/` to status `accepted`. Add one row per new ADR to `docs/decisions-index.md`: the `[ADR-{NNNN}]` link, the title, and the status. The archive links to `docs/adr/` and holds no copy.
-3. Write the agent's sections of the build report to `plan/current/build-report.md`, as Step 6 lists them.
-4. <!-- rule: shp-archive-copy --> Run `node ravintio-north-star/scripts/run-archive.mjs {feature-id}` from the repo root. It archives the run and prints the paths to commit. If the script refuses, fix what it names and run it again.
+3. Write the agent's sections of the build report, as Step 6 lists them.
+4. <!-- rule: shp-archive-copy --> Run `node ravintio-north-star/scripts/run-archive.mjs {feature-id}` from the repo root. If the script refuses, fix what it names and run it again.
 5. <!-- rule: shp-archive-git-add --> `git add` everything: the archive, the deletions, and the link updates. Use the paths that `run-archive.mjs` prints. Untracked artifacts must not be left behind. Check with `git status --porcelain` before committing.
-   - Write each `git add` path as a literal. Never pass a path as a shell variable.
 
 ### Step 6: Build assessment
 
@@ -115,7 +111,7 @@ If a local-git-only override is active, follow `references/ship-pr-exceptions.md
 
 <!-- rule: orc-ship-pr-autonomous --> Otherwise push the branch and raise the PR without asking.
 
-<!-- rule: shp-pr-title-body --> Title: `{feature-id}: {one-line summary}`. Here `{feature-id}` is the first 7 digits of the feature id, as in `0000392`. Body: summary bullets, key decisions, validation results, test plan. Add an `## Acceptance evidence` section with the contents of the archived `acceptance-evidence.md`. Add the same `## Workflow governance` section from `build-report.md`, or the `Workflow governance: not measured ({reason})` line. A breach does not stop ship. PR bodies carry no AI attribution, such as `Co-Authored-By:` or `Claude-Session:` lines.
+<!-- rule: shp-pr-title-body --> Title: `{feature-id}: {one-line summary}`. Here `{feature-id}` is the first 7 digits of the feature id, as in `0000392`. Body: summary bullets, key decisions, validation results, test plan. Add an `## Acceptance evidence` section with the contents of the archived `acceptance-evidence.md`. Add the same `## Workflow governance` section from `build-report.md`, or the `Workflow governance: not measured ({reason})` line. PR bodies carry no AI attribution, such as `Co-Authored-By:` or `Claude-Session:` lines.
 
 <!-- rule: shp-pr-attribution-check --> Before the PR create call, run `check-attribution.mjs` on the body. The `--pr` mode below runs it. If it fails, remove the attribution lines and rerun. If it still fails, stop:
 
@@ -126,12 +122,8 @@ P4 Ship: Blocked: attribution line in the PR body.
 <!-- rule: orc-ship-pr-credential-scan --> Also scan the body for credential patterns, such as `ghp_` or `AKIA`. The `--pr` mode runs this scan too. If one matches, stop, and never print the value:
 
 ```
-P4 Ship: Blocked: possible credential in {path}. Remove it or confirm it is not a secret.
+P4 Ship: Blocked: possible credential in the PR body. Remove it or confirm it is not a secret.
 ```
-
-Use `the PR body` as `{path}`.
-
-Push the branch, then raise the PR with the REST call:
 
 <!-- rule: shp-pr-request-file --> After the archive, run `node ravintio-north-star/scripts/ship-draft.mjs {feature-id} --pr {file} --title {summary}`. It writes the request JSON with the title, head, base, and body. Without the script, write that file with the Write tool. Then run the create call as a command on its own: `gh api repos/{owner}/{repo}/pulls --input {file}`.
 

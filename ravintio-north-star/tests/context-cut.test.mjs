@@ -5,17 +5,9 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { PACK } from "./helpers.mjs";
+import { MAIN_CAP as BODY_CAP, MAIN_SKILLS as SKILLS } from "../scripts/size-caps.mjs";
 
-const SKILLS = [
-  "ravintio-north-star",
-  "ravintio-orchestrator",
-  "ravintio-plan",
-  "ravintio-implement",
-  "ravintio-validate-and-accept",
-  "ravintio-ship",
-];
 // The six bodies held 66,608 characters before the cut. The cap is 80% of that.
-const BODY_CAP = 53286;
 
 const body = (s) => readFileSync(join(PACK, "skills", s, "SKILL.md"), "utf8");
 const refs = (s) => {

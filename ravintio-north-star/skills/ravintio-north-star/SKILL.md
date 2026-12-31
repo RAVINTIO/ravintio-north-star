@@ -43,7 +43,7 @@ Skip this step if `plan/roadmap.md` exists. Otherwise follow `references/north-s
 
 ### Step 3: Pick the next feature
 
-1. Read `plan/roadmap.md` again. The human may have changed it. Then follow `## Before the next bundle` in `references/north-star-files.md`.
+1. Read `plan/roadmap.md` again. Then follow `## Before the next bundle` in `references/north-star-files.md`.
 2. If a row is `active`, resume it. Hand it to the orchestrator's resume detection.
 3. Otherwise take the first `planned` row. If none remains, go to Step 6.
 4. Before the start, check the row against the north star's Limits. If it breaks one, take the north-star conflict stop.

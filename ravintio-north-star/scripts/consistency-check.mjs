@@ -48,6 +48,8 @@
  *
  *  12. Leftover gap (0000111, ADR-0082): no .md file, requirements included,
  *      holds a "{{gap: ...}}" that p0-draft.mjs left.
+ *  13. Planned docs (0000112, ADR-0083): when a file in the "Branch-point reads" table
+ *      matches an update_when glob in docs/manifest/, the plan names that doc.
  *
  * A finding that echoes a story map row label prints at most 200 characters of
  * it, with a trailing marker if it cut the label (feature 0000198).
@@ -57,7 +59,8 @@
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { gapFiles } from "./run-facts.mjs";
+import { gapFiles, packPath } from "./run-facts.mjs";
+import { globToRegex, parseManifest } from "../hooks/enforcement/docs-rules.mjs";
 
 const dir = process.argv[2] ?? join(process.cwd(), "plan", "current");
 const findings = [];
@@ -360,6 +363,20 @@ if (design === null) {
 
 // ---- 12: leftover gap (0000111, ADR-0082) ------------------------------------
 for (const f of gapFiles(dir)) findings.push(`${f}: holds a leftover {{gap}}. Write the fact it names`);
+
+// ---- 13: planned docs (0000112, ADR-0083) -------------------------------------
+const manifestDir = join(dir, "..", "..", "docs", "manifest");
+if (planText !== null && existsSync(manifestDir)) {
+  const reads = section(planText, "Branch-point reads") ?? "";
+  const planned = [...reads.matchAll(/^\|\s*`([^`|]+)`\s*\|/gm)].map((m) => m[1].trim());
+  for (const f of readdirSync(manifestDir).filter((x) => x.endsWith(".yml")).sort()) {
+    const { value } = parseManifest(read(join(manifestDir, f)) ?? "");
+    if (!value.doc || !Array.isArray(value.update_when) || planText.includes(value.doc)) continue;
+    const globs = value.update_when.map(globToRegex);
+    const hit = planned.find((p) => globs.some((g) => g.test(packPath(p))));
+    if (hit) findings.push(`execution-plan.md: ${cap(hit)} triggers ${value.doc}, which the plan does not name`);
+  }
+}
 
 // ---- report ------------------------------------------------------------------
 if (findings.length === 0) {

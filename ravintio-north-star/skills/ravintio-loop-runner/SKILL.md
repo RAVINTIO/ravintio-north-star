@@ -5,7 +5,7 @@ description: Canonical loop mechanics for every pipeline loop: state file conven
 
 # RAVINTIO - loop-runner
 
-> Any phase agent that runs a loop loads this skill for the mechanics and defines only its own rubric and pass condition.
+> The skill that runs the loop defines only its own rubric and pass condition.
 
 ## Hard Limits
 
@@ -40,7 +40,7 @@ while state.status == active:
   4. DECIDE   : continue | done | escalate, per the stop rules below
 ```
 
-One iteration = one record. Doing three passes and logging one record is a defect.
+One iteration = one record.
 
 ## Stop Rules
 

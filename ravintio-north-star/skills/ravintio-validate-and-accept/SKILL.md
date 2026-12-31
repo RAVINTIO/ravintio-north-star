@@ -5,20 +5,18 @@ description: CI, security review, execution verification, and the acceptance evi
 
 # RAVINTIO - validate-and-accept
 
-> You prove the build works and accept it against its acceptance criteria.
-
 <!-- rule: orc-prefix-p3 --> **Prefix.** Begin every reply with `P3 Validate:`, in the form `{prefix} {Status}: {one-liner}`, as in `P3 Validate: Starting: {one-liner}`.
 
-**Times.** Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one. `build-log-check.mjs` fails a time later than its commit.
+**Times.** Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one.
 
-**Pack files.** Read each of these from the pack folder before the step that uses it:
+**Pack files.** Read each of these from `ravintio-north-star/` before the step that uses it:
 
-- `ravintio-north-star/templates/security-report.template.md`
-- `ravintio-north-star/templates/loop-state.template.md`
-- `ravintio-north-star/standards/code-quality-standards.md`
-- `ravintio-north-star/standards/testing-standards.md`
-- `ravintio-north-star/standards/build-target-standards.md`
-- `ravintio-north-star/standards/formatting-standards.md`
+- `templates/security-report.template.md`
+- `templates/loop-state.template.md`
+- `standards/code-quality-standards.md`
+- `standards/testing-standards.md`
+- `standards/build-target-standards.md`
+- `standards/formatting-standards.md`
 
 ---
 
@@ -30,6 +28,7 @@ description: CI, security review, execution verification, and the acceptance evi
 | A report that says a program is missing | `references/validate-missing-programs.md` |
 | Dispatching a subagent, or the `fast` speed | `references/validate-dispatch.md` |
 | When a check fails | `references/validate-self-correct.md` |
+| When the run changed a user-facing doc | `references/validate-docs-edit-pass.md` |
 | When the run changed a pack skill or hook | `references/validate-pack-edits.md` |
 | When the code leaves a critical or high finding unmitigated | `references/validate-security-stop.md` |
 
@@ -48,9 +47,9 @@ Run the stack's declared checks in this order:
 1. **Semantic correctness**: every requirement needs a mapped, executing test identifiable by req-ID. Every acceptance criterion needs a covering test. Produce a coverage table. A missing criterion is a failure, not a warning.
 2. **Lint**
 3. **Typecheck**
-4. <!-- rule: piv-p3-test-step --> **Test**: in a developer repo run the repo's own test command, which `node ravintio-north-star/scripts/baseline-command.mjs` prints. If a suite fails, read the failed names. Pack runner output lists them under `Failed suites:`. TAP output prints each as a top-level `not ok` line.
+4. <!-- rule: piv-p3-test-step --> **Test**: in a developer repo run the repo's own test command, which `node ravintio-north-star/scripts/baseline-command.mjs` prints.
    - <!-- rule: p3-clean-clone --> **Clean clone.** Commit your work, then run the suite in a clean clone of `HEAD` with `node ravintio-north-star/scripts/clean-clone-test.mjs -- {suite command}`. Start a long suite as a background run with a `timeout` of 7200000. If it prints an `OS gap:` line, copy that line to the build log.
-   - <!-- rule: p3-baseline-check --> **Baseline.** Save the output and run `node ravintio-north-star/scripts/baseline-failures.mjs check {output}`. Stop only on a `new:` suite. List each `inherited:` suite in the build report. The script reads the pack runner format and node:test TAP output. For another runner, compare the failing suites with `plan/current/baseline-failures.md` by name yourself, with the same rule.
+   - <!-- rule: p3-baseline-check --> **Baseline.** Save the output and run `node ravintio-north-star/scripts/baseline-failures.mjs check {output}`. Stop only on a `new:` suite. List each `inherited:` suite in the build report. If the script can't read the runner's output, compare the failing suites with `plan/current/baseline-failures.md` by name yourself, with the same rule.
    - <!-- rule: p3-rerun-failed --> **Rerun.** After a fix, rerun only the failed suites first.
    - <!-- rule: p3-full-suite --> **Full suite.** Run the full suite once, green apart from inherited suites, before acceptance.
 5. **Build**
@@ -89,10 +88,7 @@ Write `plan/current/verification-report.md`: what you started and how, then per 
 
 - <!-- rule: p3-docs-edit-pass --> Scope: changed user-facing docs. That means files under `docs/`, README files, and the changelog. Plan records under `plan/` are out of scope.
 - Count the lines the changed docs add with `git diff --numstat origin/{base}`. Under 30, run the pass inline. Otherwise dispatch a fresh-context subagent at the primary tier.
-- The pass reviews each changed doc against `ravintio-north-star/standards/writing-standards.md` for problems a script misses. Examples are items grouped in threes for rhythm, a packed definition, and a restating fragment.
-- The pass fixes what it finds. Log each change.
-- Loop mechanics follow `ravintio-loop-runner`, with loop id `docs-edit` and a cap of 3. The pass ends only when `node ravintio-north-star/scripts/prose-check.mjs check --files {changed docs}` exits 0.
-- After 3 failed cycles, escalate in the loop-runner format.
+- Run the pass as `references/validate-docs-edit-pass.md` sets. It ends only when `prose-check.mjs check` exits 0 on the changed docs.
 - If no user-facing doc changed, write `Skipped: docs edit pass (no user-facing doc changed)` in the build log.
 
 ## Security review
@@ -128,7 +124,5 @@ The evidence holds:
 - **Capability skills**: load one if it exists for the declared testing framework.
 
 ## Commit cadence
-
-Commit fix batches as they land.
 
 <!-- rule: p3-commit-reports --> **Commit each report as it lands.** Commit `verification-report.md`, `security-report.md`, and `acceptance-evidence.md` by explicit path right after you write each one. With no check pending, write all three in one response, one commit per report. After the first report, log the `### P3: Validate and Accept` block, then fill its end time at the close.
