@@ -1,7 +1,7 @@
 ---
 title: "ADR 0086: No wait for a clear"
 summary: "The loop never stops to ask for /clear. Each re-measure record notes how its session began, and a mean compares only with a like start."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
