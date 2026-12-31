@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T20:27:51Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-31T20:28:38Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `47` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -40,3 +40,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Track: light, because the run changes two rule texts (2026-12-31T20:28:37Z)
 - P0 exchange (behaviour): Q: when does the loop stop for a clear? / A: never, from the goal the human approved (2026-12-31T20:28:37Z)
 - Design confirmed: agent (2026-12-31T20:28:37Z)
+- Complete: P0 (2026-12-31T20:28:38Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T20:28:38Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
