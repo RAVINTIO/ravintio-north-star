@@ -55,7 +55,7 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 | Dependency | Type | Components That Use It |
 |-----------|------|----------------------|
 | GitHub REST API through `gh api` | API | ravintio-north-star |
-| GitHub Actions (`.github/workflows/ravintio.yml`) | CI | ravintio-north-star |
+| GitHub Actions (`.github/workflows/`) | CI | ravintio-north-star |
 | Node 22 built-ins, including `node:test` | runtime | ravintio-north-star |
 
 ## Key Architectural Decisions
@@ -75,5 +75,6 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 - ADR-0049 to ADR-0072: review fixes and token cuts, such as one short light-run section.
 - ADR-0079 and ADR-0080: bundles, and the build-speed rules that the pack applies itself.
 - ADR-0081: the goal move.
-- ADR-0082: tested markers, and marked gaps in drafts.
+- ADR-0082: tested markers and marked draft gaps.
 - ADR-0083: size warnings, and plans that name living docs.
+- ADR-0084: nightly Windows and macOS runs.
