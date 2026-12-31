@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T07:02:57Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-31T07:05:11Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `134` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -42,3 +42,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (drafts): Q: what replaces a fact that no script can refresh? / A: a marked gap, because an empty cell cannot mislead a reader (source: good practice) (2026-12-31T07:04:33Z)
 - Backlog pickup: 0000104 stays open until the human applies its patch (2026-12-31T07:04:33Z)
 - Run speed: fast (2026-12-31T07:04:34Z)
+- Complete: P0 (2026-12-31T07:05:11Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T07:05:11Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
