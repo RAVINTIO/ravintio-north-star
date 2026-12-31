@@ -1,7 +1,7 @@
 ---
 title: "ADR 0080: Self-applied build speed"
 summary: "Setup completes the north star, a script measures CI lanes, records ride in feature PRs, and a session start checks the clone."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
