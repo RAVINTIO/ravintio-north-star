@@ -785,3 +785,54 @@ ADR-0073 drafts this section from the meter output. It compares with the baselin
 - After the merge, `merge-guard` blocked a read-only status query (backlog 0000104). The check of the merge state took one more response.
 - `remeasure-draft.mjs` refused its first run, because the report heading did not read `The results:`. That refusal cost one response.
 - The session began after `/clear`.
+
+## Re-measure: 0000116-remeasure-run-17
+
+ADR-0073 drafts this section from the meter output. It compares with the baseline and the last two re-measures.
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000116-remeasure-run-17` |
+| PR | [#77](https://github.com/RAVINTIO/ravintio-north-star/pull/77) |
+| Change | A repeat of row 57 after `/clear`, so the pair shows the spread |
+| Run window | `2026-12-31T11:11:44Z` to `2026-12-31T11:16:24Z` |
+| Measured | `2026-12-31T11:16:50Z` |
+| Command | `node ravintio-north-star/scripts/remeasure-draft.mjs 0000116-remeasure-run-17 --pr 77 --body {file}`, which runs `token-meter.mjs plan/_archive/0000116-remeasure-run-17-2026-12-31/build-log.md` with and without `--until 2026-12-31T11:16:50Z` |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 4 | 136721 | 22532 | 159257 | 2 |
+| P1 | 2 | 83265 | 7845 | 91112 | 1 |
+| P2 | 4 | 183775 | 2594 | 186373 | 2 |
+| P3 | 8 | 382519 | 13576 | 396103 | 4 |
+| P4 | 8 | 474273 | 20514 | 494795 | 4 |
+| Total | 26 | 1260553 | 67061 | 1327640 | 13 |
+| post-merge (with `--until`) | 4 | 257094 | 5670 | 262768 | 2 |
+| Total with `--until` | 30 | 1517647 | 72731 | 1590408 | 15 |
+
+### Change from the baseline and the last two re-measures
+
+| Measure | Baseline | 0000096 | 0000115 | This run | Change from baseline | Change from 0000096 | Change from 0000115 |
+|---------|---------|---------|---------|---------|---------|---------|---------|
+| Total input tokens | 6180115 | 1192783 | 978726 | 1327640 | -4852475 (-78.5%) | +134857 (+11.3%) | +348914 (+35.6%) |
+| Responses | 61 | 12 | 11 | 13 | -48 (-78.7%) | +1 (+8.3%) | +2 (+18.2%) |
+| Mean tokens per response | 101313 | 99399 | 88975 | 102126 | +813 (+0.8%) | +2727 (+2.7%) | +13151 (+14.8%) |
+| Mean with `--until` | 101313 | 101898 | 94213 | 106027 | +4714 (+4.7%) | +4129 (+4.1%) | +11814 (+12.5%) |
+
+### Notes
+
+- The mean per response rose by 14.8% from 0000115, to 0.8% above the baseline.
+- P0 used 2 responses against 5 in 0000115.
+- P1 used 1 response against 1 in 0000115.
+- P2 used 2 responses against 1 in 0000115.
+- P3 used 4 responses against 1 in 0000115.
+- P4 used 4 responses against 3 in 0000115.
+- The post-merge row holds 2 responses up to the measure time.
+- The session began after `/clear`. No pack change landed since 0000115, and the model, the tool layer, and the run speed match.
+- The means of the pair differ by 14.8%. The fall of 10.5% that 0000115 showed is smaller than that, so the pair does not prove a cut from rows 47 to 56.
+- Three of the 4 responses in P3 dealt with a message from the human and the wait for the suite. The agent saved the message to its memory.
+- One extra response in P2 waited for a script.
+- P4 also held the loop end, with the report and the `achieved` status. The run of 0000115 did not.
+- The P0 draft marked 6 gaps, against 10 in 0000115.
