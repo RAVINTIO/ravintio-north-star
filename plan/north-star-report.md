@@ -4,7 +4,7 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-30T20:02:53Z
+**Achieved:** 2026-12-31T06:41:39Z
 **North star:** `plan/north-star.md`
 
 ## Summary
@@ -16,6 +16,15 @@ On 2026-12-28, the human asked for all backlog entries. Row 47 checks the time o
 On 2026-12-29, the human asked for git to ignore every harness copy. Row 49 adds the list, with the approach of the `zero` and `framework` packs.
 
 On 2026-12-30, the human asked for faster builds. Row 50 adds bundles, a goal queue, leaner records, and a lead-time script. It took 6 minutes from start to merge. No product repo has used the new rules yet.
+
+On 2026-12-31, the human asked for the pack to apply the build-speed rules itself. Row 51 does this in one bundle. Four parallel subagents built it on one branch with no clash. The bundle adds:
+
+- a north star step in setup
+- a script that measures CI jobs, with a nightly template
+- a warning about a stale clone
+- a `merge-guard` patch that waits for the human
+
+This report ships in the PR of row 51, so its times end before the merge.
 
 The results of row 46:
 
@@ -79,6 +88,18 @@ The results of row 46:
 | 48 | 0000101-progress-watch | Progress watch | [#64](https://github.com/RAVINTIO/ravintio-north-star/pull/64) | 0.49.0 |
 | 49 | 0000102-ignore-harness-copies | Ignore harness copies | [#66](https://github.com/RAVINTIO/ravintio-north-star/pull/66) | 0.50.0 |
 | 50 | 0000103-build-faster | Build faster | [#68](https://github.com/RAVINTIO/ravintio-north-star/pull/68) | 0.51.0 |
+| 51 | 0000105-self-applied-speed | Self-applied build speed | the PR that carries this report | 0.52.0 |
+
+## Speed
+
+`lead-time.mjs --since 2026-12-31` printed this before the merge, so the Ship share is too low:
+
+| Run | Lead (min) | Active (min) | Idle (min) | Ship share |
+|-----|------------|--------------|------------|------------|
+| 0000105-self-applied-speed-2026-12-31 | 15 | 15 | 0 | 0% |
+
+Goal to merge: 0.2 hours across 1 runs
+Active: 0.2 hours. Ship share: 0%
 
 ## Measurements
 
@@ -170,6 +191,7 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 | ADR-0077 | Progress watch | agent |
 | ADR-0078 | Ignore harness copies | agent |
 | ADR-0079 | Build faster | agent |
+| ADR-0080 | Self-applied build speed | agent |
 
 ## Stops
 
@@ -181,7 +203,10 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 
 ## Open items
 
-- Backlog 0000104: `merge-guard` blocks read-only commands. The goal asked for this fix, and the agent left it to the human.
+- Backlog 0000104: `merge-guard` blocks read-only commands. A tested patch and its apply steps wait for the human.
+- Backlog 0000109: `merge-guard` misses a merge call when quotes split a word. The live hook has this gap now.
+- Backlog 0000106: `goal-next.mjs` ignores code fences and changes CRLF line endings.
+- The roadmap row of 0000105 reads `active` until the next bundle writes its merge records (ADR-0080).
 - Row 47 closed backlog 0000099, and row 48 closed backlog 0000097.
 
 ## Departures
@@ -197,3 +222,5 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 - Row 49 held an empty PR cell, so `post-squash.mjs` refused once, as in row 41.
 - Row 50 came from a chat request. The agent wrote the goal and set the status to `active`.
 - Row 50 built its units inline, although its plan put them in one parallel batch.
+- Row 51 came from a chat request. The agent wrote the goal and set the status to `active`.
+- Row 51 logged the RED and GREEN markers of its subagents after the review, so those markers sit a second apart. The unit reports hold the real times.
