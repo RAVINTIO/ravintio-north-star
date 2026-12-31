@@ -101,12 +101,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T07:15:03Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-31T07:20:50Z` |
+| Wall clock | `5` |
+| Wall clock (s) | `347` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
@@ -117,3 +117,38 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U5 (2026-12-31T07:17:52Z)
 - Done: U5 (code, inline, none, 2026-12-31T07:17:52Z)
 - Rework: REQ-005 (U5): the version test failed in a consumer copy of the pack. It now skips outside the source repo (2026-12-31T07:19:29Z)
+- Complete: P3 (2026-12-31T07:20:50Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T07:20:50Z` |
+| End | `2026-12-31T07:20:51Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Self-corrections: 2 (2026-12-31T07:20:51Z)
+- Complete: P4 (2026-12-31T07:20:51Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `17` |
+| Total wall clock (s) | `1074` |
+| Total agents spawned | `2` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `2` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | `none` |

@@ -87,7 +87,7 @@
 | [ADR-0079](adr/0079-build-faster.md) | A roadmap row holds a bundle, goals queue, light runs write fewer records, and a script measures lead time | accepted |
 | [ADR-0080](adr/0080-self-applied-speed.md) | Setup completes the north star, a script measures CI lanes, records ride in feature PRs, and a session start checks the clone | accepted |
 | [ADR-0081](adr/0081-guards-and-queue.md) | The merge-guard proposal also reads text without quotes or backslashes. The goal move shares one outline, and the run start warns about the commit email | accepted |
-| [ADR-0082](adr/0082-run-logs-and-drafts.md) | GREEN runs the check itself, and each builder logs its own markers under a lock. A draft marks a gap in place of a stale fact | proposed |
+| [ADR-0082](adr/0082-run-logs-and-drafts.md) | GREEN runs the check itself, and each builder logs its own markers under a lock. A draft marks a gap in place of a stale fact | accepted |
 
 ## Status key
 

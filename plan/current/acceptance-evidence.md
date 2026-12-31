@@ -29,8 +29,8 @@ summary: "Checks and the outcome of each criterion."
 | REQ-003 AC-3 Leftover gap | verified | `ravintio-north-star/tests/draft-gaps.test.mjs:142`. In the clone, the confirmation and the consistency check also refused. The archive has a test only |
 | REQ-004 AC-1 Open rows | verified on fixtures | `ravintio-north-star/tests/remeasure-draft.test.mjs:190` |
 | REQ-004 AC-2 Loop end | verified on fixtures | `ravintio-north-star/tests/remeasure-draft.test.mjs:206` |
-| REQ-005 AC-1 Pack repo | verified | `ravintio-north-star/tests/pack-version.test.mjs:22`. The ship step of this run sets both files |
-| REQ-005 AC-2 Consumer repo | verified | `ravintio-north-star/tests/pack-version.test.mjs:37`, and the pack suite in a consumer copy |
+| REQ-005 AC-1 Pack repo | verified | `ravintio-north-star/tests/pack-version.test.mjs:19`. The ship step of this run sets both files |
+| REQ-005 AC-2 Consumer repo | verified | `ravintio-north-star/tests/pack-version.test.mjs:32`, and the pack suite in a consumer copy |
 
 ## Docs edit pass
 

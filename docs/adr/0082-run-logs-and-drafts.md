@@ -1,7 +1,7 @@
 ---
 title: "ADR 0082: Run logs and drafts"
 summary: "GREEN runs the check itself, and each builder logs its own markers under a lock. A draft marks a gap in place of a stale fact."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
