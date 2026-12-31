@@ -1,9 +1,9 @@
 // req-005-pack-version: the pack manifest holds the version that ships (0000111, ADR-0082).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { PACK, runScript, tempDir } from "./helpers.mjs";
+import { PACK, isSourceRepo, runScript, tempDir } from "./helpers.mjs";
 
 const MANIFEST = "ravintio-north-star/component.yml";
 
@@ -40,7 +40,9 @@ test("req-005-pack-version: AC-2 a consumer repo keeps the pack version", (t) =>
 
 test("req-005-pack-version: AC-1 this repo holds one version", (t) => {
   const root = join(PACK, "..");
-  if (!existsSync(join(root, "product.yml"))) return t.skip("no product.yml beside the pack");
+  if (!isSourceRepo(root)) return t.skip("not the source repo");
   const r = versions(root, "check");
   assert.equal(r.status, 0, r.stderr);
+  const rule = readFileSync(join(root, "ravintio-overrides/instructions/pack-version.md"), "utf8");
+  assert.match(rule, /version-files\.mjs set \{version\}/, "the override states the rule");
 });

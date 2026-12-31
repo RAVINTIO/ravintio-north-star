@@ -116,3 +116,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U5 (2026-12-31T07:17:50Z)
 - GREEN: U5 (2026-12-31T07:17:52Z)
 - Done: U5 (code, inline, none, 2026-12-31T07:17:52Z)
+- Rework: REQ-005 (U5): the version test failed in a consumer copy of the pack. It now skips outside the source repo (2026-12-31T07:19:29Z)
