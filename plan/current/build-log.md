@@ -88,6 +88,26 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T07:48:59Z` |
+| End | `2026-12-31T07:49:48Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `49` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- OS gap: local macos, CI ubuntu (2026-12-31T07:48:59Z)
+- Tests run: P3 suite in a clean clone: 440 passed, 0 failed, 2 skipped. Baseline failures: none new (2026-12-31T07:48:59Z)
+- In progress: P3 docs edit pass (2026-12-31T07:48:59Z)
+- Rework: REQ-003 (U3): the overview passed its 760-word target by 7 words, and a trim fixed it (2026-12-31T07:49:48Z)
+- Complete: P3 (2026-12-31T07:49:48Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T07:49:48Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -97,6 +117,3 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- OS gap: local macos, CI ubuntu (2026-12-31T07:48:59Z)
-- Tests run: P3 suite in a clean clone: 440 passed, 0 failed, 2 skipped. Baseline failures: none new (2026-12-31T07:48:59Z)
-- In progress: P3 docs edit pass (2026-12-31T07:48:59Z)
