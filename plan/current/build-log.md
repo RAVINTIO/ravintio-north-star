@@ -36,3 +36,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: clean clone, 385 passed, 0 failed, 2 skipped (2026-12-31T07:04:30Z)
+- Design confirmed: agent (2026-12-31T07:04:32Z)
+- Track: light, because the bundle adds no component, no schema change, and no change to access rules (2026-12-31T07:04:32Z)
+- P0 exchange (GREEN): Q: how does the script know that the test ran? / A: it runs the check itself and logs GREEN only on exit code 0 (source: north star) (2026-12-31T07:04:33Z)
+- P0 exchange (drafts): Q: what replaces a fact that no script can refresh? / A: a marked gap, because an empty cell cannot mislead a reader (source: good practice) (2026-12-31T07:04:33Z)
+- Backlog pickup: 0000104 stays open until the human applies its patch (2026-12-31T07:04:33Z)
+- Run speed: fast (2026-12-31T07:04:34Z)
