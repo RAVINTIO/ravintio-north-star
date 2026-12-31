@@ -46,6 +46,61 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T07:55:10Z` |
+| End | `2026-12-31T07:55:13Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `3` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2026-12-31T07:55:13Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T07:55:13Z` |
+| End | `2026-12-31T08:01:33Z` |
+| Wall clock | `6` |
+| Wall clock (s) | `380` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `5` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | `none` |
+- RED: U1 (2026-12-31T07:55:51Z)
+- RED: U2 (2026-12-31T07:55:51Z)
+- RED: U3 (2026-12-31T07:55:51Z)
+- RED: U4 (2026-12-31T07:55:51Z)
+- RED: U5 (2026-12-31T07:55:51Z)
+- RED: U6 (2026-12-31T07:55:52Z)
+- GREEN: U7 (docs, 2026-12-31T07:56:03Z)
+- Done: U7 (docs, inline, none, 2026-12-31T07:56:03Z)
+- GREEN: U6 (2026-12-31T07:58:48Z)
+- Done: U6 (content, primary, high, 2026-12-31T07:58:48Z)
+- GREEN: U4 (2026-12-31T07:59:25Z)
+- Done: U4 (content, primary, high, 2026-12-31T07:59:25Z)
+- GREEN: U5 (2026-12-31T07:59:34Z)
+- Done: U5 (content, primary, high, 2026-12-31T07:59:34Z)
+- GREEN: U2 (2026-12-31T07:59:47Z)
+- Done: U2 (content, primary, high, 2026-12-31T07:59:48Z)
+- GREEN: U3 (2026-12-31T07:59:49Z)
+- Done: U3 (content, primary, high, 2026-12-31T07:59:49Z)
+- GREEN: U1 (2026-12-31T08:00:44Z)
+- Done: U1 (test, inline, none, 2026-12-31T08:00:44Z)
+- Tests run: REQ-001: library-standards.test.mjs 16 passed (2026-12-31T08:01:33Z)
+- Tests run: full suite: 458 passed, 0 failed (2026-12-31T08:01:33Z)
+- Link check: 346 of 348 source links returned 200. Two gnu.org links returned 403 to the script (2026-12-31T08:01:33Z)
+- Complete: P2 (2026-12-31T08:01:33Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T08:01:33Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -55,3 +110,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- OS gap: local macos, CI ubuntu (2026-12-31T08:01:33Z)
+- In progress: P3 claim check and docs edit pass (2026-12-31T08:01:33Z)
