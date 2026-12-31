@@ -113,6 +113,17 @@ After the merge of row 54, the same command printed these figures for rows 51 to
 Goal to merge: 1.3 hours across 4 runs
 Active: 1.1 hours. Ship share: 9%
 
+## Live proof
+
+Row 55 ran the nightly workflow on GitHub twice by hand. `ci-lanes.mjs nightly` read each result:
+
+| Run | `prove_failure` | Windows job | macOS job | Planned failure job | `ci-lanes.mjs` exit |
+|-----|-----------------|-------------|-----------|---------------------|---------------------|
+| [52926636772](https://github.com/RAVINTIO/ravintio-north-star/actions/runs/52926636772) | on | passed | passed | failed | 1 |
+| [52926865803](https://github.com/RAVINTIO/ravintio-north-star/actions/runs/52926865803) | off | passed | passed | skipped | 0 |
+
+The Windows job ran `setup.ps1 --update` and the doctor under PowerShell 7.6. No scheduled run has started yet.
+
 ## Measurements
 
 | Run | Total input tokens | Responses | Mean tokens per response | Change in total from the baseline | Change in mean from the baseline |
