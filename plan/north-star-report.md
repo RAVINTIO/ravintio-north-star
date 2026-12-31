@@ -101,7 +101,7 @@ The results of row 46:
 Goal to merge: 0.2 hours across 1 runs
 Active: 0.2 hours. Ship share: 0%
 
-After the merge of row 54, the same command printed these figures for rows 51 to 54. The figures include each merge:
+After the merge of row 54, the same command printed these figures for rows 51 to 54. The figures include the merge of each run:
 
 | Run | Lead (min) | Active (min) | Idle (min) | Ship share |
 |-----|------------|--------------|------------|------------|

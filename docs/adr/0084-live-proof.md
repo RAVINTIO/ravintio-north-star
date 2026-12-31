@@ -23,7 +23,7 @@ version: "0.1.0"
 2. This repo gets `.github/workflows/nightly.yml`. It runs that test on Windows and the whole suite on macOS.
 3. The workflow starts on a schedule or by hand, never on a push or a pull request.
 4. A manual start takes `prove_failure`, which fails one job on purpose.
-5. The next bundle records the real runs, because they need the merge.
+5. The next bundle records the real runs, which start only after the merge.
 
 ## Alternatives Considered
 
