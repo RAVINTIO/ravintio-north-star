@@ -68,9 +68,9 @@ A light run follows this section from P1 to P4 in place of the four phase skills
    - `execution-plan.md` and `scope.md`. A light run needs no story map, risk register, or glossary.
    - one requirement file per story under `requirements/`, with `Given`, `When`, and `Then` bullets
 3. Fill `## Test impact` in the execution plan from a grep of the test folders for each changed file. Write `none found` for no match.
-4. Fill `## Branch-point reads` from `git log -1 --format=%h origin/main -- {path}`. Write `new` for a new file.
+4. If `run-start.mjs` printed a `Size:` line for a text the run edits, plan a trim first. Fill `## Branch-point reads` from `git log -1 --format=%h origin/main -- {path}`. Write `new` for a new file.
 5. Write an ADR in `docs/adr/` with `**Decided by:** agent` for each choice the run makes. A re-measure makes none.
-6. Run `node ravintio-north-star/scripts/consistency-check.mjs` until it prints `clean`.
+6. Run `node ravintio-north-star/scripts/consistency-check.mjs` until it prints `clean`. It names each living doc that a planned file triggers.
 
 ### P2: Implement
 

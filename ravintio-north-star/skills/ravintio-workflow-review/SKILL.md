@@ -35,7 +35,7 @@ Run this skill when the human asks for a review of the workflow against one or m
 
 1. **Phase order.** Each phase block opens after the last one closes, and P0 to P4 each have a block or a `Skipped:` line.
 2. **Markers.** Each unit has `RED`, `GREEN`, and `Done` lines in that order, with no batch of three at one time.
-3. **Times.** Run `node ravintio-north-star/scripts/build-log-check.mjs` on each archived log, and count each finding. On a merged log it skips checks 10 and 13. Each `Wall clock` and `Wall clock (s)` matches its `Start` and `End`. A 0-second phase that did real work is a finding. An older log with minutes only reads 0 for a short phase, so check its `Start` and `End`.
+3. **Times.** Run `node ravintio-north-star/scripts/build-log-check.mjs` on each archived log, and count each finding. Each `Wall clock` and `Wall clock (s)` matches its `Start` and `End`. A 0-second phase that did real work is a finding. An older log with minutes only reads 0 for a short phase, so check its `Start` and `End`.
 4. **Hook blocks.** Each block names a rule. A block that a pack rule told the agent to cause is a pack gap, not an agent slip.
 5. **Manual steps.** A step the agent did by hand, where a pack script or rule should do it, is a finding.
 6. **Departures.** Each deviation in the changelog and each skipped rule is a finding, with its cause.
@@ -57,16 +57,12 @@ Group findings that one change fixes into one entry. Never file an entry for a f
 
 <!-- rule: wr-report --> Write the report from `ravintio-north-star/templates/workflow-review.template.md`. Fill each section:
 
-- `## Scope`: the runs, the north star, and the sources read.
-- `## Summary`: two or three sentences on what worked and what did not.
-- `## Findings`: one row per finding, with the check, the evidence, and the backlog id.
-- `## What worked`: rules that ran as written and caught a real problem.
-- `## Gaps in the record`: sources that were missing.
-- `## Backlog filed`: the new entry ids and titles.
+- `Scope`, `Summary`, `Findings`, `Gaps in the record`, and `Backlog filed` hold what the template names.
+- `What worked` holds rules that ran as written and caught a real problem.
 
 <!-- rule: wr-sourcing --> Take every number from a source. If no source holds it, write `not recorded`. Name actors by role, such as "the human" or "the agent". Name no colleague. If a credential appears in any source, flag it and leave it out.
 
-<!-- rule: wr-offer --> Save the report in the scratchpad as `workflow-review-{last run id}.md`, lowercase and hyphenated. Offer it to the human as a download. The backlog entries in git are the record. The report is a copy for the human.
+<!-- rule: wr-offer --> Save the report in the scratchpad as `workflow-review-{last run id}.md`, lowercase and hyphenated. Offer it to the human as a download. The backlog entries in git are the record.
 
 ## Stops
 

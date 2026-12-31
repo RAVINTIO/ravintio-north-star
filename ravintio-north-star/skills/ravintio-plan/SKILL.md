@@ -5,27 +5,25 @@ description: Produces the plan-phase artifact set (requirements, ADRs, scope, ri
 
 # RAVINTIO - plan
 
-> You produce the requirements and decisions for one feature from its confirmed design and brief.
-
 <!-- rule: orc-prefix-p1 --> **Prefix.** Begin every reply with `P1 Plan:`, in the form `{prefix} {Status}: {one-liner}`, as in `P1 Plan: Starting: {one-liner}`.
 
-**Times.** Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one. `build-log-check.mjs` fails a time later than its commit.
+**Times.** Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one.
 
-**Pack files.** Read each of these from the pack folder before the step that uses it:
+**Pack files.** Read each of these from `ravintio-north-star/` before the step that uses it:
 
-- `ravintio-north-star/templates/execution-plan.template.md`
-- `ravintio-north-star/templates/scope.template.md`
-- `ravintio-north-star/templates/risk-register.template.md`
-- `ravintio-north-star/templates/domain-glossary.template.md`
-- `ravintio-north-star/templates/component.template.yml`
-- `ravintio-north-star/templates/component-guide.md`
-- `ravintio-north-star/templates/data-contract.template.md`
-- `ravintio-north-star/templates/data-contract-guide.md`
-- `ravintio-north-star/standards/formatting-standards.md`
+- `templates/execution-plan.template.md`
+- `templates/scope.template.md`
+- `templates/risk-register.template.md`
+- `templates/domain-glossary.template.md`
+- `templates/component.template.yml`
+- `templates/component-guide.md`
+- `templates/data-contract.template.md`
+- `templates/data-contract-guide.md`
+- `standards/formatting-standards.md`
 
 <!-- rule: ob-plan-resolver --> Read each standard or template through the resolver: `node ravintio-north-star/scripts/resolve-override.mjs {standards|templates} {file}`. See `ravintio-north-star/standards/archetype-standards.md`.
 
-**No questions.** Settle each open choice from the north star, prior ADRs, and good practice. A choice the north star can't settle and that is hard to reverse takes the north-star conflict stop.
+**No questions.** A choice the north star can't settle and that is hard to reverse takes the north-star conflict stop.
 
 ## Input
 
@@ -42,8 +40,8 @@ Write each artifact to disk as you complete it. If `run-start.mjs` printed a `Li
 | Artifact | Path |
 |---|---|
 | Execution plan | `plan/current/execution-plan.md` - NFRs plus API and data summary |
-| Story map | `plan/current/story-map.md` - activities, steps, and gaps, from `ravintio-north-star/templates/story-map.template.md` |
-| Functional requirements | `plan/current/requirements/` - one granular file per user story |
+| Story map | `plan/current/story-map.md` - activities, steps, and gaps |
+| Functional requirements | `plan/current/requirements/` |
 | Scope | `plan/current/scope.md` - in, out, and deferred all stated explicitly |
 | Risk register | `plan/current/risk-register.md` |
 | Domain glossary | `plan/current/domain-glossary.md` |
@@ -66,8 +64,6 @@ Resolve each gap by this rule:
 
 ## Pack Index
 
-Read this file before you act on its topic.
-
 | Before you act on… | Read first |
 |--------------------|------------|
 | The Test impact scan | `references/test-impact-causes.md` |
@@ -80,13 +76,13 @@ Read this file before you act on its topic.
 
 ## Test impact scan
 
-<!-- rule: piv-plan-impact-scan --> Run this scan before you write the execution plan. For each cause in the reference file that the run triggers, grep the repo's own test folders. Take those folders from the stack declaration, or use `tests/`, `test/`, and `__tests__/`. List every match under `## Test impact` in the execution plan, in the unit that edits the file. Read `references/test-impact-causes.md` for the causes and what to grep for each.
+<!-- rule: piv-plan-impact-scan --> Run this scan before you write the execution plan. For each cause in `references/test-impact-causes.md` that the run triggers, grep the repo's own test folders. List every match under `## Test impact` in the execution plan, in the unit that edits the file.
 
 <!-- rule: piv-plan-impact-none-found --> If a grep matches nothing, write `none found` in the row.
 
 ## Branch-point reread
 
-Run this step after the Test impact scan and before you write the execution plan.
+Run this step after the Test impact scan.
 
 <!-- rule: plan-branch-point-reread -->
 List every file a unit edits. Run `git fetch origin`, then read each file from the tip of the PR base branch with `git show origin/{base}:{path}`. Write a row for each file in the `## Branch-point reads` table of the execution plan. Name the last commit that changed it, from `git log -1 --format=%h origin/{base} -- {path}`. Write `new` for a file the unit creates.
@@ -101,7 +97,7 @@ List every file a unit edits. Run `git fetch origin`, then read each file from t
 - One file per story at `plan/current/requirements/{req-id}-{slug}.md`, from `ravintio-north-star/templates/requirement.template.md`. No monolithic list in the execution plan.
 - <!-- rule: piv-plan-ac-format --> Write each acceptance criterion as a checkbox line `- [ ] AC-{n}: {short name}` with indented `Given`, `When`, and `Then` bullets. `And` and `But` continue the step above. The limit of three criteria counts checkbox lines, not steps.
 - Non-functional requirements state specific, measurable targets. No vague qualifiers. If the design defers an NFR, note it in scope and do not fabricate a target.
-- Never invent domain language without a record. If a concept has no clear name, pick one, add it to the glossary, and note the choice in the feature ADR. In a retrofit, include terms the codebase already uses.
+- Never invent domain language without a record. If a concept has no clear name, pick one, add it to the glossary, and note the choice in the feature ADR.
 - Every risk has a category (technical, operational, security, compliance), a likelihood, and an impact. No generic risks.
 - Deferred scope items note what they block until they resolve.
 - You may document assumptions for genuinely minor gaps. Record each in the risk register at likelihood medium. Do not assume away material ambiguity. Report it back instead.
@@ -131,4 +127,4 @@ Then append `Complete: P1 ({time})` to the build log and go on to P2.
 
 ## Commit cadence
 
-<!-- rule: oa-plan-commit-cadence --> Commit after every meaningful artifact write. Do not batch commits to the phase end.
+<!-- rule: oa-plan-commit-cadence --> Commit after every meaningful artifact write.

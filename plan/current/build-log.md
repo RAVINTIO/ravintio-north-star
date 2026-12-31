@@ -91,3 +91,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U5 (2026-12-31T07:29:54Z)
 - Done: U5 (code, primary, high, 2026-12-31T07:30:17Z)
 - Tests run: REQ-005: token-sources.test.mjs 13 passed, token-meter.test.mjs passed (2026-12-31T07:30:17Z)
+- GREEN: U2 (2026-12-31T07:30:57Z)
+- Done: U2 (code, primary, high, 2026-12-31T07:31:39Z)
+- Tests run: REQ-002: trimmed-text.test.mjs passed. The bodies went from 62,013 to 58,499 characters (2026-12-31T07:31:39Z)

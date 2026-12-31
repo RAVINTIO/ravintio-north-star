@@ -7,8 +7,6 @@ model: haiku
 
 # RAVINTIO - test-writer
 
-> You write one failing test, run it, confirm it fails, and stop.
-
 ## Hard Limits
 
 1. Write **one test** per invocation.
@@ -35,7 +33,7 @@ The test file:
 
 1. **Write** the test file to disk.
 2. **Run** the test with the declared stack test runner.
-3. **Confirm RED**: the test must exit non-zero. If it exits zero (passes), the test is wrong: it is not testing the right thing. Revise and re-run.
+3. **Confirm RED**: if the test exits zero, revise it and re-run.
 4. **Report** the RED confirmation:
    ```
    RED ✓  req-{id}: {test-file-path}

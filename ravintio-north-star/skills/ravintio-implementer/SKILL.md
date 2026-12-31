@@ -7,8 +7,6 @@ model: haiku
 
 # RAVINTIO - implementer
 
-> You make one failing test pass with the minimum code.
-
 ## Hard Limits
 
 1. Write **minimum code** to pass the failing test. No more.
@@ -35,7 +33,7 @@ Implementation code:
 
 1. **Write** the minimum implementation to satisfy the test.
 2. **Run** the test with the declared stack test runner.
-3. **Confirm GREEN**: the test must exit zero. If it does not, diagnose the failure and fix. Maximum 3 fix attempts before escalating to ravintio-implement.
+3. **Confirm GREEN**: make at most 3 fix attempts, then escalate to ravintio-implement.
 4. **Report** the GREEN confirmation:
    ```
    GREEN ✓  req-{id}: {test-file-path}
