@@ -64,14 +64,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T06:29:42Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-31T06:38:41Z` |
+| Wall clock | `8` |
+| Wall clock (s) | `539` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `4` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - In progress: U1 (2026-12-31T06:29:42Z)
 - In progress: U2 (2026-12-31T06:29:42Z)
@@ -109,3 +109,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U5 (code, primary, high, 2026-12-31T06:38:01Z)
 - U5 unit report: RED at 06:34:22 and GREEN at 06:36:56 UTC, read by the subagent. The lead logged both markers after its review (2026-12-31T06:38:01Z)
 - Tests run: REQ-005: merge-guard-reads.test.mjs 184 passed and merge-guard.test.mjs 32 passed, on a patched scratch copy (2026-12-31T06:38:01Z)
+- Clash check: the four subagents wrote separate files. No unit overwrote another, and no commit held the files of another unit (2026-12-31T06:38:02Z)
+- Backlog 0000109: the live merge-guard misses a merge call with split words. The agent left the hook unchanged (2026-12-31T06:38:03Z)
+- Tests run: full suite: 381 passed, 0 failed, 0 skipped (2026-12-31T06:38:31Z)
+- Complete: P2 (2026-12-31T06:38:41Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T06:38:41Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
