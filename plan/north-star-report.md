@@ -4,7 +4,7 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-31T11:16:50Z
+**Achieved:** 2026-12-31T20:32:02Z
 **North star:** `plan/north-star.md`
 
 ## Summary
@@ -25,6 +25,8 @@ On 2026-12-31, the human asked for the pack to apply the build-speed rules itsel
 - a `merge-guard` patch that waits for the human
 
 Later on 2026-12-31, the human approved every outstanding fix. Rows 52 to 56 shipped them as five bundles. Row 57 measured the small run again, and row 58 repeated it with no pack change between.
+
+The human then approved row 59. It stops the loop from waiting for `/clear` before a re-measure row (ADR-0086).
 
 The results:
 
@@ -97,6 +99,7 @@ The results:
 | 56 | 0000114-language-standards | Language standards | [#75](https://github.com/RAVINTIO/ravintio-north-star/pull/75) | 0.57.0 |
 | 57 | 0000115-remeasure-run-16 | Sixteenth re-measure run | [#76](https://github.com/RAVINTIO/ravintio-north-star/pull/76) | 0.58.0 |
 | 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | [#77](https://github.com/RAVINTIO/ravintio-north-star/pull/77) | 0.59.0 |
+| 59 | 0000117-no-clear-wait | No wait for `/clear` | the PR that carries this report | 0.60.0 |
 
 ## Speed
 
@@ -244,6 +247,7 @@ The 0000115 session measured rows 47 to 56 as a block. The 0000116 session repea
 | ADR-0083 | Earlier checks | agent |
 | ADR-0084 | Live proof | agent |
 | ADR-0085 | Sourced language standards | agent |
+| ADR-0086 | No wait for a clear | agent |
 
 ## Stops
 
@@ -257,7 +261,7 @@ The 0000115 session measured rows 47 to 56 as a block. The 0000116 session repea
 ## Open items
 
 - Backlog 0000104: `merge-guard` blocks read-only commands. A tested patch and its apply steps wait for the human.
-- The `ravintio-north-star` skill still tells the agent to ask for `/clear` before a re-measure row. The human asked on 2026-12-31 for no such wait.
+- `p0-draft.mjs` copied a stale run speed and renumbered a criterion in 0000116. `ship-draft.mjs` copied a stale sentence. Neither has a backlog entry.
 - Row 52 closed backlog 0000106 and 0000109.
 - Row 47 closed backlog 0000099, and row 48 closed backlog 0000097.
 
@@ -276,3 +280,4 @@ The 0000115 session measured rows 47 to 56 as a block. The 0000116 session repea
 - Row 50 built its units inline, although its plan put them in one parallel batch.
 - Row 51 came from a chat request. The agent wrote the goal and set the status to `active`.
 - Row 51 logged the RED and GREEN markers of its subagents after the review, so those markers sit a second apart. The unit reports hold the real times.
+- Row 59 came from a chat request. The agent wrote the goal line and set the status to `active`.
