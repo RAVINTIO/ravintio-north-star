@@ -1,7 +1,7 @@
 ---
 title: "ADR 0083: Earlier checks"
 summary: "One script holds the size caps and warns at the run start. The plan check names each living doc that a change triggers, and the meter ranks token sources."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
