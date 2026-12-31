@@ -31,11 +31,11 @@ The hook guards the agent's own merges. The agent does not loosen a guard on its
 
 ## Proposal
 
-`merge-guard.patch` in this folder changes the pack hook so that plain read-only `gh` calls pass. `merge-guard-reads.test.mjs` holds its tests. This bundle changes neither the live hook nor the pack hook.
+`merge-guard.patch` in this folder changes the pack hook in two ways. Plain read-only `gh` calls pass, and split merge calls no longer do. `merge-guard-reads.test.mjs` holds its tests. Feature 0000110 rebuilt the patch to close backlog 0000109. The live hook and the pack hook have no change yet.
 
 ### What the patch allows
 
-The tripwire and the two squash-merge shapes stay as they are. A tripped command also passes when the whole command is one of these calls:
+The two squash-merge shapes stay as they are. A tripped command also passes when the whole command is one of these calls:
 
 - `gh pr list`, `gh pr view`, or `gh run list`, with the read flags that `READ_FLAGS` lists.
 - `gh api` with one REST path and these flags: `-q`, `--jq`, `-t`, `--template`, `-i`, `--include`, `--paginate`, `--slurp`, and `--silent`.
@@ -43,6 +43,15 @@ The tripwire and the two squash-merge shapes stay as they are. A tripped command
 Quoted arguments work. Single quotes can hold any text on one line. Double quotes cannot hold `$`, a backtick, a backslash, or `!`.
 
 A GET on a merge path, such as `gh api repos/{owner}/{repo}/pulls/12/merge`, now passes. It asks GitHub for the merge state of the PR and changes nothing.
+
+### What the patch adds to the tripwire
+
+The tripwire still reads the raw text. The patch adds two checks on the text with quotes and backslashes removed:
+
+- The same three patterns, so `gh pr mer''ge 12` trips.
+- A word scan that trips when flags alone, with their values, stand between `pr` and `merge`. An example is `gh pr -R acme/app merge 12`.
+
+A search such as `gh pr list --search merge` does not trip the scan.
 
 ### What the patch still blocks
 
@@ -58,7 +67,7 @@ A GET on a merge path, such as `gh api repos/{owner}/{repo}/pulls/12/merge`, now
 
 - The hook does not see `gh` aliases, shell aliases, shell functions, or another `gh` on the `PATH`.
 - The word rules assume bash or zsh. Another shell, such as PowerShell under Codex on Windows, can read quotes and commas differently.
-- The patch keeps the tripwire. A merge call with split words misses it, as backlog 0000109 describes.
+- A merge call still misses the tripwire when the shell builds one of its words from other text. Examples are a variable, a substitution, a brace list, or an escape code such as `\x6d`.
 - The flag lists come from the agent's knowledge of `gh`. No `gh help` output confirmed them.
 - Some reads stay blocked:
   - a path with `{owner}` or `{repo}` placeholders
@@ -82,10 +91,10 @@ Run each step from the repo root.
 
 ### Test result
 
-The agent ran these on 2026-12-31 with Node v26.15.1, on scratch copies.
+The agent ran these on 2026-12-31, on a scratch clone with the apply steps above.
 
 | Run | Result |
 |-----|--------|
-| New tests, unpatched hook | 160 pass, 24 fail. Each failure is a read that the hook blocks |
-| New tests, patched hook | 184 pass, 0 fail |
+| New tests, unpatched hook | 170 pass, 42 fail. The failures are 24 reads that the hook blocks and 18 split merge calls that it misses |
+| New tests, patched hook | 212 pass, 0 fail |
 | `merge-guard.test.mjs`, patched hook | 32 pass, 0 fail |

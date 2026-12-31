@@ -20,8 +20,8 @@ const ENCODING = 'latin1';
 // A byte order mark, as decoded text or as the three bytes latin1 reads.
 const BOM = /^(?:\u{FEFF}|\xef\xbb\xbf)/u;
 
-const linesOf = (text) => text.match(/[^\n]*\n|[^\n]+$/g) ?? [];
-const bare = (line) => line.replace(/\r?\n$/, '').replace(BOM, '');
+export const linesOf = (text) => text.match(/[^\n]*\n|[^\n]+$/g) ?? [];
+export const bare = (line) => line.replace(/\r?\n$/, '').replace(BOM, '');
 
 // Returns the start and end line numbers of the front matter, or null.
 function frontMatter(lines) {
@@ -31,22 +31,28 @@ function frontMatter(lines) {
   return end < 0 ? null : { start: 0, end };
 }
 
-// Returns the level 2 headings outside code fences, and whether a fence has no end.
-function outline(lines) {
+// Returns the level 2 headings outside code fences, the line numbers inside fences, and
+// whether a fence has no end.
+export function outline(lines) {
   const headings = [];
+  const code = new Set();
   let fence = null;
   for (let i = (frontMatter(lines)?.end ?? -1) + 1; i < lines.length; i += 1) {
     const line = bare(lines[i]);
     if (fence) {
+      code.add(i);
       const close = /^ {0,3}(`{3,}|~{3,})[ \t]*$/.exec(line);
       if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null;
       continue;
     }
     const open = /^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/.exec(line);
-    if (open) fence = open[1];
+    if (open) {
+      fence = open[1];
+      code.add(i);
+    }
     else if (line.startsWith('## ')) headings.push({ index: i, name: line.slice(3).replace(/[ \t]+$/, '') });
   }
-  return { headings, unclosed: fence !== null };
+  return { headings, code, unclosed: fence !== null };
 }
 
 // Returns the text with a "## Next goals" section, the same text when it has one,

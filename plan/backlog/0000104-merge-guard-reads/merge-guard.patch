@@ -1,9 +1,14 @@
 --- a/ravintio-north-star/hooks/enforcement/merge-guard.mjs
 +++ b/ravintio-north-star/hooks/enforcement/merge-guard.mjs
-@@ -12,6 +12,20 @@
+@@ -12,6 +12,25 @@
   *   - gh pr merge <n> --squash [--delete-branch]
   *   - gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge -f merge_method=squash
   * The shapes admit no chaining, pipe, redirect, substitution, or newline.
++ *
++ * The shell joins quoted parts of a word, so the wire runs again on the text
++ * with quotes and backslashes removed. It also trips when flags alone, with
++ * their values, stand between `pr` and `merge`. A word that comes from a
++ * variable, a substitution, or an escape code stays unseen.
 + *
 + * A tripped command also passes when the whole command, trimmed the same way,
 + * is one read-only call:
@@ -21,7 +26,7 @@
   * Every other command that trips the wire is blocked.
   * Commands that do not trip the wire pass.
   *
-@@ -40,6 +54,24 @@
+@@ -40,6 +59,24 @@
    ),
  ];
  
@@ -46,7 +51,37 @@
  function block(reason) {
    const message =
      "[RAVINTIO] merge-guard: Merge blocked. " + reason +
-@@ -66,9 +98,73 @@
+@@ -58,7 +95,29 @@
+   process.exit(2);
+ }
+ 
++// The text with each word joined as the shell joins it.
++function joined(command) {
++  return command.replace(/\\\r?\n/g, "").replace(/\$(?=['"])|['"\\]/g, "");
++}
++
++// True if only flags, each with at most one value, stand between pr and merge.
++function flagsThenMerge(text) {
++  let state = "";
++  for (const word of text.split(/\s+/)) {
++    if (state && /^merge($|[^\w.\/-])/.test(word)) return true;
++    if (state && word.startsWith("-")) state = "flag";
++    else if (state === "flag") state = "pr";
++    else state = word === "pr" ? "pr" : "";
++  }
++  return false;
++}
++
+ function trips(command) {
++  const text = joined(command);
++  return tripsText(command) || tripsText(text) || flagsThenMerge(text);
++}
++
++function tripsText(command) {
+   return (
+     PR_merge_RE.test(command) ||
+     API_PATH_RE.test(command) ||
+@@ -66,9 +125,73 @@
    );
  }
  
@@ -121,7 +156,7 @@
  }
  
  let command = "";
-@@ -83,4 +179,4 @@
+@@ -83,4 +206,4 @@
  
  if (!trips(command)) process.exit(0);
  if (allowed(command)) process.exit(0);

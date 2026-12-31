@@ -52,6 +52,46 @@ test("req-002-goal-queue: the last goal leaves None, and an empty queue changes 
   assert.equal(readFileSync(path, "utf8"), text);
 });
 
+// 0000110 REQ-002: the move skips code fences and keeps every other byte (ADR-0081).
+const FENCED = "- Add a chart.\n  ```md\n- not a goal\n  ## Not a heading\n  ```\n- Export to PDF.";
+
+test("req-002-goal-move: a heading or bullet in a code fence is text", (t) => {
+  const { dir, path } = queueRepo(t, FENCED);
+  const before = readFileSync(path, "utf8").replace("Build a board.", "Build a board.\n\n```md\n## Next goals\n\n- fake\n```");
+  writeFileSync(path, before);
+  const r = runScript("scripts/goal-next.mjs", [], { cwd: dir });
+  assert.equal(r.status, 0, r.stderr);
+  const text = readFileSync(path, "utf8");
+  assert.ok(text.includes("- fake\n```\n\nThen: Add a chart.\n```md\n- not a goal\n## Not a heading\n```\n\n## Next goals\n\n- Export to PDF.\n\n## Limits"), text);
+  assert.match(r.stdout, /^goal-next: Add a chart\.$/m);
+  assert.match(r.stdout, /^Queued: 1$/m);
+});
+
+test("req-002-goal-move: a CRLF file keeps CRLF and its other bytes", (t) => {
+  for (const queue of ["- Add café mode.\n  Keep it.\n- Export to PDF.", "- Add café mode."]) {
+    const { dir, path } = queueRepo(t, queue);
+    writeFileSync(path, readFileSync(path, "utf8").replaceAll("\n", "\r\n"));
+    const r = runScript("scripts/goal-next.mjs", [], { cwd: dir });
+    assert.equal(r.status, 0, r.stderr);
+    const text = readFileSync(path, "utf8");
+    assert.doesNotMatch(text, /[^\r]\n/);
+    assert.match(text, /\r\n\r\nThen: Add café mode\./);
+    assert.match(text, /^status: "active"\r$/m);
+    assert.match(text, /## Limits\r\n\r\nNone\.\r\n$/);
+    assert.match(r.stdout, /café/);
+  }
+});
+
+test("req-002-goal-move: a fence with no end exits 2 and changes nothing", (t) => {
+  const { dir, path } = queueRepo(t, "- Export to PDF.");
+  const before = readFileSync(path, "utf8").replace("Build a board.", "Build a board.\n\n```md");
+  writeFileSync(path, before);
+  const r = runScript("scripts/goal-next.mjs", [], { cwd: dir });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /fence/);
+  assert.equal(readFileSync(path, "utf8"), before);
+});
+
 test("req-002-goal-queue: the template holds the queue and defaults to fast", () => {
   const t = read("templates/north-star.template.md");
   assert.match(t, /^## Next goals$/m);
