@@ -101,6 +101,18 @@ The results of row 46:
 Goal to merge: 0.2 hours across 1 runs
 Active: 0.2 hours. Ship share: 0%
 
+After the merge of row 54, the same command printed these figures for rows 51 to 54. The figures include each merge:
+
+| Run | Lead (min) | Active (min) | Idle (min) | Ship share |
+|-----|------------|--------------|------------|------------|
+| 0000105-self-applied-speed-2026-12-31 | 16 | 16 | 0 | 10% |
+| 0000110-guards-and-queue-2026-12-31 | 12 | 12 | 0 | 14% |
+| 0000111-run-logs-and-drafts-2026-12-31 | 19 | 19 | 0 | 8% |
+| 0000112-earlier-checks-2026-12-31 | 20 | 20 | 0 | 7% |
+
+Goal to merge: 1.3 hours across 4 runs
+Active: 1.1 hours. Ship share: 9%
+
 ## Measurements
 
 | Run | Total input tokens | Responses | Mean tokens per response | Change in total from the baseline | Change in mean from the baseline |

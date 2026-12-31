@@ -1,7 +1,7 @@
 ---
 title: "ADR 0084: Live proof"
 summary: "This repo runs its own nightly workflow for Windows and macOS, and a manual start can fail one job on purpose."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
