@@ -732,3 +732,56 @@ ADR-0073 drafts this section from the meter output. It compares with the baselin
 - The P0 draft left 11 stale lines, against 10 in 0000095.
 - The session began after `/clear`.
 - The post-merge row holds 1 response up to the measure time.
+
+## Re-measure: 0000115-remeasure-run-16
+
+ADR-0073 drafts this section from the meter output. It compares with the baseline and the last two re-measures.
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000115-remeasure-run-16` |
+| PR | [#76](https://github.com/RAVINTIO/ravintio-north-star/pull/76) |
+| Change | The same small run after `/clear`, after rows 52 to 56 |
+| Run window | `2026-12-31T09:18:06Z` to `2026-12-31T09:22:40Z` |
+| Measured | `2026-12-31T09:23:25Z` |
+| Command | `node ravintio-north-star/scripts/remeasure-draft.mjs 0000115-remeasure-run-16 --pr 76 --body {file}`, which runs `token-meter.mjs plan/_archive/0000115-remeasure-run-16-2026-12-31/build-log.md` with and without `--until 2026-12-31T09:23:25Z` |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 10 | 372631 | 24097 | 396738 | 5 |
+| P1 | 2 | 86486 | 3220 | 89708 | 1 |
+| P2 | 2 | 89706 | 1966 | 91674 | 1 |
+| P3 | 2 | 91672 | 3773 | 95447 | 1 |
+| P4 | 6 | 296445 | 8708 | 305159 | 3 |
+| Total | 22 | 936940 | 41764 | 978726 | 11 |
+| post-merge (with `--until`) | 8 | 426171 | 8292 | 434471 | 4 |
+| Total with `--until` | 30 | 1363111 | 50056 | 1413197 | 15 |
+
+### Change from the baseline and the last two re-measures
+
+| Measure | Baseline | 0000095 | 0000096 | This run | Change from baseline | Change from 0000095 | Change from 0000096 |
+|---------|---------|---------|---------|---------|---------|---------|---------|
+| Total input tokens | 6180115 | 1008030 | 1192783 | 978726 | -5201389 (-84.2%) | -29304 (-2.9%) | -214057 (-17.9%) |
+| Responses | 61 | 10 | 12 | 11 | -50 (-82.0%) | +1 (+10.0%) | -1 (-8.3%) |
+| Mean tokens per response | 101313 | 100803 | 99399 | 88975 | -12338 (-12.2%) | -11828 (-11.7%) | -10424 (-10.5%) |
+| Mean with `--until` | 101313 | 103726 | 101898 | 94213 | -7100 (-7.0%) | -9513 (-9.2%) | -7685 (-7.5%) |
+
+### Notes
+
+- The mean per response fell by 10.5% from 0000096, to 12.2% below the baseline.
+- P0 used 5 responses against 3 in 0000096.
+- P1 used 1 response against 1 in 0000096.
+- P2 used 1 response against 1 in 0000096.
+- P3 used 1 response against 5 in 0000096.
+- P4 used 3 responses against 2 in 0000096.
+- The post-merge row holds 4 responses up to the measure time.
+- The record covers rows 47 to 56 as a block, because the last re-measure came before row 47. It cannot credit one row with the fall.
+- The run speed was `fast`, and 0000096 ran at `standard`. The model and the tool layer match 0000096.
+- In P0, one response checked the facts behind the draft gaps, and one waited a second time for a script.
+- In 0000096, all 5 P3 responses handled a rejected push. This run had no stop.
+- The P0 draft marked 10 gaps. It also wrote that the repo has no instructions, although `pack-version.md` exists.
+- After the merge, `merge-guard` blocked a read-only status query (backlog 0000104). The check of the merge state took one more response.
+- `remeasure-draft.mjs` refused its first run, because the report heading did not read `The results:`. That refusal cost one response.
+- The session began after `/clear`.
