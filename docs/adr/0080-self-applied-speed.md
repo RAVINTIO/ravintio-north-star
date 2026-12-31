@@ -19,12 +19,12 @@ Version 0.51.0 ships the build-speed rules. A product repo still needs a prompt 
 
 ## Decision
 
-1. The north star step runs on every setup run, not only in `--update`. An update from an older pack runs the old lifecycle script, and only the rerun of setup is new.
-2. Setup asks for `fast` only in a terminal. Without one, it prints the offer, so an agent never agrees for the human.
-3. `ci-lanes.mjs` estimates the saving from job start and end times. A kept job never moves earlier in the estimate, so the script understates the saving of a dependent job.
+1. The north star step runs on every setup run, not only in `--update`. An update from an older pack runs the old lifecycle script. Only its rerun of setup uses the new code.
+2. Setup asks about `fast` only in a terminal. Without a terminal, it prints the offer, so an agent never agrees for the human.
+3. `ci-lanes.mjs` estimates the saving from job start and end times. A kept job never moves earlier in the estimate, so the script understates the saving when a kept job waits for a moved one.
 4. The script says to move jobs only when the saving is 3 minutes or more.
-5. The last bundle writes the report and the `achieved` status in its own PR. The records that need the merge wait for the next bundle, and `resume-detect.mjs` names them.
-6. The session hook runs `clone-check.mjs` once per session. The check fetches, prints, and changes no branch or file.
+5. The last bundle writes the report and the `achieved` status in its own PR. The records that need the merge wait for the next bundle. After the human sets the status back to `active`, `resume-detect.mjs` names them.
+6. The session hook runs `clone-check.mjs` once per session. The check fetches and prints warnings. It changes no branch and no work-tree file.
 7. The `merge-guard` fix is a patch in backlog 0000104. The human applies it, because the agent does not loosen a guard on its own actions.
 
 ## Alternatives Considered
@@ -50,7 +50,7 @@ Version 0.51.0 ships the build-speed rules. A product repo still needs a prompt 
 
 **Negative:**
 - After the loop ends, the roadmap row of the last bundle reads `active` until the next bundle starts.
-- A session start waits up to 6 seconds for the fetch.
+- A session start waits up to 6 seconds for the clone check.
 
 ## Related ADRs
 
