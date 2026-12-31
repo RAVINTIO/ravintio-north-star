@@ -86,6 +86,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T20:30:46Z` |
+| End | `2026-12-31T20:31:50Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `64` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Docs edit pass: 1 cycle, inline, prose-check exit 0 (2026-12-31T20:31:49Z)
+- Complete: P3 (2026-12-31T20:31:50Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T20:31:50Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
