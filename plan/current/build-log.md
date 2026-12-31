@@ -101,6 +101,26 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T08:01:33Z` |
+| End | `2026-12-31T08:07:41Z` |
+| Wall clock | `6` |
+| Wall clock (s) | `368` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `2` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | `none` |
+- OS gap: local macos, CI ubuntu (2026-12-31T08:01:33Z)
+- In progress: P3 claim check and docs edit pass (2026-12-31T08:01:33Z)
+- Rework: REQ-001 (U2 to U6): the second reader corrected 9 of 212 claims (2026-12-31T08:07:41Z)
+- Tests run: P3 suite in a clean clone: 456 passed, 0 failed, 2 skipped. Baseline failures: none new (2026-12-31T08:07:41Z)
+- Complete: P3 (2026-12-31T08:07:41Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T08:07:41Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -110,5 +130,3 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- OS gap: local macos, CI ubuntu (2026-12-31T08:01:33Z)
-- In progress: P3 claim check and docs edit pass (2026-12-31T08:01:33Z)
