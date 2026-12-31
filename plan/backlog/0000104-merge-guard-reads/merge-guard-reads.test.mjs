@@ -277,6 +277,63 @@ for (const [why, commands] of Object.entries(BLOCKED)) {
   }
 }
 
+// Backlog 0000109: the shell joins these words, so gh receives a merge call. The raw
+// text misses the first tripwire, and the second one must catch it.
+const SPLIT = [
+  'gh pr "merge" 12 --merge --admin',
+  "gh pr mer''ge 12 --merge",
+  "gh pr -R acme/app merge 12 --merge",
+  "gh api -XPUT repos/acme/app/pulls/12/mer''ge",
+  "gh api -XPOST repos/acme/app/mer''ges -f base=main -f head=x",
+  "gh p'r' merge 12 --merge",
+  "g''h a\"p\"i -XPOST repos/acme/app/mer\\ges -f base=main",
+  "gh pr mer\\ge 12",
+  "gh pr mer\\\nge 12",
+  "gh pr \\\n  merge 12 --rebase",
+  "gh pr $'merge' 12",
+  "gh pr --repo acme/app merge 12 --squash",
+  "gh pr --repo=acme/app merge 12 --admin",
+  "gh pr -R=acme/app 'merge' 12",
+  "gh pr -R 'acme/app' --foo mer\"ge\" 12",
+  "gh pr -R pr merge 12",
+  "true; gh pr -R acme/app merge 12;",
+  "(gh pr -R acme/app merge)",
+  "gh pr 'merge' 12 --squash",
+];
+for (const command of SPLIT) {
+  test("req-001-merge-guard-proposal: blocks the split call " + JSON.stringify(command), () => {
+    const r = run(command);
+    assert.equal(r.status, 2, "expected a block for " + JSON.stringify(command));
+    assert.match(r.stdout, /merge-guard/);
+  });
+}
+
+// Harmless commands near the wider tripwire. Each passes.
+const NEAR = [
+  "gh pr list --search merge",
+  "gh pr list --search merge | head",
+  "gh pr view 12 --json mergedAt | cat",
+  "gh pr checks 12 && git merge origin/main",
+  "gh pr -R acme/app view 12 --json mergeable",
+  "git log --grep='pr' -- merge.md",
+  "npm run pr -- --dry && git merge x",
+  "gh api repos/acme/app/pulls/12/mer''ge",
+];
+for (const command of NEAR) {
+  test("req-001-merge-guard-proposal: passes " + JSON.stringify(command), () => {
+    const r = run(command);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+  });
+}
+
+test("req-001-merge-guard-proposal: scans a long flag list in under 1 s", () => {
+  for (const command of ["gh pr " + "-x ".repeat(20000), "pr -x ".repeat(10000), "'\\".repeat(30000)]) {
+    const start = process.hrtime.bigint();
+    assert.equal(run(command).status, 0);
+    assert.ok(Number(process.hrtime.bigint() - start) / 1e6 < 1000);
+  }
+});
+
 test("req-005-merge-guard-proposal: decides a long command in under 1 s", () => {
   const command = "gh api repos/acme/app/merges " + "'' ".repeat(20000) + "|";
   const start = process.hrtime.bigint();
