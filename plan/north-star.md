@@ -113,6 +113,8 @@ Then close every outstanding fix and recommendation. The human approved this on 
   - Re-measure the small run twice, each time after `/clear`.
 - **Language standards:** Fill the 30 placeholder files across 15 languages, from official documentation.
 
+Then stop the loop from waiting for `/clear`. The human approved this on 2026-12-31. The `ravintio-north-star` skill still tells the agent to stop and ask for `/clear` before a re-measure row. Remove that stop, start the row in the same session, and have the record note how the session began.
+
 ## Next goals
 
 None.

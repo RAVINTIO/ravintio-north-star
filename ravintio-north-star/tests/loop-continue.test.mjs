@@ -212,13 +212,20 @@ test("req-001-loop-continue: the install lifecycle list names loop-continue", ()
   assert.ok(lifecycle.includes('"loop-continue"'));
 });
 
-test("req-001-loop-continue: north-star Step 3 names the /clear stop and the same turn rule", () => {
+test("req-001-loop-continue: north-star Step 3 forbids a /clear stop and names the same turn rule", () => {
   const skill = readFileSync(join(PACK, "skills/ravintio-north-star/SKILL.md"), "utf8");
   const step3 = skill.slice(skill.search(/^#+ .*Step 3/m));
   const nextHeading = step3.slice(1).search(/\n#+ /);
   const section = nextHeading === -1 ? step3 : step3.slice(0, nextHeading + 1);
-  assert.ok(section.includes("/clear"), "Step 3 must name /clear");
+  assert.match(section, /Never stop to ask for `\/clear`/, "Step 3 must forbid the stop");
+  assert.doesNotMatch(section, /asks the human to run/, "Step 3 must not ask for /clear");
   assert.ok(section.includes("same turn"), "Step 3 must name the same turn rule");
+});
+
+test("req-001-no-clear-wait: the meter doc asks for the session start, not for /clear", () => {
+  const doc = readFileSync(join(PACK, "docs/token-meter.md"), "utf8");
+  assert.doesNotMatch(doc, /Each re-measure starts after/);
+  assert.match(doc, /notes how its session began/);
 });
 
 // Transcript lines for the transcript_path cases.

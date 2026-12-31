@@ -51,3 +51,7 @@ The human extended the north star. The goal now asks for the loop stop fix from 
 
 - ADR-0047 - related-to: the clean start for each re-measure
 - ADR-0048 - related-to: the last roadmap extension
+
+## Revision
+
+2026-12-31, feature 0000117-no-clear-wait, ADR-0086. The stop in decision 2 no longer applies. The loop never asks for `/clear`, and the record notes how the session began.

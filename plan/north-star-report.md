@@ -4,7 +4,7 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-31T11:14:56Z
+**Achieved:** 2026-12-31T20:32:02Z
 **North star:** `plan/north-star.md`
 
 ## Summary
@@ -26,11 +26,14 @@ On 2026-12-31, the human asked for the pack to apply the build-speed rules itsel
 
 Later on 2026-12-31, the human approved every outstanding fix. Rows 52 to 56 shipped them as five bundles. Row 57 measured the small run again, and row 58 repeated it with no pack change between.
 
+The human then approved row 59. It stops the loop from waiting for `/clear` before a re-measure row (ADR-0086).
+
 The results:
 
-- In 0000115, the run used 11 responses against 12 in 0000096.
-- The total fell to 978,726, which is 84.2% below the baseline.
-- The mean per response fell 10.5%, to 88,975. It sits 12.2% below the baseline of 101,313.
+- In 0000116, the run used 13 responses against 11 in 0000115.
+- The total rose to 1,327,640, which is 78.5% below the baseline.
+- The mean per response rose 14.8%, to 102,126. It sits 0.8% above the baseline of 101,313.
+- The pair shows no proven fall in the mean from rows 47 to 56, because the spread is wider than the fall in 0000115.
 
 `plan/token-baseline.md` holds the baseline and each re-measure.
 
@@ -95,7 +98,8 @@ The results:
 | 55 | 0000113-live-proof | Live proof | [#74](https://github.com/RAVINTIO/ravintio-north-star/pull/74) | 0.56.0 |
 | 56 | 0000114-language-standards | Language standards | [#75](https://github.com/RAVINTIO/ravintio-north-star/pull/75) | 0.57.0 |
 | 57 | 0000115-remeasure-run-16 | Sixteenth re-measure run | [#76](https://github.com/RAVINTIO/ravintio-north-star/pull/76) | 0.58.0 |
-| 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | the PR that carries this report | 0.59.0 |
+| 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | [#77](https://github.com/RAVINTIO/ravintio-north-star/pull/77) | 0.59.0 |
+| 59 | 0000117-no-clear-wait | No wait for `/clear` | the PR that carries this report | 0.60.0 |
 
 ## Speed
 
@@ -164,6 +168,7 @@ The Windows job ran `setup.ps1 --update` and the doctor under PowerShell 7.6. No
 | 0000095 after rows 42 and 43, on a new tool layer | 1008030 | 10 | 100803 | -83.7% | -0.5% |
 | 0000096, a repeat of 0000095 | 1192783 | 12 | 99399 | -80.7% | -1.9% |
 | 0000115 after rows 47 to 56 | 978726 | 11 | 88975 | -84.2% | -12.2% |
+| 0000116, a repeat of 0000115 | 1327640 | 13 | 102126 | -78.5% | +0.8% |
 
 The 0000054 session began after `/clear`, and the 0000051 session carried a compacted summary. The meter cannot split the fall in the mean between that difference and the context cut.
 
@@ -184,6 +189,8 @@ The 0000092 session repeats 0000089 with no pack change between. Its mean rose 3
 The 0000095 session ran on a new model and batched its shell commands in scripts. Its response count fell from 38 to 10, and its mean rose 27.5%. The meter cannot split that change between the tool layer and rows 42 and 43.
 
 The 0000096 session repeats 0000095 on the same model and tool layer. Its mean fell 1.4%. Its total rose 18.3%, because one push stop took 5 responses in P3.
+
+The 0000115 session measured rows 47 to 56 as a block. The 0000116 session repeats it with no pack change between. The means differ by 14.8%, which is wider than the 8.7% spread of 0000086 and 0000087.
 
 ## Decisions
 
@@ -240,6 +247,7 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 | ADR-0083 | Earlier checks | agent |
 | ADR-0084 | Live proof | agent |
 | ADR-0085 | Sourced language standards | agent |
+| ADR-0086 | No wait for a clear | agent |
 
 ## Stops
 
@@ -253,7 +261,7 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 ## Open items
 
 - Backlog 0000104: `merge-guard` blocks read-only commands. A tested patch and its apply steps wait for the human.
-- The `ravintio-north-star` skill still tells the agent to ask for `/clear` before a re-measure row. The human asked on 2026-12-31 for no such wait.
+- `p0-draft.mjs` copied a stale run speed and renumbered a criterion in 0000116. `ship-draft.mjs` copied a stale sentence. Neither has a backlog entry.
 - Row 52 closed backlog 0000106 and 0000109.
 - Row 47 closed backlog 0000099, and row 48 closed backlog 0000097.
 
@@ -272,3 +280,4 @@ The 0000096 session repeats 0000095 on the same model and tool layer. Its mean f
 - Row 50 built its units inline, although its plan put them in one parallel batch.
 - Row 51 came from a chat request. The agent wrote the goal and set the status to `active`.
 - Row 51 logged the RED and GREEN markers of its subagents after the review, so those markers sit a second apart. The unit reports hold the real times.
+- Row 59 came from a chat request. The agent wrote the goal line and set the status to `active`.

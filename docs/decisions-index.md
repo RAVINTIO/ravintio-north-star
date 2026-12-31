@@ -52,7 +52,7 @@
 | [ADR-0044](adr/0044-mean-per-response.md) | Compare the mean tokens per response in each re-measure record | accepted |
 | [ADR-0045](adr/0045-body-trim-rows.md) | Add a body trim and a fourth re-measure to the roadmap | accepted |
 | [ADR-0046](adr/0046-body-trim-cuts.md) | Cut overexplanation from the skill bodies and the boot template | accepted |
-| [ADR-0047](adr/0047-remeasure-clean-start.md) | Start each re-measure run after `/clear` | accepted |
+| [ADR-0047](adr/0047-remeasure-clean-start.md) | Start each re-measure run after `/clear`. ADR-0086 drops this rule | accepted |
 | [ADR-0048](adr/0048-review-fix-rows.md) | Add seven review fixes and two re-measures to the roadmap | accepted |
 | [ADR-0049](adr/0049-ack-session-id.md) | Write the session id to the ack in `run-start.mjs` | accepted |
 | [ADR-0050](adr/0050-prose-at-write.md) | Check prose when a build-log line or a Markdown file is written | accepted |
@@ -91,6 +91,7 @@
 | [ADR-0083](adr/0083-earlier-checks.md) | One script holds the size caps and warns at the run start. The plan check names each living doc that a change triggers, and the meter ranks token sources | accepted |
 | [ADR-0084](adr/0084-live-proof.md) | This repo runs its own nightly workflow for Windows and macOS, and a manual start can fail one job on purpose | accepted |
 | [ADR-0085](adr/0085-sourced-language-standards.md) | Each new library standards file cites official pages with a check date, and names an avoided library only when a source supports it | accepted |
+| [ADR-0086](adr/0086-no-clear-wait.md) | The loop never stops to ask for `/clear`. Each re-measure notes how its session began | accepted |
 
 ## Status key
 
