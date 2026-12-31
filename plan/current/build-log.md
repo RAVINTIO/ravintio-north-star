@@ -129,3 +129,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - In progress: P3 docs edit pass (2026-12-31T06:39:58Z)
+- P3 docs edit pass: 1 cycle, final prose-check.mjs exit code 0 (2026-12-31T06:41:14Z)
