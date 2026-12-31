@@ -128,3 +128,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- In progress: P3 docs edit pass (2026-12-31T06:39:58Z)
