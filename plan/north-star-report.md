@@ -24,13 +24,13 @@ On 2026-12-31, the human asked for the pack to apply the build-speed rules itsel
 - a warning about a stale clone
 - a `merge-guard` patch that waits for the human
 
-This report ships in the PR of row 51, so its times end before the merge.
+Later on 2026-12-31, the human approved every outstanding fix. Rows 52 to 56 ship them as five bundles. Row 57 measured the small run again, and row 58 repeats it.
 
-The results of row 46:
+The results:
 
-- In 0000096, the run used 12 responses against 10 in 0000095.
-- The total rose to 1,192,783, which is 80.7% below the baseline.
-- The mean per response fell 1.4%, to 99,399. It sits 1.9% below the baseline of 101,313.
+- In 0000115, the run used 11 responses against 12 in 0000096.
+- The total fell to 978,726, which is 84.2% below the baseline.
+- The mean per response fell 10.5%, to 88,975. It sits 12.2% below the baseline of 101,313.
 
 `plan/token-baseline.md` holds the baseline and each re-measure.
 
@@ -88,7 +88,13 @@ The results of row 46:
 | 48 | 0000101-progress-watch | Progress watch | [#64](https://github.com/RAVINTIO/ravintio-north-star/pull/64) | 0.49.0 |
 | 49 | 0000102-ignore-harness-copies | Ignore harness copies | [#66](https://github.com/RAVINTIO/ravintio-north-star/pull/66) | 0.50.0 |
 | 50 | 0000103-build-faster | Build faster | [#68](https://github.com/RAVINTIO/ravintio-north-star/pull/68) | 0.51.0 |
-| 51 | 0000105-self-applied-speed | Self-applied build speed | the PR that carries this report | 0.52.0 |
+| 51 | 0000105-self-applied-speed | Self-applied build speed | [#70](https://github.com/RAVINTIO/ravintio-north-star/pull/70) | 0.52.0 |
+| 52 | 0000110-guards-and-queue | Guards and goal queue | [#71](https://github.com/RAVINTIO/ravintio-north-star/pull/71) | 0.53.0 |
+| 53 | 0000111-run-logs-and-drafts | Run logs and drafts | [#72](https://github.com/RAVINTIO/ravintio-north-star/pull/72) | 0.54.0 |
+| 54 | 0000112-earlier-checks | Earlier checks | [#73](https://github.com/RAVINTIO/ravintio-north-star/pull/73) | 0.55.0 |
+| 55 | 0000113-live-proof | Live proof | [#74](https://github.com/RAVINTIO/ravintio-north-star/pull/74) | 0.56.0 |
+| 56 | 0000114-language-standards | Language standards | [#75](https://github.com/RAVINTIO/ravintio-north-star/pull/75) | 0.57.0 |
+| 57 | 0000115-remeasure-run-16 | Sixteenth re-measure run | [#76](https://github.com/RAVINTIO/ravintio-north-star/pull/76) | 0.58.0 |
 
 ## Speed
 
@@ -144,6 +150,7 @@ The Windows job ran `setup.ps1 --update` and the doctor under PowerShell 7.6. No
 | 0000092, a repeat of 0000089 | 3003591 | 38 | 79042 | -51.4% | -22.0% |
 | 0000095 after rows 42 and 43, on a new tool layer | 1008030 | 10 | 100803 | -83.7% | -0.5% |
 | 0000096, a repeat of 0000095 | 1192783 | 12 | 99399 | -80.7% | -1.9% |
+| 0000115 after rows 47 to 56 | 978726 | 11 | 88975 | -84.2% | -12.2% |
 
 The 0000054 session began after `/clear`, and the 0000051 session carried a compacted summary. The meter cannot split the fall in the mean between that difference and the context cut.
 
