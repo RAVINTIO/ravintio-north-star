@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T09:18:06Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-31T09:18:58Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `52` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -39,3 +39,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog: 0000104 left open, because the human applies its proposal (2026-12-31T09:18:47Z)
 - Track: light, because the run changes one doc line (2026-12-31T09:18:47Z)
 - Design confirmed: agent (2026-12-31T09:18:47Z)
+- Complete: P0 (2026-12-31T09:18:58Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T09:18:58Z` |
+| End | `2026-12-31T09:19:09Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `11` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2026-12-31T09:19:09Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T09:19:09Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
