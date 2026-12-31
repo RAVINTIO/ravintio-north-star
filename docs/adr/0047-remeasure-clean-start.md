@@ -53,3 +53,7 @@ The 0000051 run began after a context compaction. Its summary sat in the context
 - ADR-0039 - related-to: extends the re-measure record
 - ADR-0044 - related-to: the mean this rule protects
 - ADR-0045 - related-to: adds the roadmap row this ADR serves
+
+## Revision
+
+2026-12-31, feature 0000117-no-clear-wait, ADR-0086. Decision 1 no longer applies. A re-measure starts in the open session, and the record notes how the session began.
