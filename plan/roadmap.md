@@ -69,7 +69,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 55 | 0000113-live-proof | Live proof | One bundle: `setup.ps1 --update` and the nightly workflow run for real, and the record holds the lead time of rows 52 to 54 | shipped | [#74](https://github.com/RAVINTIO/ravintio-north-star/pull/74) |
 | 56 | 0000114-language-standards | Language standards | The 30 placeholder files across 15 languages hold standards from official documentation | shipped | [#75](https://github.com/RAVINTIO/ravintio-north-star/pull/75) |
 | 57 | 0000115-remeasure-run-16 | Sixteenth re-measure run | The same small run after `/clear`, after rows 52 to 56 | shipped | [#76](https://github.com/RAVINTIO/ravintio-north-star/pull/76) |
-| 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | A repeat of row 57 after `/clear`, so the pair shows the spread | planned | - |
+| 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | A repeat of row 57 after `/clear`, so the pair shows the spread | active | - |
 
 ## Change log
 
@@ -208,3 +208,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-31T08:09:30Z: 0000114-language-standards set to shipped (PR 75 squashed into main).
 - 2026-12-31T09:18:06Z: 0000115-remeasure-run-16 set to active (first planned row).
 - 2026-12-31T09:23:13Z: 0000115-remeasure-run-16 set to shipped (PR 76 squashed into main).
+- 2026-12-31T11:11:44Z: 0000116-remeasure-run-17 set to active (first planned row).
