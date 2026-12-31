@@ -26,19 +26,18 @@ flowchart LR
     S --> L
 ```
 
-Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the hooks on each tool call. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows only two exact squash-merge shapes. Ship raises each PR with the REST create form. The park script lists and raises its chore PR through `gh api` too. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line. Each pipeline skill keeps trigger-only rules in `references/` files. The skill's Pack Index names each trigger. The rules join steps that need no output between them into one response, such as a phase skill load and its `open` command.
-
+Setup copies the pack's skills and hooks into `.claude/`. It also completes `plan/north-star.md`. At session start, `clone-check.mjs` fetches and warns about a stale clone. Claude Code runs the hooks on each tool call. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows only two exact squash-merge shapes. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line. Each pipeline skill keeps trigger-only rules in `references/` files. The skill's Pack Index names each trigger.
 `build-log-phase.mjs line` and the `prose-on-write.mjs` hook run the prose rules before any commit.
 
 The `loop-continue.mjs` Stop hook blocks a stop while a roadmap row is open, unless the reply is `Blocked:` or `Question:` or a subagent wait. `check-reply-prefix.mjs` warns when a message of the turn lacks the local time (ADR-0076). `progress-watch.mjs` prints each progress event of a background feature run (ADR-0077).
 
 The files in `plan/` and `docs/` carry all run state. The agent commits every artifact at each context bookend and never asks the human to clear context. After a host compaction or a human `/clear`, resume detection continues from the files.
 
-`run-start.mjs` sets the roadmap row to `active`, writes the sentinels, and opens the P0 block before the baseline runs. It also prints the P0 facts and any `p0-draft.mjs` command, which drafts P1 and P3 with `--phase`. `ship-draft.mjs` drafts the P4 records and the PR request. `run-facts.mjs` feeds both drafts current facts, with re-measure facts from `plan/token-baseline.md`. `remeasure-draft.mjs` drafts the loop-end re-measure records. `build-log-phase.mjs confirm` writes the design stamp, and `next` changes phase. `goal-next.mjs` starts queued goals, and `lead-time.mjs` times each run. `run-archive.mjs` checks the log, writes the build report phase table from it, archives the run, and clears the sentinels. Before the squash, `ci-wait.mjs checks` waits for green CI. After the squash, `post-squash.mjs` writes the shipped row, the CI duration, the `Merged:` marker, and the changelog PR link. It also closes the P4 block at the PR's `closed_at` time with `build-log-close.mjs`. `build-log-check.mjs` skips its git history checks on a merged log, and reads only an archived run's own commits. The north-star skill commits these records in one commit, so CI runs once per PR head.
+`run-start.mjs` sets the roadmap row to `active`, writes the sentinels, and opens the P0 block before the baseline runs. It also prints the P0 facts and any `p0-draft.mjs` command, which drafts P1 and P3 with `--phase`. `ship-draft.mjs` drafts the P4 records and the PR request. `run-facts.mjs` feeds both drafts current facts, with re-measure facts from `plan/token-baseline.md`. `remeasure-draft.mjs` drafts the loop-end re-measure records. `build-log-phase.mjs confirm` writes the design stamp, and `next` changes phase. `goal-next.mjs` starts queued goals, and `lead-time.mjs` times each run. `ci-lanes.mjs` measures CI jobs and the nightly run. `run-archive.mjs` checks the log, writes the build report phase table from it, archives the run, and clears the sentinels. Before the squash, `ci-wait.mjs checks` waits for green CI. After the squash, `post-squash.mjs` writes the shipped row, the CI duration, the `Merged:` marker, and the changelog PR link. It also closes the P4 block at the PR's `closed_at` time with `build-log-close.mjs`. `build-log-check.mjs` skips its git history checks on a merged log, and reads only an archived run's own commits. The north-star skill commits these records on the next bundle's branch (ADR-0080).
 
 CI runs the pack suite in the `pack-tests` job on every open or updated PR and every push. Tests of this repo's own files skip in a consumer repo, and one test runs the suite in one (ADR-0064). The CI cleanup job deletes the session branch when a PR closes. The north-star skill waits for that run to end with `ci-wait.mjs close`, then runs `branch-reset.mjs`. The script pushes with the lease if the branch exists, or with `-u` if CI deleted it.
 
-On request, the `ravintio-workflow-review` skill checks archived runs against the pack rules and files one backlog entry per gap. At loop end, the north-star skill also writes a downloadable report from a template.
+On request, the `ravintio-workflow-review` skill checks archived runs against the pack rules and files one backlog entry per gap. The last bundle's PR carries the final report. After the merge, the north-star skill writes a downloadable one.
 
 `baseline-failures.mjs` records and checks the baseline from node:test TAP output or the pack runner format. P2 runs the docs ship check before its full suite, and P4 runs it again.
 
@@ -46,7 +45,7 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 
 | Data Store | Owner | Consumers |
 |------------|-------|-----------|
-| `plan/north-star.md` | the human | ravintio-north-star (reads, and sets `status`) |
+| `plan/north-star.md` | the human | ravintio-north-star (reads, sets `status`, and adds an empty goal queue) |
 | `plan/roadmap.md`, `plan/current/`, `plan/_archive/` | ravintio-north-star | the human (reads and edits the roadmap) |
 | `plan/token-baseline.md` | ravintio-north-star | the human (reads the meter tables) |
 | `docs/adr/` | ravintio-north-star | the human |
@@ -74,3 +73,4 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 - ADR-0011: CI allows the host PR footer on cloud session branches only.
 - ADR-0046: skill bodies and the boot template hold rules and steps only. ADRs keep the reasons.
 - ADR-0049 to ADR-0072: review fixes and token cuts, such as one short light-run section.
+- ADR-0079 and ADR-0080: bundles, and the build-speed rules that the pack applies itself.

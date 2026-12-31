@@ -85,6 +85,7 @@
 | [ADR-0077](adr/0077-progress-watch.md) | One script prints each progress event of a feature once, and the orchestrator relays it for a background run | accepted |
 | [ADR-0078](adr/0078-ignore-harness-copies.md) | The repo and pack `.gitignore` list every harness folder and boot file, and setup leaves an existing `.gitignore` alone | accepted |
 | [ADR-0079](adr/0079-build-faster.md) | A roadmap row holds a bundle, goals queue, light runs write fewer records, and a script measures lead time | accepted |
+| [ADR-0080](adr/0080-self-applied-speed.md) | Setup completes the north star, a script measures CI lanes, records ride in feature PRs, and a session start checks the clone | proposed |
 
 ## Status key
 

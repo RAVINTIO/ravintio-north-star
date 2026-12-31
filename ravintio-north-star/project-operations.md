@@ -107,6 +107,8 @@ To update from a newer copy of the pack, run the update command. It copies the p
 ./ravintio-north-star/setup.sh claude-code --update ../north-star/ravintio-north-star
 ```
 
+Setup then completes `plan/north-star.md`. It adds a missing `## Next goals` section. If the speed is `standard`, it offers `fast` in a terminal and changes it only after a yes. Commit the changed file.
+
 Update refuses if `ravintio-north-star/` holds uncommitted files. To check the result, run `./ravintio-north-star/setup.sh claude-code --doctor`. Doctor exits 1 and names each problem.
 
 If you copy the pack by hand, commit it first. Setup copies only committed files in `ravintio-north-star/` and `ravintio-overrides/`. It lists each uncommitted file and copies nothing. It has no flag to skip this check. Then re-run the setup script to propagate changes. Pass the same flags used during initial setup. Re-running is idempotent, and it prunes skills the new version has retired.

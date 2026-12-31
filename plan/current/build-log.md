@@ -84,3 +84,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (code, inline, none, 2026-12-31T06:32:31Z)
 - Rework: REQ-003 (U3): the skill bodies passed their size cap. The detail moved to north-star-files.md (2026-12-31T06:32:32Z)
 - Tests run: REQ-003: feature-pr-records.test.mjs and 11 affected files passed (2026-12-31T06:32:32Z)
+- In progress: U6 (2026-12-31T06:32:52Z)
+- RED: U6 (docs, 2026-12-31T06:32:52Z)
