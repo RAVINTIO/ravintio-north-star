@@ -40,6 +40,7 @@
 - .claude/
 - plan/
 - docs/
+- ravintio-overrides/
 - product.yml
 
 ## Scope

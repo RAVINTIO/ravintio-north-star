@@ -28,7 +28,7 @@
   - the PR request
 - `remeasure-draft.mjs` sets the `Achieved` time only when no other roadmap row is open.
 - The PR body no longer holds the front matter of the evidence file.
-- The ship step sets the version in `ravintio-north-star/component.yml`. That file stayed at 0.18.0 in every release since the import.
+- The ship step sets the version in `ravintio-north-star/component.yml`. That file stayed at 0.18.0 in every release since the import. An override in `ravintio-overrides/instructions/` states the rule, and a pack test checks it.
 
 ## Why
 

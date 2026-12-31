@@ -19,6 +19,7 @@ As an agent that updates the pack, I read the shipped version in `component.yml`
 ## Functional Requirements
 - `version-files.mjs` sets and checks the version in `ravintio-north-star/component.yml` in the pack's own repo.
 - In a consumer repo, it leaves the pack manifest alone, because the product there has its own version.
+- An override in `ravintio-overrides/instructions/` tells each session in this repo to set both files.
 
 ## Acceptance Criteria
 

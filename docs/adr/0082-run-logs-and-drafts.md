@@ -34,7 +34,7 @@ In 0000105, the lead logged the markers of four subagents after its review, so e
    - the archive
    - the PR request
 7. `remeasure-draft.mjs` reads the roadmap to decide whether the loop ends.
-8. The ship step sets the pack version in `component.yml` too. A consumer repo keeps the pack version, because its `product.yml` holds another `id`.
+8. The ship step sets the pack version in `component.yml` too. A consumer repo keeps the pack version, because its `product.yml` holds another `id`. The human suggested an override, so `ravintio-overrides/instructions/pack-version.md` states the rule for this repo. A pack test fails in CI when the two files differ.
 
 ## Alternatives Considered
 
