@@ -102,6 +102,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T07:32:15Z` |
+| End | `2026-12-31T07:41:55Z` |
+| Wall clock | `9` |
+| Wall clock (s) | `580` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- OS gap: local macos, CI ubuntu (2026-12-31T07:33:05Z)
+- Tests run: P3 suite in a clean clone: 436 passed, 0 failed, 2 skipped. Working tree: 438 passed. Baseline failures: none new (2026-12-31T07:33:06Z)
+- Setup ran on the committed pack, so CLAUDE.md and .claude hold the text of this branch (2026-12-31T07:33:06Z)
+- Next in P3: changelog, security report, docs edit pass, and acceptance evidence. The docs diff passes 30 lines, so one subagent runs the pass. Then P4 with version 0.55.0 (2026-12-31T07:33:06Z)
+- In progress: P3 docs edit pass (2026-12-31T07:38:25Z)
+- Rework: REQ-002 (U2): the trim lost one rule, the branch-point reread before the execution plan. The docs edit pass restored it (2026-12-31T07:40:04Z)
+- Complete: P3 (2026-12-31T07:41:55Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T07:41:55Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -111,7 +133,3 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- OS gap: local macos, CI ubuntu (2026-12-31T07:33:05Z)
-- Tests run: P3 suite in a clean clone: 436 passed, 0 failed, 2 skipped. Working tree: 438 passed. Baseline failures: none new (2026-12-31T07:33:06Z)
-- Setup ran on the committed pack, so CLAUDE.md and .claude hold the text of this branch (2026-12-31T07:33:06Z)
-- Next in P3: changelog, security report, docs edit pass, and acceptance evidence. The docs diff passes 30 lines, so one subagent runs the pass. Then P4 with version 0.55.0 (2026-12-31T07:33:06Z)
