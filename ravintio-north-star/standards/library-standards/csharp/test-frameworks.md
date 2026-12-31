@@ -10,7 +10,7 @@
 | Integration | `Microsoft.AspNetCore.Mvc.Testing` with `WebApplicationFactory` | N/A | It runs the app on an in-memory test server. |
 | E2E | Playwright for .NET | N/A | It drives real browsers from MSTest, NUnit, or xUnit.net. |
 | Mocking | NSubstitute | N/A | It configures return values and checks received calls. |
-| Coverage | Coverlet | N/A | The package depends on the test platform. See the notes. |
+| Coverage | Coverlet | N/A | The Coverlet package to add depends on the test platform. See the notes. |
 | Performance | BenchmarkDotNet | N/A | It handles warm-up, iteration counts, and statistics. |
 
 ## Notes

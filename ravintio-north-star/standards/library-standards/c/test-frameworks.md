@@ -15,7 +15,7 @@
 ## Notes
 
 - libFuzzer is in maintenance mode. It receives important bug fixes, but no major new features.
-- CTest runs tests in parallel and writes JUnit output for CI.
+- CTest runs tests in parallel with `-j`, and `--output-junit` writes a JUnit file for CI.
 
 ## Sources
 

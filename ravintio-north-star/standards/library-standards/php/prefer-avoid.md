@@ -9,7 +9,7 @@
 | Concern | Prefer | Avoid | Reason |
 |---------|--------|-------|--------|
 | Web framework | Laravel or Symfony | Lumen, Silex | Both Lumen and Silex have archived repositories. |
-| HTTP client | Guzzle or Symfony HttpClient | N/A | Each one is a documented client with support for concurrent requests. |
+| HTTP client | Guzzle or Symfony HttpClient | N/A | Both can send requests concurrently. |
 
 ## Data, logging, and configuration
 
@@ -17,7 +17,7 @@
 |---------|--------|-------|--------|
 | JSON | Built-in `json_encode` and `json_decode` with `JSON_THROW_ON_ERROR` | N/A | The flag makes invalid JSON throw a `JsonException`. |
 | Validation | Symfony Validator, or the validator in Laravel | N/A | Symfony Validator also works outside the Symfony framework. |
-| Logging | Monolog through the PSR-3 interface | Monolog 1 | The Monolog project barely maintains its first major. |
+| Logging | Monolog through the PSR-3 interface | Monolog 1 | Monolog 1 receives only important fixes. |
 | Configuration | Environment variables, with phpdotenv or Symfony `.env` files for local values | N/A | phpdotenv loads a `.env` file without overwriting existing variables by default. |
 
 ## Concurrency

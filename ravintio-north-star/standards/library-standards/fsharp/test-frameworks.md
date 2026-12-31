@@ -9,7 +9,7 @@
 | Unit | Expecto, or xUnit.net v3 with FsUnit | xUnit.net v2 | xUnit.net v2 is in maintenance mode. Keep one framework per repository. |
 | Integration | `Microsoft.AspNetCore.Mvc.Testing` with `WebApplicationFactory` | N/A | It runs an ASP.NET Core app on an in-memory test server. |
 | Property | FsCheck | N/A | It generates random inputs for properties. Expecto has an integration for it. |
-| Coverage | Coverlet | N/A | The package depends on the test platform. See the notes. |
+| Coverage | Coverlet | N/A | The Coverlet package to add depends on the test platform. See the notes. |
 | Performance | BenchmarkDotNet | N/A | It supports F# and handles warm-up and statistics. |
 
 ## Notes

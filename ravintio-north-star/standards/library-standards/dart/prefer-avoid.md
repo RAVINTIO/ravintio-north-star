@@ -18,7 +18,7 @@
 |---------|--------|-------|--------|
 | JSON | `json_serializable` with `build_runner`, or `dart:convert` for small projects | N/A | Flutter recommends code generation for medium and large projects. |
 | Logging | `logging` | N/A | The Dart team publishes it, with named loggers and levels. |
-| Configuration | `--define` or `--dart-define`, read with `const String.fromEnvironment` | N/A | Dart only guarantees these constructors when you call them as `const`. |
+| Configuration | `--define` or `--dart-define`, read with `const String.fromEnvironment` | N/A | Dart guarantees `fromEnvironment` only when you call it as `const`. |
 | Concurrency | `async` and `await` for I/O, `Isolate.run()` for heavy computation | N/A | Dart recommends `Isolate.run()` for most background work. |
 
 ## Tooling

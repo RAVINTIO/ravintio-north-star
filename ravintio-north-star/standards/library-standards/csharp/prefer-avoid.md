@@ -30,7 +30,7 @@
 
 | Concern | Prefer | Avoid | Reason |
 |---------|--------|-------|--------|
-| Package manager and lockfile | NuGet `PackageReference` with `packages.lock.json` | `packages.config` | `PackageReference` keeps dependencies in the project file and supports a lock file. |
+| Package manager and lockfile | NuGet `PackageReference` with `packages.lock.json` | `packages.config` | Microsoft keeps `packages.config` for legacy projects only. `PackageReference` supports a lock file. |
 | Build tool | `dotnet` CLI | N/A | The .NET SDK includes it for building, running, and publishing. |
 | Formatter | `dotnet format` with `.editorconfig` | N/A | It applies the style preferences in `.editorconfig`. |
 | Static analysis | .NET code analysers in the SDK | `Microsoft.CodeAnalysis.FxCopAnalyzers` | Microsoft deprecated the FxCop package in favour of the SDK analysers. |
@@ -49,6 +49,7 @@ Checked on 2026-12-31.
 - [Configuration in .NET](https://learn.microsoft.com/en-us/dotnet/core/extensions/configuration)
 - [Options pattern in .NET](https://learn.microsoft.com/en-us/dotnet/core/extensions/options)
 - [Asynchronous programming patterns](https://learn.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/)
+- [What is NuGet](https://learn.microsoft.com/en-us/nuget/what-is-nuget)
 - [NuGet PackageReference in project files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files)
 - [Migrating from packages.config to PackageReference](https://learn.microsoft.com/en-us/nuget/consume-packages/migrate-packages-config-to-package-reference)
 - [.NET CLI](https://learn.microsoft.com/en-us/dotnet/core/tools/)

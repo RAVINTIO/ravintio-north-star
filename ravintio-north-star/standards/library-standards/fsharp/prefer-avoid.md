@@ -30,7 +30,7 @@
 
 | Concern | Prefer | Avoid | Reason |
 |---------|--------|-------|--------|
-| Package manager and lockfile | NuGet `PackageReference` with `packages.lock.json`, or Paket | `packages.config` | `PackageReference` replaces `packages.config` and supports a lock file. |
+| Package manager and lockfile | NuGet `PackageReference` with `packages.lock.json`, or Paket | `packages.config` | Microsoft keeps `packages.config` for legacy projects only. `PackageReference` supports a lock file. |
 | Build tool | `dotnet` CLI, plus FAKE for scripted build tasks | N/A | FAKE writes build tasks and target dependencies in F#. |
 | Formatter | Fantomas | FSharpLint formatting rules | FSharpLint deprecates its formatting rules in favour of formatters such as Fantomas. |
 | Linter | FSharpLint | N/A | It reports convention and code smell issues in F# code. |
@@ -50,6 +50,7 @@ Checked on 2026-12-31.
 - [Async expressions in F#](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/async-expressions)
 - [Task expressions in F#](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/task-expressions)
 - [TaskBuilder.fs repository](https://github.com/rspeele/TaskBuilder.fs)
+- [What is NuGet](https://learn.microsoft.com/en-us/nuget/what-is-nuget)
 - [NuGet PackageReference in project files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files)
 - [Migrating from packages.config to PackageReference](https://learn.microsoft.com/en-us/nuget/consume-packages/migrate-packages-config-to-package-reference)
 - [Paket home page](https://fsprojects.github.io/Paket/)

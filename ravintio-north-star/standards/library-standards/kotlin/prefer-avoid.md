@@ -10,7 +10,7 @@
 |---------|--------|-------|--------|
 | Web and API framework | Ktor server | N/A | Ktor covers both server and client applications in Kotlin. |
 | HTTP client | Ktor client, one reused instance | N/A | Creating an `HttpClient` instance costs resources. |
-| JSON | `kotlinx.serialization` JSON | N/A | The JSON format is stable, while the other listed formats are experimental. |
+| JSON | `kotlinx.serialization` JSON | N/A | The JSON library is stable. The other official format libraries are experimental. |
 | Logging | `kotlin-logging` over SLF4J | N/A | It evaluates a message only when the log level is on. |
 | Server configuration | Ktor `application.conf` or `application.yaml` | N/A | You can change server settings without recompiling. |
 

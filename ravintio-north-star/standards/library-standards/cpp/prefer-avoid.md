@@ -23,7 +23,7 @@
 
 | Concern | Prefer | Avoid | Reason |
 |---------|--------|-------|--------|
-| Threads | `std::jthread` (C++20) | N/A | The C++ Core Guidelines prefer threads that join at the end of their scope. |
+| Threads | `std::jthread` (C++20) | N/A | `std::jthread` joins when it is destroyed. The C++ Core Guidelines prefer joining threads. |
 | Locking | RAII locks such as `std::unique_lock` | Plain `lock()` and `unlock()` calls | An early return or exception can leave a plain lock held. |
 
 ## Build and packages
@@ -55,6 +55,7 @@ Checked on 2026-12-31.
 - [spdlog repository](https://github.com/gabime/spdlog)
 - [toml++ documentation](https://marzer.github.io/tomlplusplus/)
 - [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md)
+- [C++ draft standard: threads](https://github.com/cplusplus/draft/blob/main/source/threads.tex)
 - [vcpkg manifest mode](https://learn.microsoft.com/en-us/vcpkg/concepts/manifest-mode)
 - [Conan lockfiles](https://docs.conan.io/2/tutorial/versioning/lockfiles.html)
 - [CMake presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html)

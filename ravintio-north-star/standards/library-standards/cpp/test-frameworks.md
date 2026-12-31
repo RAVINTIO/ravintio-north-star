@@ -7,7 +7,7 @@
 | Test Type | Preferred Framework | Avoid | Notes |
 |-----------|---------------------|-------|-------|
 | Unit | GoogleTest, or Catch2 or doctest | N/A | doctest is one header and compiles fast. |
-| Integration | GoogleTest, run by CTest | N/A | CTest filters tests by label and runs them in parallel. |
+| Integration | GoogleTest, run by CTest | N/A | CTest filters tests by label with `-L` and runs them in parallel with `-j`. |
 | Mocking | GoogleMock, part of GoogleTest | `google/googlemock` repository | That repository is archived because GoogleTest absorbed it. |
 | Property and fuzz | FuzzTest | N/A | FuzzTest checks properties with coverage-guided fuzzing. |
 | Coverage | `llvm-cov` with Clang, or `gcov` with GCC | N/A | `llvm-cov` reports line and branch coverage. |

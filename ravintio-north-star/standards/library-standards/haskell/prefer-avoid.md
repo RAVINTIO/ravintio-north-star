@@ -8,7 +8,7 @@
 
 | Concern | Prefer | Avoid | Reason |
 |---------|--------|-------|--------|
-| Web API framework | Servant on the Warp server | N/A | Servant derives the server, client, and documentation from one API type. |
+| Web API framework | Servant on the Warp server | N/A | One API type describes your server, and Servant derives clients and documentation from it. |
 | HTTP client | `http-client` with `http-client-tls` | N/A | `http-client-tls` adds TLS to the base `http-client` engine. |
 
 ## Data, logging, and configuration
@@ -33,7 +33,7 @@
 | Toolchain installer | GHCup | N/A | GHCup is the main installer for Haskell. |
 | Package manager and lockfile | Cabal with `cabal.project.freeze`, or Stack with `stack.yaml.lock` | N/A | Both files record resolved dependencies for repeatable builds. |
 | Formatter | Fourmolu | `brittany` (unmaintained) | The `brittany` README suggests Fourmolu or Ormolu instead. |
-| Linter | HLint | N/A | HLint suggests improvements and removes redundant code. |
+| Linter | HLint | N/A | HLint suggests simpler code and points out redundancies. |
 | Compiler warnings | GHC `-Wall`, with `-Werror` in CI | N/A | `-Werror` turns every warning into an error. |
 
 ## Sources
@@ -41,6 +41,7 @@
 Checked on 2026-12-31.
 
 - [Servant repository](https://github.com/haskell-servant/servant)
+- [Servant website](https://www.servant.dev/)
 - [warp on Hackage](https://hackage.haskell.org/package/warp)
 - [http-client repository](https://github.com/snoyberg/http-client)
 - [http-client-tls on Hackage](https://hackage.haskell.org/package/http-client-tls)

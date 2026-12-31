@@ -7,11 +7,11 @@
 | Test Type | Preferred Framework | Avoid | Notes |
 |-----------|---------------------|-------|-------|
 | Unit | `kotlin.test` on JUnit | N/A | `kotlin.test` supplies annotations and assertions that work across test frameworks. |
-| Integration | Testcontainers for Java | N/A | Runs real databases and services in Docker containers. |
-| HTTP | Ktor `testApplication` | N/A | Runs application calls without starting a real web server. |
+| Integration | Testcontainers for Java | N/A | It runs real databases and services in Docker containers. |
+| HTTP | Ktor `testApplication` | N/A | It runs application calls without starting a real web server. |
 | Mocking | MockK | N/A | Construct real data classes and value classes instead of mocking them. |
 | Property | Kotest property testing | N/A | You can use it without the Kotest test framework. |
-| Coverage | Kover | N/A | Measures coverage for Kotlin on the JVM and Android. |
+| Coverage | Kover | N/A | It measures coverage for Kotlin on the JVM and Android. |
 
 ## Notes
 

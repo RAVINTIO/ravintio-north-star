@@ -7,11 +7,11 @@
 | Test Type | Preferred Framework | Avoid | Notes |
 |-----------|---------------------|-------|-------|
 | Unit | MUnit | N/A | The Scala Toolkit uses it, and failures show diffs and source locations. |
-| Integration | `testcontainers-scala` | N/A | Runs Docker containers and supports MUnit and ScalaTest. |
-| Property | ScalaCheck | N/A | Generates random inputs and reports the ones that fail a property. |
+| Integration | `testcontainers-scala` | N/A | It runs Docker containers and supports MUnit and ScalaTest. |
+| Property | ScalaCheck | N/A | It generates random inputs and reports the ones that fail a property. |
 | Mocking | ScalaMock | N/A | Add only the integration module for your test framework. |
-| Coverage | `sbt-scoverage` | N/A | Can fail the build below a minimum coverage. |
-| Performance | `sbt-jmh` | N/A | Runs JMH benchmarks from `sbt`. |
+| Coverage | `sbt-scoverage` | N/A | It can fail the build below a minimum coverage. |
+| Performance | `sbt-jmh` | N/A | It runs JMH benchmarks from `sbt`. |
 
 ## Notes
 

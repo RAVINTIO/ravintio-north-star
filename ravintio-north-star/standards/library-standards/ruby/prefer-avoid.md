@@ -41,6 +41,7 @@ Checked on 2026-12-31.
 - [Faraday repository](https://github.com/lostisland/faraday)
 - [Ruby JSON module](https://docs.ruby-lang.org/en/master/JSON.html)
 - [Active Record Validations](https://guides.rubyonrails.org/active_record_validations.html)
+- [Action Controller Overview](https://guides.rubyonrails.org/action_controller_overview.html)
 - [logger repository](https://github.com/ruby/logger)
 - [Debugging Rails Applications](https://guides.rubyonrails.org/debugging_rails_applications.html)
 - [Configuring Rails Applications](https://guides.rubyonrails.org/configuring.html)
