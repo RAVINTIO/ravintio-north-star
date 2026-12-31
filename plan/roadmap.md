@@ -62,7 +62,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 48 | 0000101-progress-watch | Progress watch | A script prints one line per phase, pull request, push, and check event of a feature, and the orchestrator relays it (backlog 0000097) | shipped | [#64](https://github.com/RAVINTIO/ravintio-north-star/pull/64) |
 | 49 | 0000102-ignore-harness-copies | Ignore harness copies | The repo and pack `.gitignore` list every harness folder and boot file, as the `zero` and `framework` packs do | shipped | [#66](https://github.com/RAVINTIO/ravintio-north-star/pull/66) |
 | 50 | 0000103-build-faster | Build faster | One bundle: bundled features on one branch, parallel subagents, lean PR checks, no routine stops, a goal queue, fewer records, and a lead-time script | shipped | [#68](https://github.com/RAVINTIO/ravintio-north-star/pull/68) |
-| 51 | 0000105-self-applied-speed | Self-applied build speed | One bundle: a complete pack update, measured CI lanes with a nightly template, no records-only PR, a stale-clone warning, a `merge-guard` proposal, and a live parallel run | planned | - |
+| 51 | 0000105-self-applied-speed | Self-applied build speed | One bundle: a complete pack update, measured CI lanes with a nightly template, no records-only PR, a stale-clone warning, a `merge-guard` proposal, and a live parallel run | active | - |
 
 ## Change log
 
@@ -186,3 +186,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-30T19:56:02Z: 0000103-build-faster set to active (first planned row).
 - 2026-12-30T20:02:36Z: 0000103-build-faster set to shipped (PR 68 squashed into main).
 - 2026-12-31T06:24:07Z: 0000105-self-applied-speed added as row 51 (the human asked for the pack to apply the speed improvements itself).
+- 2026-12-31T06:26:31Z: 0000105-self-applied-speed set to active (first planned row).
