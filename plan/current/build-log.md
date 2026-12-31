@@ -46,6 +46,48 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T07:46:21Z` |
+| End | `2026-12-31T07:46:35Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `14` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2026-12-31T07:46:35Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T07:46:35Z` |
+| End | `2026-12-31T07:48:59Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `144` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-31T07:46:35Z)
+- RED: U2 (2026-12-31T07:46:35Z)
+- GREEN: U1 (2026-12-31T07:47:18Z)
+- Done: U1 (test, inline, none, 2026-12-31T07:47:18Z)
+- GREEN: U2 (2026-12-31T07:47:18Z)
+- Done: U2 (config, inline, none, 2026-12-31T07:47:19Z)
+- GREEN: U3 (docs, 2026-12-31T07:47:19Z)
+- Done: U3 (docs, inline, none, 2026-12-31T07:47:19Z)
+- Tests run: REQ-001 and REQ-002: setup-ps1-update.test.mjs 1 passed, nightly-lane.test.mjs 3 passed (2026-12-31T07:48:59Z)
+- Tests run: full suite: 442 passed, 0 failed (2026-12-31T07:48:59Z)
+- Complete: P2 (2026-12-31T07:48:59Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T07:48:59Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -55,3 +97,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- OS gap: local macos, CI ubuntu (2026-12-31T07:48:59Z)
+- Tests run: P3 suite in a clean clone: 440 passed, 0 failed, 2 skipped. Baseline failures: none new (2026-12-31T07:48:59Z)
+- In progress: P3 docs edit pass (2026-12-31T07:48:59Z)
