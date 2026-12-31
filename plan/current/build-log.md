@@ -65,14 +65,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-31T07:05:21Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-31T07:15:03Z` |
+| Wall clock | `9` |
+| Wall clock (s) | `582` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - In progress: U1 (2026-12-31T07:06:13Z)
 - RED: U1 (2026-12-31T07:06:14Z)
@@ -93,3 +93,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, primary, high, 2026-12-31T07:14:27Z)
 - Tests run: REQ-003: draft-gaps.test.mjs 8 passed, and 4 affected files passed (2026-12-31T07:14:28Z)
 - U2 went to one parallel subagent. It logged its own RED and GREEN through the script while the lead built U3 and U4 (2026-12-31T07:14:28Z)
+- Tests run: full suite: 409 passed, 0 failed (2026-12-31T07:15:02Z)
+- Complete: P2 (2026-12-31T07:15:03Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-31T07:15:03Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
