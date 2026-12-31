@@ -63,7 +63,7 @@ A light run follows this section from P1 to P4 in place of the four phase skills
 
 ### P1: Plan
 
-1. If `run-start.mjs` printed a `Like run:` line, run its `p0-draft.mjs` command with `--phase 1`. Fix each `Review:` line and each fact that differs from this run.
+1. If `run-start.mjs` printed a `Like run:` line, run its `p0-draft.mjs` command with `--phase 1`. Fill each `{{gap: ...}}` and fix each `Review:` line. A leftover gap fails the consistency check and the archive.
 2. Without a like run, write each artifact from its template in `ravintio-north-star/templates/`:
    - `execution-plan.md` and `scope.md`. A light run needs no story map, risk register, or glossary.
    - one requirement file per story under `requirements/`, with `Given`, `When`, and `Then` bullets

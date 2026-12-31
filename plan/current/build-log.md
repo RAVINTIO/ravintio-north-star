@@ -81,3 +81,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001 and REQ-002: true-markers.test.mjs 9 passed, and 7 affected files passed (2026-12-31T07:07:41Z)
 - In progress: U2 (2026-12-31T07:07:41Z)
 - In progress: U3 (2026-12-31T07:07:41Z)
+- RED: U3 (2026-12-31T07:08:55Z)
+- GREEN: U3 (2026-12-31T07:09:02Z)
+- Done: U3 (code, inline, none, 2026-12-31T07:09:09Z)
+- Tests run: REQ-004: remeasure-draft.test.mjs 7 passed, ship-draft.test.mjs 12 passed (2026-12-31T07:09:09Z)
