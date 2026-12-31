@@ -87,3 +87,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U4 (docs, inline, none, 2026-12-31T07:27:51Z)
 - Done: U6 (docs, inline, none, 2026-12-31T07:27:51Z)
 - Tests run: REQ-001, REQ-003, and REQ-004: size-caps.test.mjs 6 passed, planned-docs.test.mjs 4 passed (2026-12-31T07:27:51Z)
+- RED: U5 (2026-12-31T07:28:43Z)
+- GREEN: U5 (2026-12-31T07:29:54Z)
+- Done: U5 (code, primary, high, 2026-12-31T07:30:17Z)
+- Tests run: REQ-005: token-sources.test.mjs 13 passed, token-meter.test.mjs passed (2026-12-31T07:30:17Z)
