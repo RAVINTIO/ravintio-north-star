@@ -12,7 +12,9 @@
  *   1  versions differ, bad semver, unreadable file, or a path outside the root
  *
  * A file holds its version in YAML front matter or in a top-level `version:`
- * line. `set` also updates a table row such as "| Version | `0.57.0` |".
+ * line. A "= " list line names the pack manifest. The scripts use it only where its `id`
+ * equals the `id` in product.yml, so a consumer keeps the pack version (0000111, ADR-0082).
+ * `set` also updates a table row such as "| Version | `0.57.0` |".
  * No packages and no shell strings.
  */
 
@@ -35,7 +37,11 @@ export function readEntries(listFile) {
     .split(/\r?\n/)
     .map((l) => l.replace(/#.*$/, "").trim())
     .filter(Boolean)
-    .map((l) => (l.startsWith("? ") ? { path: l.slice(2).trim(), optional: true } : { path: l, optional: false }));
+    .map((l) => {
+      const own = l.startsWith("= ");
+      const optional = own || l.startsWith("? ");
+      return { path: optional ? l.slice(2).trim() : l, optional, own };
+    });
 }
 
 /** Return every listed path, optional or not. */
@@ -43,10 +49,23 @@ export function readList(listFile) {
   return readEntries(listFile).map((e) => e.path);
 }
 
+/** The top-level `id` of a manifest, or null. */
+function idOf(file) {
+  if (!existsSync(file)) return null;
+  return readFileSync(file, "utf8").match(/^id:\s*["']?([^"'\s#]+)/m)?.[1] ?? null;
+}
+
+/** True unless the entry is a pack manifest in a repo of another product. */
+function applies(root, entry) {
+  if (!entry.own) return true;
+  const id = idOf(resolveInRoot(root, entry.path));
+  return id !== null && id === idOf(resolveInRoot(root, "product.yml"));
+}
+
 /** Return the listed paths that exist under root. Throws on a path outside the root. */
 export function presentPaths(root, listFile) {
   return readEntries(listFile)
-    .filter((e) => existsSync(resolveInRoot(root, e.path)))
+    .filter((e) => existsSync(resolveInRoot(root, e.path)) && applies(root, e))
     .map((e) => e.path);
 }
 
@@ -54,7 +73,7 @@ export function presentPaths(root, listFile) {
 function liveEntries(root, listFile) {
   return readEntries(listFile)
     .map((e) => ({ ...e, abs: resolveInRoot(root, e.path) }))
-    .filter((e) => !e.optional || existsSync(e.abs));
+    .filter((e) => (!e.optional || existsSync(e.abs)) && applies(root, e));
 }
 
 function insideRoot(root, p) {

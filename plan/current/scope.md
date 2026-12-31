@@ -16,6 +16,7 @@ version: "0.1.0"
 - Current facts or marked gaps in the P0, P1, and P3 drafts.
 - The `Achieved` time at the loop end only.
 - Front matter in the PR body of `ship-draft.mjs`.
+- The pack version in `component.yml`.
 
 ## Out of Scope
 

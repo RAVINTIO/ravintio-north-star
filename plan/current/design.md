@@ -14,6 +14,7 @@
   - US-002: As the human, I read log lines with times from the clock only, so that no typed time misleads me.
   - US-003: As the agent, I get drafts that hold current facts or a marked gap, so that no stale fact ships.
   - US-004: As the human, I see an `Achieved` time only when the loop ends, so that the report stays true.
+  - US-005: As an agent that updates the pack, I read the shipped version in `component.yml`, so that I can spot an old copy.
 - Acceptance criteria confirmed: in the requirement files
 - Constraints: the marker line forms stay the same, so every archived log still passes its check.
 - Integrations: none.
@@ -68,6 +69,7 @@ None
 | REQ-002 - typed-times | ravintio-implement | Script change with tests first |
 | REQ-003 - fresh-drafts | ravintio-implement | Script change with tests first |
 | REQ-004 - achieved-time | ravintio-implement | Script change with tests first |
+| REQ-005 - pack-version | ravintio-implement | Script change with tests first |
 
 ## Repo Instructions
 None

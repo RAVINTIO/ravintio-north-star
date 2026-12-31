@@ -111,3 +111,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - OS gap: local macos, CI ubuntu (2026-12-31T07:16:05Z)
+- In progress: P3 docs edit pass (2026-12-31T07:16:07Z)
+- Requirement change: additive: the ship step sets the pack version in component.yml, as the human reported (2026-12-31T07:17:49Z)
+- RED: U5 (2026-12-31T07:17:50Z)
+- GREEN: U5 (2026-12-31T07:17:52Z)
+- Done: U5 (code, inline, none, 2026-12-31T07:17:52Z)

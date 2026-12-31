@@ -9,12 +9,26 @@
 - `build-log-mark.mjs GREEN {unit} -- {command}` runs the check of the unit. It logs the line only when the check passes.
 - A lock guards each build log write, so parallel subagents log their own `RED` and `GREEN` with real times.
 - A docs unit needs a `GREEN` line and no `RED` line.
-- The log scripts refuse a typed time in a line, a note, or a unit name.
-- `p0-draft.mjs` fills the problem, the goal, and the branch-point commits from current sources. It marks a gap for each other stale fact.
-- A draft never copies a test count, an exit code, or a `verified` outcome.
-- The design confirmation, the consistency check, the archive, and the PR request refuse a leftover gap.
+- The log scripts refuse a typed time in any of these places:
+  - a line
+  - a note
+  - a unit name
+- `p0-draft.mjs` marks a gap for each stale fact outside this list. It fills the listed facts from current sources:
+  - the problem
+  - the goal
+  - the branch-point commits
+- A draft never copies any of these facts:
+  - a test count
+  - an exit code
+  - a `verified` outcome
+- These steps refuse a leftover gap:
+  - the design confirmation
+  - the consistency check
+  - the archive
+  - the PR request
 - `remeasure-draft.mjs` sets the `Achieved` time only when no other roadmap row is open.
 - The PR body no longer holds the front matter of the evidence file.
+- The ship step sets the version in `ravintio-north-star/component.yml`. That file stayed at 0.18.0 in every release since the import.
 
 ## Why
 
@@ -24,6 +38,7 @@ The run log and the drafts stated things that no check confirmed. The human aske
 
 - `GREEN` now needs its check command. A call in the old form exits 2 and prints the new form.
 - The changelog and build report drafts also mark a gap for each count. The plan named the P0, P1, and P3 drafts only.
+- The human reported the old pack version during P3. The agent added that fix to this bundle.
 
 ## Validation results
 

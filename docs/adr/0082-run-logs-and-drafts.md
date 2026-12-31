@@ -1,6 +1,6 @@
 ---
 title: "ADR 0082: Run logs and drafts"
-summary: "GREEN runs the check itself, each builder logs its own markers under a lock, and a draft marks a gap in place of a stale fact."
+summary: "GREEN runs the check itself, and each builder logs its own markers under a lock. A draft marks a gap in place of a stale fact."
 status: "proposed"
 component: "ravintio-north-star"
 version: "0.1.0"
@@ -15,17 +15,26 @@ version: "0.1.0"
 
 ## Context
 
-In 0000105, the lead logged the markers of four subagents after its review, so each `GREEN` came one second after its `RED`. No script checked that a test ran. A draft for row 57 copied commit hashes, test counts, and `verified` outcomes from an older run.
+In 0000105, the lead logged the markers of four subagents after its review, so each `GREEN` came one second after its `RED`. No script checked that a test ran. A draft for row 57 copied these facts from an older run:
+
+- commit hashes
+- test counts
+- `verified` outcomes
 
 ## Decision
 
-1. `GREEN` takes the check command after `--`, runs it with no shell, and logs the line only on exit code 0.
-2. A lock folder beside the log guards each write. A writer waits up to 10 seconds, and removes a lock older than 30 seconds.
+1. `GREEN` takes the check command after `--` and runs it with no shell. It logs the line only on exit code 0.
+2. A lock folder beside the log guards each write. A writer waits up to 10 seconds. It removes a lock older than 30 seconds.
 3. Each subagent logs its own `RED` and `GREEN`. The lead still logs `Done` and commits the log.
 4. A docs unit needs no `RED` line, because no failing test exists for it.
 5. The log scripts refuse a typed time. A date alone stays valid.
-6. A draft replaces a fact it can't refresh with `{{gap: ...}}`. The confirmation, the consistency check, and the archive refuse a leftover gap.
+6. A draft replaces a fact it can't refresh with `{{gap: ...}}`. These steps refuse a leftover gap:
+   - the confirmation
+   - the consistency check
+   - the archive
+   - the PR request
 7. `remeasure-draft.mjs` reads the roadmap to decide whether the loop ends.
+8. The ship step sets the pack version in `component.yml` too. A consumer repo keeps the pack version, because its `product.yml` holds another `id`.
 
 ## Alternatives Considered
 
@@ -39,7 +48,7 @@ In 0000105, the lead logged the markers of four subagents after its review, so e
 
 | Component | Impact |
 |-----------|--------|
-| ravintio-north-star | Eight scripts, one new shared module, and the marker rules |
+| ravintio-north-star | Nine scripts, one new shared module, the version list, and the marker rules |
 
 ## Consequences
 

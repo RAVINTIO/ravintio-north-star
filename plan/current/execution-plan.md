@@ -15,6 +15,7 @@
 | [req-002-typed-times.md](requirements/req-002-typed-times.md) | A log line takes its time from the clock only. |
 | [req-003-fresh-drafts.md](requirements/req-003-fresh-drafts.md) | A draft holds current facts or a marked gap. |
 | [req-004-achieved-time.md](requirements/req-004-achieved-time.md) | The report gets an Achieved time only when the loop ends. |
+| [req-005-pack-version.md](requirements/req-005-pack-version.md) | The pack manifest holds the version that ships. |
 
 ## Test impact
 
@@ -24,6 +25,7 @@
 | Skill text | `body-trim.test.mjs`, `context-cut.test.mjs`, `light-run.test.mjs` | U1 |
 | Drafts and gaps | `p0-draft.test.mjs`, `run-scripts.test.mjs` | U2 |
 | Loop-end records | `remeasure-draft.test.mjs`, `ship-draft.test.mjs` | U3 |
+| Pack version | new `pack-version.test.mjs` | U5 |
 
 ## Branch-point reads
 
