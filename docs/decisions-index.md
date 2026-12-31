@@ -90,6 +90,7 @@
 | [ADR-0082](adr/0082-run-logs-and-drafts.md) | GREEN runs the check itself, and each builder logs its own markers under a lock. A draft marks a gap in place of a stale fact | accepted |
 | [ADR-0083](adr/0083-earlier-checks.md) | One script holds the size caps and warns at the run start. The plan check names each living doc that a change triggers, and the meter ranks token sources | accepted |
 | [ADR-0084](adr/0084-live-proof.md) | This repo runs its own nightly workflow for Windows and macOS, and a manual start can fail one job on purpose | accepted |
+| [ADR-0085](adr/0085-sourced-language-standards.md) | Each new library standards file cites official pages with a check date, and names an avoided library only when a source supports it | accepted |
 
 ## Status key
 
