@@ -99,7 +99,7 @@ The results:
 | 56 | 0000114-language-standards | Language standards | [#75](https://github.com/RAVINTIO/ravintio-north-star/pull/75) | 0.57.0 |
 | 57 | 0000115-remeasure-run-16 | Sixteenth re-measure run | [#76](https://github.com/RAVINTIO/ravintio-north-star/pull/76) | 0.58.0 |
 | 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | [#77](https://github.com/RAVINTIO/ravintio-north-star/pull/77) | 0.59.0 |
-| 59 | 0000117-no-clear-wait | No wait for `/clear` | the PR that carries this report | 0.60.0 |
+| 59 | 0000117-no-clear-wait | No wait for `/clear` | [#78](https://github.com/RAVINTIO/ravintio-north-star/pull/78) | 0.60.0 |
 
 ## Speed
 
