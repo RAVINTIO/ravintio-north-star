@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "fast"
 ---
 # North Star
@@ -85,6 +85,33 @@ Then make the pack apply the build-speed improvements itself, so a product repo 
 - **Live proof:** Build this bundle with parallel subagents on the one branch. Run `lead-time.mjs` on the run. Report lead, active, idle, and Ship share, and whether the subagents worked without a clash.
 
 Do not change the event-storming or proximity chat repos in this goal.
+
+Then close every outstanding fix and recommendation. The human approved this on 2026-12-31. Ship these as five bundles, with one branch and one PR each. In each P0, check every item against the current code and drop any that already work.
+
+- **Guards and goal queue:**
+  - Catch a merge call with split words, or with flags between the words (backlog 0000109). Rebuild the `merge-guard` proposal of backlog 0000104 to fit. The human applies that proposal.
+  - Skip code fences and keep CRLF line endings in `goal-next.mjs` (backlog 0000106).
+  - Accept an empty PR cell in `post-squash.mjs`.
+  - Check the commit email at the run start, before GitHub can reject a push.
+- **Run logs and drafts:**
+  - Let a subagent log its own RED and GREEN times.
+  - Run the test of a unit before its GREEN marker.
+  - Accept `Done` for a docs unit with no RED line.
+  - Refuse a typed time in a log line.
+  - Remove the stale facts that `p0-draft.mjs` still copies into the P0, P1, and P3 drafts.
+  - Stop `remeasure-draft.mjs` from setting the `Achieved` time before the loop ends.
+- **Earlier checks:**
+  - Warn about a size cap before an edit.
+  - Trim the overview and the skill bodies, so each has room.
+  - List the overview and the decisions index in each plan that needs them.
+  - Name `prose-check.mjs check --files` in the implement skill.
+  - Rank the token sources in the meter.
+- **Live proof:**
+  - Run `setup.ps1 --update`.
+  - Run the nightly workflow and its failure path on GitHub.
+  - Record the lead time of the first three bundles.
+  - Re-measure the small run twice, each time after `/clear`.
+- **Language standards:** Fill the 30 placeholder files across 15 languages, from official documentation.
 
 ## Next goals
 
