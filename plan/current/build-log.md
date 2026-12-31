@@ -93,3 +93,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 (code, primary, high, 2026-12-31T06:34:43Z)
 - U1 unit report: RED at 06:32:50 and GREEN at 06:33:58 UTC, read by the subagent. The lead logged both markers after its review (2026-12-31T06:34:43Z)
 - Tests run: REQ-001: north-star-update.test.mjs 14 passed, 4 setup test files 52 passed (2026-12-31T06:34:43Z)
+- RED: U4 (2026-12-31T06:35:23Z)
+- GREEN: U4 (2026-12-31T06:35:24Z)
+- Done: U4 (code, primary, high, 2026-12-31T06:35:25Z)
+- U4 unit report: RED at 06:32:44 and GREEN at 06:34:10 UTC, read by the subagent. The lead logged both markers after its review (2026-12-31T06:35:25Z)
+- Tests run: REQ-004: clone-check.test.mjs 20 passed (2026-12-31T06:35:25Z)
