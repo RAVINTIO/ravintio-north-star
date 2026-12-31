@@ -114,3 +114,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - OS gap: local macos, CI ubuntu (2026-12-31T06:59:42Z)
+- In progress: P3 docs edit pass (2026-12-31T07:00:05Z)
+- P3 docs edit pass: 1 cycle, final prose-check.mjs exit code 0 (2026-12-31T07:00:38Z)
+- Done: P3 docs edit pass (2026-12-31T07:00:39Z)
