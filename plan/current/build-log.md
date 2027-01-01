@@ -54,3 +54,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-correction: P1 closed before its commit, because one passive phrase blocked that commit. The agent removed the early markers, fixed the phrase, committed, and closed P1 again (2027-01-01T21:15:47Z)
