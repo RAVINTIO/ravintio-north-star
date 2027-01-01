@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T21:14:40Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-01T21:15:31Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `51` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -38,3 +38,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Track: light, because the bundle adds no component, no schema, and no access change (2027-01-01T21:15:30Z)
 - Tests run: baseline: 538 passed, 0 failed, 2 skipped (2027-01-01T21:15:30Z)
 - Design confirmed: agent (2027-01-01T21:15:30Z)
+- Complete: P0 (2027-01-01T21:15:31Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T21:15:31Z` |
+| End | `2027-01-01T21:15:32Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
