@@ -45,9 +45,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T21:15:31Z` |
-| End | `2027-01-01T21:15:32Z` |
+| End | `2027-01-01T21:16:26Z` |
 | Wall clock | `0` |
-| Wall clock (s) | `1` |
+| Wall clock (s) | `55` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -55,3 +55,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Self-correction: P1 closed before its commit, because one passive phrase blocked that commit. The agent removed the early markers, fixed the phrase, committed, and closed P1 again (2027-01-01T21:15:47Z)
+- Complete: P1 (2027-01-01T21:16:26Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T21:16:26Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
