@@ -61,9 +61,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T14:28:09Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-01T14:35:34Z` |
+| Wall clock | `7` |
+| Wall clock (s) | `445` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -90,3 +90,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U5 (docs, inline, none, 2027-01-01T14:34:59Z)
 - Tests run: REQ-001 to REQ-004: decision-queue.test.mjs (2027-01-01T14:35:32Z)
 - Tests run: full suite: 494 passed, 0 failed (2027-01-01T14:35:32Z)
+- Complete: P2 (2027-01-01T14:35:34Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T14:35:34Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- OS gap: local macos, CI ubuntu (2027-01-01T14:36:07Z)
+- Tests run: P3 suite in a clean clone: 492 passed, 0 failed, 2 skipped. Baseline failures: none new (2027-01-01T14:36:07Z)
+- Docs edit pass: inline, 1 cycle, prose-check exit 0 (2027-01-01T14:36:07Z)
