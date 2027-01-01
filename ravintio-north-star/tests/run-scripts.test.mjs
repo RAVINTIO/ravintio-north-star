@@ -142,6 +142,28 @@ test("req-002-run-archive: the script writes the report, archives the run, and c
   assert.match(r.stdout, new RegExp(`git add -A plan/_archive/${FID}-2026-12-06 plan/current plan/\\.orchestrator-active plan/\\.orchestrator-ack`));
 });
 
+// 0000120 ADR-0090: a high-risk diff needs a clear independent review before the archive.
+test("req-002-review-gate: the archive refuses a risky diff with no review, and a base that git can't read", (t) => {
+  const dir = finishedRun(t);
+  const git = (...a) => {
+    const r = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...a], { cwd: dir, encoding: "utf8", env: { ...process.env, GIT_AUTHOR_DATE: "2026-12-06T06:01:30Z", GIT_COMMITTER_DATE: "2026-12-06T06:01:30Z" } });
+    assert.equal(r.status, 0, r.stderr);
+  };
+  git("init", "-q", "-b", "main");
+  git("add", "-A", "-f", "--", ".", ":!plan/current");
+  git("commit", "-qm", "base");
+  assert.match(archive(dir).stderr, /^run-archive: risk-rate\.mjs/, "no origin/main");
+  git("update-ref", "refs/remotes/origin/main", "HEAD");
+  mkdirSync(join(dir, "src/auth"), { recursive: true });
+  writeFileSync(join(dir, "src/auth/a.js"), "x\n");
+  git("add", "-A", "-f", "--", ".", ":!plan/current");
+  git("commit", "-qm", "risky");
+  const r = archive(dir);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /independent review/);
+  assert.ok(existsSync(join(dir, "plan/current/build-log.md")));
+});
+
 test("req-002-run-archive: a second run on the same date takes the -2 folder", (t) => {
   const dir = finishedRun(t);
   mkdirSync(join(dir, `plan/_archive/${FID}-2026-12-06`), { recursive: true });

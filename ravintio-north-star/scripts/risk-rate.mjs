@@ -16,7 +16,7 @@
 // version bumps only.
 //
 // The review is independent-review.md in plan/current/, or in an archive that the branch adds.
-// Its "**Diff:**" line holds the hash. The hash covers each changed line outside plan/ and docs/,
+// Its "**Diff:**" line holds the hash. The hash covers each changed line and its place outside plan/ and docs/,
 // apart from a version bump, so a later code change makes the review stale.
 // The script writes no file and runs no git write.
 
@@ -30,22 +30,26 @@ const OWN_PATHS = 'ravintio-overrides/risk-paths.txt';
 const LARGE = 1000;
 const MAX_PATHS = 5;
 /** A path that changes stored data or its shape. */
-export const SCHEMA = /(^|\/)(migrations?|schemas?)\/|\.sql$|(^|\/)schema\.[a-z]+$/i;
+export const SCHEMA = /(^|\/)(migrations?|migrate|alembic|schemas?)\/|\.sql$|(^|\/)schema\.[a-z]+$/i;
 const word = (list) => new RegExp('(^|[/._-])(' + list + ')([/._-]|$)', 'i');
 const PATHS = [
   ['schema or stored data', SCHEMA],
-  ['sign-in or access', word('auth|authn|authz|oauth|oidc|saml|sso|login|signin|signup|sessions?|passwords?|permissions?|acl|rbac|roles?|jwt|crypto|secrets?|credentials?')],
+  ['sign-in or access', word('auth|authn|authz|authentication|authorization|authorisation|oauth|oidc|saml|sso|login|signin|signup|sessions?|passwords?|permissions?|acl|rbac|roles?|jwt|crypto|secrets?|credentials?')],
   ['money', word('payments?|billing|invoices?|checkout|refunds?|payouts?|pricing|subscriptions?')],
-  ['delivery', /^\.github\/|^\.gitlab-ci|(^|\/)(Dockerfile[^/]*|docker-compose[^/]*|Jenkinsfile)$|\.tf$|(^|\/)(terraform|helm|k8s|deploy|infra)\//i],
+  ['delivery', /^\.(github|circleci|buildkite)\/|^\.gitlab-ci|^(azure|bitbucket)-pipelines|(^|\/)(Dockerfile[^/]*|docker-compose[^/]*|Jenkinsfile)$|\.tf$|(^|\/)(terraform|helm|k8s|deploy|infra)\//i],
   ['guard', /(^|\/)(hooks|\.claude|ravintio-overrides)\/|(^|\/)(CLAUDE|AGENTS)\.md$|(^|\/)scripts\/(risk-rate|goal-check|decision-queue|run-archive)\.mjs$/],
   ['dependency', /(^|\/)(package(-lock)?\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|requirements[^/]*\.txt|pyproject\.toml|poetry\.lock|uv\.lock|go\.(mod|sum)|Cargo\.(toml|lock)|Gemfile(\.lock)?|pom\.xml|build\.gradle(\.kts)?|composer\.(json|lock)|[^/]+\.csproj)$/],
 ];
 const TEST_PATH = /(^|\/)(tests?|__tests__|specs?|e2e)\/|[._-](test|spec)\.[a-z]+$|_test\.[a-z]+$/i;
-const SKIP = /\.(?:skip|only|todo)\s*\(|\b(?:xit|xtest|xdescribe|fit|fdescribe)\s*\(|@pytest\.mark\.(?:skip|xfail)|\bt\.Skip\(|@(?:Disabled|Ignore)\b|#\[ignore|\bskip:\s*true/;
+const SKIP = /\.(?:skip\w*|only|todo)\s*\(|\b(?:xit|xtest|xdescribe|fit|fdescribe)\s*\(|@pytest\.mark\.(?:skip|xfail)|\bt\.Skip\(|@(?:Disabled|Ignore)\b|#\[ignore|\b(?:skip|only|todo):\s*(?!false\b|undefined\b)\S/;
 const ASSERT = /\b(?:assert\w*|expect|should)\b/;
 // Only the own version of a manifest. A lock file also holds the versions of its dependencies.
 const VERSIONED = /(^|\/)(package\.json|product\.yml|component\.yml|pyproject\.toml|Cargo\.toml|about\.md)$/;
 const VERSION_LINE = /^\s*"?version"?\s*[:=]\s*["']?\d+\.\d+[\w.+-]*["']?,?\s*$/;
+// A test of sign-in or money code is no risk by its path. Each other risky path counts in a test folder too.
+const CODE_ONLY = ['sign-in or access', 'money'];
+/** AuthService.ts reads as Auth-Service.ts, so a word pattern finds its parts. */
+const words = (path) => path.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2');
 const RECORD = /^(plan|docs)\//;
 const DOC = (path) => RECORD.test(path) || (/\.(md|txt)$/.test(path) && !/(^|\/)skills\//.test(path));
 
@@ -58,25 +62,33 @@ function git(args) {
   return r.stdout;
 }
 
-/** The changed files of a zero-context diff: { path, added, removed, other, deleted }. */
+/** The changed files of a zero-context diff: { path, added, removed, other, deleted }. Each line holds its text and its line number. */
 export function parseDiff(text) {
   const out = [];
   let file = null;
   let index = '';
   let left = 0;
   let right = 0;
+  let from = 0;
+  let to = 0;
   for (const line of text.split('\n')) {
     // Inside a hunk, its line counts say what is content, whatever the text looks like.
-    if (left > 0 && line.startsWith('-')) { file.removed.push(line.slice(1)); left -= 1; continue; }
-    if (right > 0 && line.startsWith('+')) { file.added.push(line.slice(1)); right -= 1; continue; }
+    if (left > 0 && line.startsWith('-')) { file.removed.push({ at: from++, text: line.slice(1) }); left -= 1; continue; }
+    if (right > 0 && line.startsWith('+')) { file.added.push({ at: to++, text: line.slice(1) }); right -= 1; continue; }
     const start = /^diff --git (?:"?a\/)(.*?)"? "?b\/(.*?)"?$/.exec(line);
     if (start) {
       file = { path: start[2], added: [], removed: [], other: [], deleted: false };
       out.push(file);
       continue;
     }
-    const hunk = /^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@/.exec(line);
-    if (hunk) { left = Number(hunk[1] ?? 1); right = Number(hunk[2] ?? 1); continue; }
+    const hunk = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/.exec(line);
+    if (hunk) {
+      from = Number(hunk[1]);
+      left = Number(hunk[2] ?? 1);
+      to = Number(hunk[3]);
+      right = Number(hunk[4] ?? 1);
+      continue;
+    }
     if (!file) continue;
     if (line.startsWith('index ')) index = line;
     else if (line.startsWith('deleted file')) { file.deleted = true; file.other.push(line); }
@@ -86,15 +98,33 @@ export function parseDiff(text) {
   return out;
 }
 
-const real = (file) => {
-  const keep = (l) => !(VERSIONED.test(file.path) && VERSION_LINE.test(l));
-  return { ...file, added: file.added.filter(keep), removed: file.removed.filter(keep) };
-};
+/** The line number of the version that a manifest gives itself, or 0. A dependency version never counts. */
+export function ownVersion(path, text) {
+  let section = '';
+  let depth = 0;
+  const lines = text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (path.endsWith('.toml')) section = /^\s*\[+([^\]]+)\]/.exec(line)?.[1].trim() ?? section;
+    const own = path.endsWith('.toml') ? ['package', 'project', 'tool.poetry', 'workspace.package'].includes(section) : path.endsWith('.json') ? depth === 1 : !/^\s/.test(line);
+    if (own && VERSION_LINE.test(line)) return i + 1;
+    if (path.endsWith('.json')) depth += (line.match(/[{[]/g) ?? []).length - (line.match(/[}\]]/g) ?? []).length;
+  }
+  return 0;
+}
+// Drops the bump of a manifest's own version. `show` reads the file on one side of the diff.
+function real(file, show) {
+  if (!VERSIONED.test(file.path) || ![...file.added, ...file.removed].some((l) => VERSION_LINE.test(l.text))) return file;
+  const before = ownVersion(file.path, show('old', file.path));
+  const after = ownVersion(file.path, show('new', file.path));
+  if (!before || !after) return file;
+  return { ...file, added: file.added.filter((l) => l.at !== after), removed: file.removed.filter((l) => l.at !== before) };
+}
 const changed = (f) => f.added.length + f.removed.length + f.other.length > 0;
 
 /** { level, reasons, hash } of a parsed diff. */
-export function rate(files, own = []) {
-  const live = files.map(real).filter(changed);
+export function rate(files, own = [], show = () => '') {
+  const live = files.map((f) => real(f, show)).filter(changed);
   const code = live.filter((f) => !RECORD.test(f.path));
   const reasons = [];
   const add = (name, list) => {
@@ -102,9 +132,12 @@ export function rate(files, own = []) {
   };
   const tests = code.filter((f) => TEST_PATH.test(f.path));
   const body = code.filter((f) => !TEST_PATH.test(f.path));
-  for (const [name, pattern] of PATHS) add(name, body.filter((f) => pattern.test(f.path)).map((f) => f.path));
+  for (const [name, pattern] of PATHS) {
+    const from = CODE_ONLY.includes(name) ? body : code;
+    add(name, from.filter((f) => pattern.test(f.path) || pattern.test(words(f.path))).map((f) => f.path));
+  }
   add('path that this repo lists', live.filter((f) => own.some((re) => re.test(f.path))).map((f) => f.path));
-  const count = (f, key, re) => f[key].filter((l) => re.test(l)).length;
+  const count = (f, key, re) => f[key].filter((l) => re.test(l.text)).length;
   const weaker = tests.filter((f) => f.deleted || count(f, 'added', SKIP) > count(f, 'removed', SKIP) || count(f, 'removed', ASSERT) > count(f, 'added', ASSERT));
   add('weaker test', weaker.map((f) => f.path));
   const size = body.filter((f) => !DOC(f.path)).reduce((n, f) => n + f.added.length + f.removed.length, 0);
@@ -131,8 +164,9 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[
   }
   const base = git(['merge-base', ref, 'HEAD']).trim();
   const files = parseDiff(git(['diff', '-U0', '--no-color', '--no-renames', '--no-ext-diff', '--no-textconv', base, 'HEAD']));
+  const show = (side, path) => spawnSync('git', ['show', (side === 'old' ? base : 'HEAD') + ':' + path], { encoding: 'utf8' }).stdout ?? '';
   const own = existsSync(OWN_PATHS) ? readFileSync(OWN_PATHS, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map(globToRegex) : [];
-  const { level, reasons, hash } = rate(files, own);
+  const { level, reasons, hash } = rate(files, own, show);
   console.log('risk: ' + level);
   for (const r of reasons) console.log('reason: ' + r);
   console.log('diff: ' + hash);

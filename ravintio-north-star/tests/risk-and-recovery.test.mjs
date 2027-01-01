@@ -56,6 +56,18 @@ const HIGH = [
   ["a deleted test", { "tests/a.test.js": "test('a', f);\n" }, { "tests/a.test.js": null }, /weaker test/],
   ["a dropped assertion", { "tests/a.test.js": "assert(a);\nassert(b);\n" }, { "tests/a.test.js": "assert(a);\n" }, /weaker test/],
   ["a large diff", {}, { "src/a.js": "x\n".repeat(1100) }, /large/],
+  ["a workflow with a test name", {}, { ".github/workflows/e2e-test.yml": "x\n" }, /delivery/],
+  ["a migration with a test name", {}, { "db/migrations/9_drop_test.sql": "x\n" }, /schema/],
+  ["a manifest in a test folder", {}, { "tests/e2e/package.json": "{}\n" }, /dependency/],
+  ["a Rails migration", {}, { "db/migrate/1_x.rb": "x\n" }, /schema/],
+  ["an Alembic migration", {}, { "alembic/versions/1_x.py": "x\n" }, /schema/],
+  ["a long sign-in name", {}, { "src/authentication/index.ts": "x\n" }, /sign-in/],
+  ["a camel-case sign-in name", {}, { "src/AuthService.ts": "x\n" }, /sign-in/],
+  ["a lower camel-case sign-in name", {}, { "src/authMiddleware.ts": "x\n" }, /sign-in/],
+  ["a camel-case money name", {}, { "src/PaymentService.java": "x\n" }, /money/],
+  ["another CI host", {}, { ".circleci/config.yml": "x\n" }, /delivery/],
+  ["a dependency table", { "Cargo.toml": '[package]\nversion = "1.0.0"\n[dependencies.serde]\nversion = "1.0.0"\n' }, { "Cargo.toml": '[package]\nversion = "1.0.0"\n[dependencies.serde]\nversion = "9.0.0"\n' }, /dependency/],
+  ["a skip with a reason", { "tests/a.test.js": 'test("a", f);\n' }, { "tests/a.test.js": 'test("a", { skip: "flaky" }, f);\n' }, /weaker test/],
   ["a moved guard", { ".claude/hooks/a.mjs": "x\n" }, { ".claude/hooks/a.mjs": null, "old/a.mjs": "x\n" }, /guard/],
 ];
 test("req-001-risk-rating: AC-1 each risky kind of change rates high and names its reason", (t) => {
@@ -73,6 +85,8 @@ test("req-001-risk-rating: AC-2 docs, records, and added tests rate low, and pla
   assert.match(risk(repo(t, {}, { "src/a.js": "x\n" }), "rate").stdout, /^risk: medium$/m);
   const bump = repo(t, { "package.json": '{\n  "version": "1.0.0"\n}\n' }, { "package.json": '{\n  "version": "1.1.0"\n}\n' });
   assert.match(risk(bump, "rate").stdout, /^risk: low$/m);
+  const cargo = repo(t, { "Cargo.toml": '[package]\nversion = "1.0.0"\n' }, { "Cargo.toml": '[package]\nversion = "1.1.0"\n' });
+  assert.match(risk(cargo, "rate").stdout, /^risk: low$/m);
 });
 
 test("req-001-risk-rating: AC-3 a repo adds its own paths", (t) => {
@@ -124,6 +138,13 @@ test("req-002-review-gate: a binary change makes the review stale", (t) => {
   assert.notEqual(hashOf(dir), first);
 });
 
+test("req-002-review-gate: moved code makes the review stale", (t) => {
+  const dir = repo(t, { "src/auth/a.js": "one\ntwo\nthree\n" }, { "src/auth/a.js": "check()\none\ntwo\nthree\n" });
+  const first = hashOf(dir);
+  commit(dir, { "src/auth/a.js": "one\ntwo\ncheck()\nthree\n" });
+  assert.notEqual(hashOf(dir), first);
+});
+
 test("req-002-review-gate: a folder that is no git repo exits 2", (t) => {
   assert.equal(risk(tempDir(t), "gate").status, 2);
 });
@@ -141,8 +162,10 @@ const SHA = "a".repeat(40);
 const PARENT = "b".repeat(40);
 const BASE = "repos/acme/widget/";
 const checks = (o) => ({ json: { check_runs: Object.entries(o).map(([name, conclusion]) => ({ name, status: conclusion ? "completed" : "in_progress", conclusion })) } });
-function health(onMerge, onParent, extra = []) {
-  const { env } = fakeGh({ [BASE + "commits/" + SHA]: [{ json: { parents: [{ sha: PARENT }] } }], [BASE + "commits/" + SHA + "/check-runs?per_page=100"]: onMerge, [BASE + "commits/" + PARENT + "/check-runs?per_page=100"]: [checks(onParent)] });
+const LAST = "c".repeat(40);
+const DONE = [{ json: { workflow_runs: [{ status: "completed" }] } }];
+function health(onMerge, onParent, extra = [], flows = DONE, onLast = {}) {
+  const { env } = fakeGh({ [BASE + "actions/runs?head_sha=" + SHA + "&per_page=100"]: flows, [BASE + "commits/" + LAST + "/check-runs?per_page=100"]: [checks(onLast)], [BASE + "commits/" + SHA]: [{ json: { parents: [{ sha: PARENT }] } }], [BASE + "commits/" + SHA + "/check-runs?per_page=100"]: onMerge, [BASE + "commits/" + PARENT + "/check-runs?per_page=100"]: [checks(onParent)] });
   return spawnSync(process.execPath, [join(PACK, "scripts/main-health.mjs"), SHA, "--repo", "acme/widget", "--interval-s", "0", ...extra], { env, encoding: "utf8" });
 }
 
@@ -159,6 +182,19 @@ test("req-003-healthy-main: AC-2 a check that the parent failed too is inherited
   assert.match(r.stdout, /^inherited: tests$/m);
   assert.equal(health([checks({ tests: "success" })], {}).status, 0);
   assert.equal(health([checks({ tests: "failure" })], {}).status, 1, "an unknown parent result counts as a break");
+});
+
+test("req-003-healthy-main: --base compares a revert with the last healthy commit", () => {
+  const r = health([checks({ tests: "failure" })], { tests: "failure" }, ["--base", LAST], DONE, { tests: "success" });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /^broken: tests$/m);
+});
+
+test("req-003-healthy-main: a job that registers late still counts", () => {
+  const flows = [{ json: { workflow_runs: [{ status: "in_progress" }] } }, DONE[0]];
+  const r = health([checks({ lint: "success" }), checks({ lint: "success", tests: "failure" })], { tests: "success" }, [], flows);
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /^broken: tests$/m);
 });
 
 test("req-003-healthy-main: no check run in time exits 3, and a bad call exits 2", () => {
@@ -203,11 +239,13 @@ test("req-003-healthy-main: the revert refuses a migration, a dirty tree, and a 
   assert.equal(r.status, 2);
   assert.match(r.stderr, /migration/);
   assert.equal(migration.git("branch", "--show-current"), "feat/x");
+  const rails = merged(t, { "db/migrate/1_x.rb": "x\n" });
+  assert.equal(revert(rails.dir, ID, rails.bad).status, 2);
   const dirty = merged(t);
   put(dirty.dir, { "README.md": "edit\n" });
   assert.equal(revert(dirty.dir, ID, dirty.bad).status, 2);
   const outside = merged(t);
-  assert.equal(revert(outside.dir, ID, outside.git("rev-parse", "HEAD") === outside.bad ? SHA : SHA).status, 2);
+  assert.equal(revert(outside.dir, ID, SHA).status, 2);
 });
 
 test("req-003-healthy-main: a revert that conflicts leaves the branch as it was", (t) => {
@@ -228,6 +266,7 @@ test("req-003-healthy-main: the loop checks main after each merge and knows the 
   const skill = readFileSync(join(PACK, "skills/ravintio-north-star/SKILL.md"), "utf8");
   const step5 = skill.slice(skill.indexOf("### Step 5"), skill.indexOf("### Step 6"));
   assert.match(step5, /main-health\.mjs/);
+  assert.ok(step5.indexOf("risk-rate.mjs gate") > 0 && step5.indexOf("risk-rate.mjs gate") < step5.indexOf("gh pr merge"), "the gate runs before the merge");
   const ref = readFileSync(join(PACK, "skills/ravintio-north-star/references/north-star-recovery.md"), "utf8");
-  for (const word of ["revert-merge.mjs", "rerun-failed-jobs", "main-health.mjs"]) assert.ok(ref.includes(word), word);
+  for (const word of ["revert-merge.mjs", "rerun-failed-jobs", "main-health.mjs", "--base"]) assert.ok(ref.includes(word), word);
 });
