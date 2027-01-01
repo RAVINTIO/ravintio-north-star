@@ -152,6 +152,7 @@ test("req-002-review-gate: the archive refuses a risky diff with no review, and 
   git("init", "-q", "-b", "main");
   git("add", "-A", "-f", "--", ".", ":!plan/current");
   git("commit", "-qm", "base");
+  git("remote", "add", "origin", "https://example.com/x.git");
   assert.match(archive(dir).stderr, /^run-archive: risk-rate\.mjs/, "no origin/main");
   git("update-ref", "refs/remotes/origin/main", "HEAD");
   mkdirSync(join(dir, "src/auth"), { recursive: true });
@@ -162,6 +163,14 @@ test("req-002-review-gate: the archive refuses a risky diff with no review, and 
   assert.equal(r.status, 2);
   assert.match(r.stderr, /independent review/);
   assert.ok(existsSync(join(dir, "plan/current/build-log.md")));
+});
+
+test("req-002-review-gate: a git repo with no origin remote archives with no rating", (t) => {
+  const dir = finishedRun(t);
+  assert.equal(spawnSync("git", ["init", "-q", "-b", "main"], { cwd: dir }).status, 0);
+  const r = archive(dir);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /^Risk: not rated\./m);
 });
 
 test("req-002-run-archive: a second run on the same date takes the -2 folder", (t) => {

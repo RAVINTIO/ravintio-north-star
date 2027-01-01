@@ -68,6 +68,7 @@ const HIGH = [
   ["another CI host", {}, { ".circleci/config.yml": "x\n" }, /delivery/],
   ["a dependency table", { "Cargo.toml": '[package]\nversion = "1.0.0"\n[dependencies.serde]\nversion = "1.0.0"\n' }, { "Cargo.toml": '[package]\nversion = "1.0.0"\n[dependencies.serde]\nversion = "9.0.0"\n' }, /dependency/],
   ["a skip with a reason", { "tests/a.test.js": 'test("a", f);\n' }, { "tests/a.test.js": 'test("a", { skip: "flaky" }, f);\n' }, /weaker test/],
+  ["a Go skip", { "a_test.go": "x\n" }, { "a_test.go": "x\nt.SkipNow()\n" }, /weaker test/],
   ["a moved guard", { ".claude/hooks/a.mjs": "x\n" }, { ".claude/hooks/a.mjs": null, "old/a.mjs": "x\n" }, /guard/],
 ];
 test("req-001-risk-rating: AC-1 each risky kind of change rates high and names its reason", (t) => {
@@ -80,7 +81,7 @@ test("req-001-risk-rating: AC-1 each risky kind of change rates high and names i
 });
 
 test("req-001-risk-rating: AC-2 docs, records, and added tests rate low, and plain code rates medium", (t) => {
-  const low = repo(t, { "tests/a.test.js": "assert(a);\n" }, { "docs/a.md": "auth\n", "plan/x.md": "x\n", "tests/a.test.js": "assert(a);\nassert(b);\n", "README.md": "y\n" });
+  const low = repo(t, { "tests/a.test.js": "assert(a);\n" }, { "src/hooks/useCart.test.tsx": "assert(a);\n", "src/schemas/user.test.ts": "assert(a);\n", "docs/a.md": "auth\n", "plan/x.md": "x\n", "tests/a.test.js": "assert(a);\nassert(b);\n", "README.md": "y\n" });
   assert.match(risk(low, "rate").stdout, /^risk: low$/m);
   assert.match(risk(repo(t, {}, { "src/a.js": "x\n" }), "rate").stdout, /^risk: medium$/m);
   const bump = repo(t, { "package.json": '{\n  "version": "1.0.0"\n}\n' }, { "package.json": '{\n  "version": "1.1.0"\n}\n' });
@@ -94,6 +95,14 @@ test("req-001-risk-rating: AC-3 a repo adds its own paths", (t) => {
   const r = risk(dir, "rate");
   assert.match(r.stdout, /^risk: high$/m);
   assert.match(r.stdout, /src\/pricing\/a\.js/);
+});
+
+test("req-001-risk-rating: the git config of the user does not change the rating", (t) => {
+  const dir = repo(t, {}, { "src/auth/a.js": "x\n" });
+  for (const key of ["diff.noprefix", "diff.mnemonicPrefix"]) {
+    gitIn(dir)("config", key, "true");
+    assert.match(risk(dir, "rate").stdout, /^risk: high$/m, key);
+  }
 });
 
 test("req-001-risk-rating: a removed line that looks like a file header is content", (t) => {
@@ -268,5 +277,6 @@ test("req-003-healthy-main: the loop checks main after each merge and knows the 
   assert.match(step5, /main-health\.mjs/);
   assert.ok(step5.indexOf("risk-rate.mjs gate") > 0 && step5.indexOf("risk-rate.mjs gate") < step5.indexOf("gh pr merge"), "the gate runs before the merge");
   const ref = readFileSync(join(PACK, "skills/ravintio-north-star/references/north-star-recovery.md"), "utf8");
+  assert.match(ref.slice(ref.indexOf("Fix it forward")), /--base/, "a fix forward compares with the last healthy commit");
   for (const word of ["revert-merge.mjs", "rerun-failed-jobs", "main-health.mjs", "--base"]) assert.ok(ref.includes(word), word);
 });

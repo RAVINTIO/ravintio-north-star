@@ -13,4 +13,4 @@ If it exits 3, no check ran in time. Run the suite in a clean clone of `origin/m
 
 <!-- rule: ns-main-first --> While a check fails on `main`, merge nothing but the revert or the fix.
 
-If `revert-merge.mjs` exits 1, later work sits on top of the bad change. Fix it forward as the next row. If it exits 2 because of a migration, or if the revert does not heal `main`, take the loop stop for a broken `main`.
+If `revert-merge.mjs` exits 1, later work sits on top of the bad change. Fix it forward as the next row, and check that merge with the same `--base` as in step 4. If it exits 2 because of a migration, or if the revert does not heal `main`, take the loop stop for a broken `main`.

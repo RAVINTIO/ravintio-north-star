@@ -15,6 +15,6 @@
 3. Write its report to `plan/current/independent-review.md` with its findings unchanged.
 4. Fix each critical, high, and medium finding, with a failing test first. Accept a low one only with a reason.
 5. Commit, and send the change and the new hash to the same reviewer. It confirms each fix and sets the verdict. Write its words, the new hash, and the round number to the file.
-6. Run `node ravintio-north-star/scripts/risk-rate.mjs gate`. It passes only with the verdict `clear` for the current diff. `run-archive.mjs` runs it again, and so does the merge step. After the archive, the file is in the archive folder. A later code fix needs a new round there.
+6. Run `node ravintio-north-star/scripts/risk-rate.mjs gate`. It passes only with the verdict `clear` for the current diff. `run-archive.mjs` runs it again, and so does the merge step. After the archive, the file is in the archive folder. A later code fix needs a new round there. So does a merge of `origin/main` that moves the reviewed lines.
 
 <!-- rule: p3-review-verdict --> The lead never sets or improves a verdict. If the review is not clear after 3 rounds, take the row stop for a failing check.

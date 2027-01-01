@@ -41,13 +41,15 @@ const PATHS = [
   ['dependency', /(^|\/)(package(-lock)?\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|requirements[^/]*\.txt|pyproject\.toml|poetry\.lock|uv\.lock|go\.(mod|sum)|Cargo\.(toml|lock)|Gemfile(\.lock)?|pom\.xml|build\.gradle(\.kts)?|composer\.(json|lock)|[^/]+\.csproj)$/],
 ];
 const TEST_PATH = /(^|\/)(tests?|__tests__|specs?|e2e)\/|[._-](test|spec)\.[a-z]+$|_test\.[a-z]+$/i;
-const SKIP = /\.(?:skip\w*|only|todo)\s*\(|\b(?:xit|xtest|xdescribe|fit|fdescribe)\s*\(|@pytest\.mark\.(?:skip|xfail)|\bt\.Skip\(|@(?:Disabled|Ignore)\b|#\[ignore|\b(?:skip|only|todo):\s*(?!false\b|undefined\b)\S/;
+const SKIP = /\.(?:skip\w*|only|todo)\s*\(|\b(?:xit|xtest|xdescribe|fit|fdescribe)\s*\(|@pytest\.mark\.(?:skip|xfail)|\bt\.Skip\w*\(|@(?:Disabled|Ignore)\b|#\[ignore|\b(?:skip|only|todo):\s*(?!false\b|undefined\b)\S/;
 const ASSERT = /\b(?:assert\w*|expect|should)\b/;
 // Only the own version of a manifest. A lock file also holds the versions of its dependencies.
 const VERSIONED = /(^|\/)(package\.json|product\.yml|component\.yml|pyproject\.toml|Cargo\.toml|about\.md)$/;
 const VERSION_LINE = /^\s*"?version"?\s*[:=]\s*["']?\d+\.\d+[\w.+-]*["']?,?\s*$/;
 // A test of sign-in or money code is no risk by its path. Each other risky path counts in a test folder too.
 const CODE_ONLY = ['sign-in or access', 'money'];
+// A test beside its code, such as src/hooks/useCart.test.tsx. A migration never has such a name.
+const UNIT_TEST = /\.(test|spec)\.[cm]?[jt]sx?$/;
 /** AuthService.ts reads as Auth-Service.ts, so a word pattern finds its parts. */
 const words = (path) => path.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2');
 const RECORD = /^(plan|docs)\//;
@@ -133,7 +135,7 @@ export function rate(files, own = [], show = () => '') {
   const tests = code.filter((f) => TEST_PATH.test(f.path));
   const body = code.filter((f) => !TEST_PATH.test(f.path));
   for (const [name, pattern] of PATHS) {
-    const from = CODE_ONLY.includes(name) ? body : code;
+    const from = CODE_ONLY.includes(name) ? body : code.filter((f) => !UNIT_TEST.test(f.path));
     add(name, from.filter((f) => pattern.test(f.path) || pattern.test(words(f.path))).map((f) => f.path));
   }
   add('path that this repo lists', live.filter((f) => own.some((re) => re.test(f.path))).map((f) => f.path));
@@ -163,7 +165,7 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[
     process.exit(2);
   }
   const base = git(['merge-base', ref, 'HEAD']).trim();
-  const files = parseDiff(git(['diff', '-U0', '--no-color', '--no-renames', '--no-ext-diff', '--no-textconv', base, 'HEAD']));
+  const files = parseDiff(git(['diff', '-U0', '--src-prefix=a/', '--dst-prefix=b/', '--no-color', '--no-renames', '--no-ext-diff', '--no-textconv', base, 'HEAD']));
   const show = (side, path) => spawnSync('git', ['show', (side === 'old' ? base : 'HEAD') + ':' + path], { encoding: 'utf8' }).stdout ?? '';
   const own = existsSync(OWN_PATHS) ? readFileSync(OWN_PATHS, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map(globToRegex) : [];
   const { level, reasons, hash } = rate(files, own, show);

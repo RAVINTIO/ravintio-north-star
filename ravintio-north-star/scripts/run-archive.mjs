@@ -73,12 +73,12 @@ if (gaps.length) refuse(`${gaps.join(', ')} ${gaps.length > 1 ? 'hold' : 'holds'
 const check = spawnSync(process.execPath, [join(HERE, 'build-log-check.mjs'), LOG], { encoding: 'utf8' });
 if (check.status !== 0) refuse(`build-log-check.mjs failed: ${check.stdout.trim().split('\n').join(' ')}`);
 
-// A high-risk diff needs a clear independent review. Outside a git repo, no rating exists.
+// A high-risk diff needs a clear independent review. With no origin remote, no rating exists and no PR follows.
 const gate = spawnSync(process.execPath, [join(HERE, 'risk-rate.mjs'), 'gate'], { encoding: 'utf8' });
 if (gate.status === 1) refuse(`risk-rate.mjs gate failed: ${gate.stdout.trim().split('\n').join(' ')}`);
 if (gate.status !== 0) {
-  const inGit = spawnSync('git', ['rev-parse', '--git-dir'], { encoding: 'utf8' }).status === 0;
-  if (inGit) refuse(`risk-rate.mjs cannot rate the diff: ${gate.stderr.trim()}`);
+  const hasOrigin = spawnSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8' }).status === 0;
+  if (hasOrigin) refuse(`risk-rate.mjs cannot rate the diff: ${gate.stderr.trim()}`);
   console.log(`Risk: not rated. ${gate.stderr.trim()}`);
 }
 
