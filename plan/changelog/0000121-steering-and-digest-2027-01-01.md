@@ -2,7 +2,7 @@
 
 **Feature:** Steering and digest
 **Version:** 0.64.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#82](https://github.com/RAVINTIO/ravintio-north-star/pull/82). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
