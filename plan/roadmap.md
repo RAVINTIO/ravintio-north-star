@@ -72,7 +72,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | A repeat of row 57 after `/clear`, so the pair shows the spread | shipped | [#77](https://github.com/RAVINTIO/ravintio-north-star/pull/77) |
 | 59 | 0000117-no-clear-wait | No wait for `/clear` | A re-measure row starts in the same session, and its record notes how the session began | shipped | [#78](https://github.com/RAVINTIO/ravintio-north-star/pull/78) |
 | 60 | 0000118-goal-contract | Goal contract | O1: outcomes with checks, an `achieved` status that the checks prove, an opening brief with no wait, and the draft and size-warning fixes | shipped | [#79](https://github.com/RAVINTIO/ravintio-north-star/pull/79) |
-| 61 | 0000119-decision-queue | Decision queue | O2: an item that needs the human waits in one list, and the loop goes on with each row that does not depend on it | planned | - |
+| 61 | 0000119-decision-queue | Decision queue | O2: an item that needs the human waits in one list, and the loop goes on with each row that does not depend on it | active | - |
 | 62 | 0000120-risk-and-recovery | Risk and recovery | O3: a risk rating for each diff, an independent review for a high-risk one, and a revert PR when a merge breaks `main` | planned | - |
 | 63 | 0000121-steering-and-digest | Steering and digest | O4: the human leaves a note at any time, and one command prints what shipped, what to review, and what waits | planned | - |
 | 64 | 0000122-live-trial | Live trial | O5: the new rules build a small sample application, and the record counts each interruption | planned | - |
@@ -234,3 +234,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-01T14:17:28Z: rows 60 to 64 added as planned (the human asked in chat for a more ambitious goal).
 - 2027-01-01T14:17:29Z: 0000118-goal-contract set to active (first planned row).
 - 2027-01-01T14:26:14Z: 0000118-goal-contract set to shipped (PR 79 squashed into main).
+- 2027-01-01T14:26:45Z: 0000119-decision-queue set to active (first planned row).
