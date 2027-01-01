@@ -8,8 +8,8 @@ summary: "Checks and the outcome of each criterion."
 
 | Check | Result |
 |-------|--------|
-| Full suite, clean clone | 549 passed, 0 failed, 2 skipped |
-| Full suite, working tree | 551 passed, 0 failed |
+| Full suite, clean clone | 550 passed, 0 failed, 2 skipped, as the reviewer ran it on the final code |
+| Full suite, working tree | 552 passed, 0 failed |
 | Baseline failures | none new, none inherited |
 | Archetype gates | none installed |
 | Local copy diff | no difference between the pack skills and `.claude/` |

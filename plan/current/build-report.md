@@ -16,14 +16,16 @@
 
 ## Parallelism
 
-- One subagent reviewed the diff in two rounds. The lead built the row inline.
+- One subagent reviewed the diff in four rounds. The lead built the row inline.
 
 ## Self-corrections
 
-Self-corrections: 2.
+Self-corrections: 4.
 
 - P1 closed before its commit, because one passive phrase blocked that commit.
-- The independent review found three medium defects, two of them in the new CI check.
+- The independent review found four medium defects, two of them in the new CI check.
+- The first real run of `achieve` wrote a line that broke the prose rule. The agent undid the archive before any commit, and fixed the line.
+- That fix then claimed a pass that an outcome for the human does not have. Round 3 found it.
 
 ## Improvement suggestions
 

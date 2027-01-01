@@ -120,7 +120,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- Self-corrections: 2 (2027-01-01T21:28:52Z)
+- Self-corrections: 4 (2027-01-01T21:28:52Z)
 - Complete: P4 (2027-01-01T21:28:52Z)
 - Rework: REQ-003: the line that achieve writes broke the prose rule, and the first commit of it failed. The agent undid the archive before any commit, and fixed the line (2027-01-01T21:31:49Z)
 
@@ -138,5 +138,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Phases using parallelism | `0` |
 | Primary tier agent calls | `0` |
 | Cheaper tier agent calls | `0` |
-| Self-corrections | `2` |
+| Self-corrections | `4` |
 | Phases skipped | `none` |
