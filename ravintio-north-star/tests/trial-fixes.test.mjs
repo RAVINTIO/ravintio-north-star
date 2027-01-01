@@ -73,8 +73,10 @@ test("req-003-closed-rows: AC-1 achieve closes the archived row", (t) => {
   assert.equal(r.status, 0, r.stdout + r.stderr);
   const map = readFileSync(join(dir, "plan/roadmap.md"), "utf8");
   assert.ok(map.includes(ROW("shipped")));
-  assert.match(map, /: 0000001-demo set to shipped \(the goal is achieved, and the merge adds the PR link\)\.\n$/);
+  assert.match(map, /: 0000001-demo set to shipped \(each outcome passed, and the merge adds the PR link\)\.\n$/);
   assert.match(readFileSync(join(dir, "plan/north-star.md"), "utf8"), /^status: "achieved"$/m);
+  const prose = runScript("scripts/prose-check.mjs", ["check", "--files", "plan/roadmap.md"], { cwd: dir });
+  assert.equal(prose.status, 0, "the new line follows the prose rules: " + prose.stdout);
 });
 
 test("req-003-closed-rows: AC-2 a row with no archive, or a planned row, keeps the goal open", (t) => {

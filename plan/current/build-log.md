@@ -122,6 +122,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Self-corrections: 2 (2027-01-01T21:28:52Z)
 - Complete: P4 (2027-01-01T21:28:52Z)
+- Rework: REQ-003: the line that achieve writes broke the prose rule, and the first commit of it failed. The agent undid the archive before any commit, and fixed the line (2027-01-01T21:31:49Z)
 
 ---
 
