@@ -80,3 +80,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2027-01-01T21:19:53Z)
 - GREEN: U4 (2027-01-01T21:20:01Z)
 - Self-correction: round 1 of the independent review found 5 defects, 3 of them medium (2027-01-01T21:25:01Z)
+- Done: U1 (code, inline, none, 2027-01-01T21:26:56Z)
+- Done: U2 (code, inline, none, 2027-01-01T21:26:56Z)
+- Done: U3 (code, inline, none, 2027-01-01T21:26:57Z)
+- Done: U4 (docs, inline, none, 2027-01-01T21:26:57Z)
+- Tests run: full suite: 551 passed, 0 failed (2027-01-01T21:27:44Z)
