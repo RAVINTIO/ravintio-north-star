@@ -10,7 +10,8 @@
 //     a failed check. The timeout is per check, 900 seconds by default.
 //   node goal-check.mjs achieve [--timeout seconds]
 //     Does the same. Then it sets "status: achieved" in plan/north-star.md if no check failed.
-//     A row that waits for the human holds it back (0000119), and so does an open note (0000121).
+//     A row that waits for the human holds it back (0000119), and so does an open note (0000121),
+//     a planned row, and an active row with no archive. It sets the archived active row to shipped.
 //   run and achieve exit 0 = each outcome passed, 1 = a check failed, 3 = no check failed but at
 //   least one outcome is unproven, because its check reads "human".
 // Exit 2 = no outcomes, a wrong call, or an unreadable file. No file changes then.
@@ -20,7 +21,7 @@
 // code font. Write a pipe in it as "\|". The script runs the commands that the repo's authors
 // wrote, as baseline-command.mjs does. It runs no git write.
 
-import { lstatSync, readFileSync, realpathSync, existsSync, writeFileSync } from 'node:fs';
+import { lstatSync, readFileSync, readdirSync, realpathSync, existsSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -124,6 +125,21 @@ function setAchieved() {
   console.log('goal-check: status set to achieved');
 }
 
+/** True when the run of a row sits in the archive, so only its merge is left. */
+const archived = (id) => existsSync('plan/_archive') && readdirSync('plan/_archive').some((f) => f.startsWith(id + '-'));
+
+// main gets no later commit for the last row, so the row closes here. post-squash.mjs adds the link.
+function closeRows() {
+  const text = read(ROADMAP);
+  const open = rowsOf(text).filter((r) => r.status === 'active').map((r) => r.id);
+  if (!open.length) return;
+  const now = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const lines = text.replace(/\n+$/, '').split('\n').map((l) => (/^\|\s*\d+\s*\|/.test(l) && open.includes(cellsOf(l)[1]) ? l.replace(/\| *`?active`? *\|([^|]*\|\s*)$/, '| shipped |$1') : l));
+  for (const id of open) lines.push('- ' + now + ': ' + id + ' set to shipped (the goal is achieved, and the merge adds the PR link).');
+  writeFileSync(ROADMAP, lines.join('\n') + '\n');
+  console.log('goal-check: ' + open.join(', ') + ' set to shipped');
+}
+
 if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [command, ...args] = process.argv.slice(2);
   if (!['lint', 'run', 'achieve'].includes(command)) refuse('usage: goal-check.mjs lint | run | achieve [--timeout seconds]');
@@ -144,6 +160,11 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[
     for (const r of held) console.log('goal-check: ' + r.id + ' waits for the human, so the goal is open');
     process.exit(1);
   }
+  const left = command === 'achieve' ? rowsOf(read(ROADMAP)).filter((r) => r.status === 'planned' || (r.status === 'active' && !archived(r.id))) : [];
+  if (left.length) {
+    for (const r of left) console.log('goal-check: ' + r.id + ' is ' + r.status + ', so the goal is open' + (r.status === 'active' ? '. Archive the run first' : ''));
+    process.exit(1);
+  }
   const steer = command === 'achieve' ? readSteer() : '';
   if (steer === null) {
     console.log('goal-check: plan/steer.md is not a plain file, so a note can hide there');
@@ -155,6 +176,9 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[
     process.exit(1);
   }
   const code = runChecks(outcomes, seconds);
-  if (command === 'achieve' && code !== 1) setAchieved();
+  if (command === 'achieve' && code !== 1) {
+    setAchieved();
+    closeRows();
+  }
   process.exit(code);
 }

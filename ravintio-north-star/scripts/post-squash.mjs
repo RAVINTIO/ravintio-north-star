@@ -7,7 +7,7 @@
 // It reads first, and writes nothing until every read and check passes:
 //   - the PR: its closed_at time, and its head commit, which must equal <sha>
 //   - the workflow runs on <sha>
-//   - plan/roadmap.md, which must hold the feature row as "active", with "-" or nothing in its PR cell
+//   - plan/roadmap.md, which must hold the feature row as "active" or "shipped", with "-" or nothing in its PR cell
 //   - the newest plan/_archive/{feature-id}-*/build-log.md
 //   - the newest plan/changelog/{feature-id}-*.md, whose PR field must read "pending"
 // Then it writes, in this order:
@@ -74,8 +74,9 @@ if (!changelogText.includes("**PR:** pending")) refuse(`${changelog} has no pend
 if (!existsSync("plan/roadmap.md")) refuse("plan/roadmap.md is missing");
 const roadmap = readFileSync("plan/roadmap.md", "utf8").split("\n");
 const row = roadmap.findIndex((l) => l.startsWith("| ") && l.includes(`| ${fid} |`));
-// The PR cell holds a dash, or the human left it empty.
-const OPEN_ROW = /\| *active *\| *-? *\|$/;
+// The PR cell holds a dash, or the human left it empty. goal-check.mjs achieve sets the last row
+// to shipped before the merge (ADR-0093).
+const OPEN_ROW = /\| *(?:active|shipped) *\| *-? *\|$/;
 if (row < 0 || !OPEN_ROW.test(roadmap[row])) refuse(`the roadmap row for ${fid} is not active`);
 
 // Writes. The P4 close goes first, because it checks the log and refuses with no change.

@@ -117,7 +117,7 @@ function countMarkers(text, tally) {
     }
     if (fence !== null) continue;
     const line = raw.replace(LIST_PREFIX, "");
-    const rework = /^Rework: (REQ-\d+)(?: \(([\w-]+)\))?:/.exec(line);
+    const rework = /^Rework: (REQ-\d+)(?: \(([\w-]+)[^)]*\))?:/.exec(line);
     if (line.startsWith("Done:")) {
       const done = CLASSIFIED_DONE.exec(line);
       const key = done ? `${done[2]}\t${done[3]}` : UNCLASSIFIED;
