@@ -94,6 +94,8 @@ test("req-004-human-goal: AC-1 the goal text passes the commit and the write hoo
   const dir = repo(t, { "plan/north-star.md": text, "plan/other.md": text });
   assert.equal(commit(dir, "plan/north-star.md").status, 0);
   assert.notEqual(commit(dir, "plan/other.md").status, 0, "another plan file still follows the rules");
+  assert.equal(runScript("scripts/prose-check.mjs", ["check", "--files", "plan/north-star.md"], { cwd: dir }).status, 0, "also by name");
+  assert.equal(runScript("scripts/prose-check.mjs", ["check", "--files", "plan/other.md"], { cwd: dir }).status, 1);
   const r = runHook("hooks/enforcement/prose-on-write.mjs", { tool_name: "Write", tool_input: { file_path: join(dir, "plan/north-star.md") }, cwd: dir }, { cwd: dir, env: { CLAUDE_PROJECT_DIR: dir } });
   assert.doesNotMatch(r.stdout + r.stderr, /passive/);
 });
@@ -110,11 +112,22 @@ test("req-005-product-ci: AC-1 and AC-2 product files need a CI job of their own
   assert.match(r.stdout, /\.github\/workflows\//);
   put(dir, { ".github/workflows/tests.yml": "# run: nothing\njobs: {}\n" });
   assert.equal(ci(dir).status, 1, "a workflow with no step");
-  put(dir, { ".github/workflows/tests.yml": "jobs:\n  t:\n    steps:\n      - run: ./test.sh\n" });
+  put(dir, { ".github/workflows/tests.yml": "on: pull_request\njobs:\n  t:\n    steps:\n      - run: ./test.sh\n" });
   assert.equal(ci(dir).status, 0);
   const inside = repo(t, { ".github/workflows/ravintio.yml": PACK_FLOW + "\n  product:\n    steps:\n      - run: ./test.sh\n", "src/tally/cli.mjs": "x\n" });
   git(inside, "add", "src");
   assert.equal(ci(inside).status, 0, "a job that the repo added to the pack workflow");
+  const block = repo(t, { ".github/workflows/ravintio.yml": PACK_FLOW + "\n  product:\n    steps:\n      - name: Test\n        run: |\n          # The product\n          npm test\n", "src/tally/cli.mjs": "x\n" });
+  git(block, "add", "src");
+  assert.equal(ci(block).status, 0, "a step with a block, in the pack workflow");
+  const night = repo(t, { ...OWN, ".github/workflows/nightly.yml": readFileSync(join(PACK, "templates/nightly-workflow.template.yml"), "utf8"), "src/tally/cli.mjs": "x\n" });
+  git(night, "add", "src");
+  assert.equal(ci(night).status, 1, "a nightly job checks no PR");
+  for (const [on, want] of [["on: pull_request", 0], ["on: [push, pull_request]", 0], ["on: push", 0], ["\"on\":\n  pull_request:\n    branches: [main]", 0], ["on:\n  push:\n    branches: [main]", 1], ["on:\n  push:\n    tags: ['v*']", 1], ["on: workflow_dispatch", 1], ["name: push\non:\n  schedule:\n    - cron: '1 1 * * *'", 1]]) {
+    const one = repo(t, { ...OWN, ".github/workflows/t.yml": on + "\njobs:\n  t:\n    steps:\n      - run: ./test.sh\n", "src/tally/cli.mjs": "x\n" });
+    git(one, "add", "src");
+    assert.equal(ci(one).status, want, on);
+  }
   const other = repo(t, { ...OWN, "src/tally/cli.mjs": "x\n", ".gitlab-ci.yml": "test:\n  script: ./test.sh\n" });
   git(other, "add", "src");
   assert.equal(ci(other).status, 0, "another CI host");
@@ -126,6 +139,12 @@ test("req-005-product-ci: a repo with no product file passes, and the archive ru
   assert.equal(ci(dir).status, 0, ci(dir).stdout);
   const archive = readFileSync(join(PACK, "scripts/run-archive.mjs"), "utf8");
   assert.match(archive, /product-ci\.mjs/);
+});
+
+test("req-005-product-ci: a diff that changes one of the new checks rates high", () => {
+  const script = readFileSync(join(PACK, "scripts/risk-rate.mjs"), "utf8");
+  const guard = new RegExp(/\['guard', \/(.*)\/\]/.exec(script)[1]);
+  for (const f of ["phase-commit-check", "product-ci", "build-log-check", "run-archive"]) assert.ok(guard.test("ravintio-north-star/scripts/" + f + ".mjs"), f);
 });
 
 test("req-005-product-ci: AC-3 a rework line with several words counts", (t) => {

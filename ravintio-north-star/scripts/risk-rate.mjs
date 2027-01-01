@@ -37,7 +37,7 @@ const PATHS = [
   ['sign-in or access', word('auth|authn|authz|authentication|authorization|authorisation|oauth|oidc|saml|sso|login|signin|signup|sessions?|passwords?|permissions?|acl|rbac|roles?|jwt|crypto|secrets?|credentials?')],
   ['money', word('payments?|billing|invoices?|checkout|refunds?|payouts?|pricing|subscriptions?')],
   ['delivery', /^\.(github|circleci|buildkite)\/|^\.gitlab-ci|^(azure|bitbucket)-pipelines|(^|\/)(Dockerfile[^/]*|docker-compose[^/]*|Jenkinsfile)$|\.tf$|(^|\/)(terraform|helm|k8s|deploy|infra)\//i],
-  ['guard', /(^|\/)(hooks|\.claude|ravintio-overrides)\/|(^|\/)(CLAUDE|AGENTS)\.md$|(^|\/)scripts\/(risk-rate|goal-check|decision-queue|run-archive)\.mjs$/],
+  ['guard', /(^|\/)(hooks|\.claude|ravintio-overrides)\/|(^|\/)(CLAUDE|AGENTS)\.md$|(^|\/)scripts\/(risk-rate|goal-check|decision-queue|run-archive|build-log-check|phase-commit-check|product-ci)\.mjs$/],
   ['dependency', /(^|\/)(package(-lock)?\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|requirements[^/]*\.txt|pyproject\.toml|poetry\.lock|uv\.lock|go\.(mod|sum)|Cargo\.(toml|lock)|Gemfile(\.lock)?|pom\.xml|build\.gradle(\.kts)?|composer\.(json|lock)|[^/]+\.csproj)$/],
 ];
 const TEST_PATH = /(^|\/)(tests?|__tests__|specs?|e2e)\/|[._-](test|spec)\.[a-z]+$|_test\.[a-z]+$/i;

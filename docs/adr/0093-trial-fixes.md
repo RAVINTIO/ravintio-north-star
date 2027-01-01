@@ -22,7 +22,7 @@ Eleven unattended sessions each built a small application in its own repo. Seven
 1. The `pre-commit` hook refuses a report of P1, P3, or P4 while its phase is not open. `build-log-check.mjs` stays as strict as before.
 2. The independent review has no limit on its rounds. The row stops when one finding is still open after 3 fixes. The human approved this in D-002.
 3. `goal-check.mjs achieve` sets the archived active row to `shipped`, and it refuses while a planned row or a row with no archive remains. `post-squash.mjs` adds the PR link later.
-4. The prose checks skip `plan/north-star.md`, because the human writes it.
+4. The prose checks skip `plan/north-star.md`, because the human writes it. The human saw this fix in the trial report, and told the agent to go ahead. The agent also edits that file, and its lines there get no style check.
 5. `run-archive.mjs` refuses a run with product files and no CI job beside the pack suite.
 6. `merge-guard` also refuses harmless reads, and it stays as it is. The human applies that patch from backlog 0000104.
 

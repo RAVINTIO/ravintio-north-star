@@ -79,3 +79,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2027-01-01T21:19:51Z)
 - GREEN: U3 (2027-01-01T21:19:53Z)
 - GREEN: U4 (2027-01-01T21:20:01Z)
+- Self-correction: round 1 of the independent review found 5 defects, 3 of them medium (2027-01-01T21:25:01Z)
