@@ -12,7 +12,7 @@
 //   gh pr merge {n} --squash --delete-branch, or the PUT form, squashes into main
 // Any other call exits 1 and says so.
 
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -50,7 +50,9 @@ function change(run) {
   }
   state = load();
   const out = run();
-  writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
+  // A rename swaps the file in one step, so a read with no lock never sees half of it.
+  writeFileSync(STATE + '.new', JSON.stringify(state, null, 2) + '\n');
+  renameSync(STATE + '.new', STATE);
   rmSync(LOCK, { recursive: true, force: true });
   locked = false;
   return out;
