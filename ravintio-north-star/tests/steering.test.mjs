@@ -30,11 +30,11 @@ const ROADMAP = "# Roadmap\n\n## Features\n\n| Order | Feature id | Title | Outc
 test("req-001-steering-notes: AC-1 loose lines, bullets, and wrapped lines each count once", (t) => {
   const dir = tempDir(t);
   assert.equal(run(dir, "steer.mjs", "list").status, 0, "no file is no note");
-  put(dir, { [STEER]: "Use Postgres, not MySQL\n\n- make the page faster\n  and smaller\n- [ ] add French\n- [x] finished by hand\n\n## Done\n\n- 2027-01-01T09:00:00Z: \"old one\" Did: it\n" });
+  put(dir, { [STEER]: "Use Postgres, not MySQL\n\n- make the page faster\n  and smaller\n- [ ] add French\n- [x] finished by hand\n  on Monday\nkeep the logo\n\n## Done\n\n- 2027-01-01T09:00:00Z: \"old one\" Did: it\n" });
   const r = run(dir, "steer.mjs", "list");
   assert.equal(r.status, 0);
-  assert.equal(ids(r.stdout).length, 3, r.stdout);
-  for (const s of ["Use Postgres, not MySQL", "make the page faster and smaller", "add French"]) assert.ok(r.stdout.includes(": " + s + "\n"), s);
+  assert.equal(ids(r.stdout).length, 4, r.stdout);
+  for (const s of ["keep the logo", "Use Postgres, not MySQL", "make the page faster and smaller", "add French"]) assert.ok(r.stdout.includes(": " + s + "\n"), s);
 });
 
 test("req-001-steering-notes: a file with a header, a quote, and CRLF line ends reads the same", (t) => {
@@ -59,6 +59,11 @@ test("req-001-steering-notes: a chat message that starts with a tick box stays o
   const r = run(dir, "steer.mjs", "add", "--words", "[x] marks should be blue");
   assert.equal(r.status, 0, r.stderr);
   assert.match(run(dir, "steer.mjs", "list").stdout, /marks should be blue/);
+  assert.equal(run(dir, "steer.mjs", "add", "--words", "2027-01-05T09:00:00Z: start the release").status, 0);
+  assert.match(run(dir, "steer.mjs", "list").stdout, /start the release/);
+  const before = text(dir, STEER);
+  assert.equal(run(dir, "steer.mjs", "add", "--words", "2027-01-05T09:00:00Z: \"x\" Did: y").status, 2);
+  assert.equal(text(dir, STEER), before, "a refusal changes no file");
 });
 
 test("req-001-steering-notes: the run start and an achieved goal show a note too", (t) => {

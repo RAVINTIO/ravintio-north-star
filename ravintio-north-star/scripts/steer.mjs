@@ -27,7 +27,7 @@ const HEADER = [
 
 // The lines that this script writes, and that hold no note.
 const OWN = /^(# Steer|## Notes|## Done|> Write a line under Notes\b.*|<!--.*-->)\s*$/i;
-const CLOSED = /^- \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z: /;
+const CLOSED = /^- \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z: ".*" Did: /;
 
 const flat = (text) => text.replace(/\s+/g, ' ').trim();
 
@@ -42,7 +42,8 @@ export function notesOf(text) {
     const line = lines[at];
     if (!line.trim() || OWN.test(line) || CLOSED.test(line)) { note = null; continue; }
     const bullet = /^ ?(?:[-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?(.*)$/.exec(line);
-    if (bullet || !note || /^#/.test(line)) {
+    // A loose line below a ticked box is a note of its own. An indented one belongs to the box.
+    if (bullet || !note || /^#/.test(line) || (note.ticked && /^\S/.test(line))) {
       note = { text: bullet ? bullet[2] : line, from: at, to: at, ticked: /x/i.test(bullet?.[1] ?? '') };
       notes.push(note);
     } else {
@@ -102,10 +103,12 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[
     const heading = /^(#|>)/.test(lines[end - 1] ?? '') ? [''] : [];
     // A tick box at the start of the words would close the note at once.
     const entry = '- ' + value.replace(/^\[(?=[ xX]\])/, '\\[');
+    const made = notesOf(entry)[0];
+    if (!made) refuse('the words read as a closed note. Put them another way');
     lines.splice(end, 0, ...heading, entry);
     mkdirSync('plan', { recursive: true });
     writeFileSync(STEER, lines.join('\n'));
-    console.log('steer: added ' + notesOf(entry)[0].id);
+    console.log('steer: added ' + made.id);
     console.log('Commit: git add ' + STEER);
   } else if (command === 'done' && flag === '--did' && value && at === 1) {
     const note = notes.find((n) => n.id === rest[0]);
