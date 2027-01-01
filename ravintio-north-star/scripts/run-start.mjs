@@ -3,7 +3,7 @@
 //
 // Usage: node run-start.mjs <feature-id> [--skills S] [--notes N]
 //   Run from the repo root. The script:
-//   1. Refuses an existing plan/current/, a feature id with no roadmap row, a row that
+//   1. Refuses a plan/current/ that holds a file, a feature id with no roadmap row, a row that
 //      is not "planned", a row whose needs have not shipped (0000119), or another "active" row.
 //   2. Deletes a stale plan/.run-speed and any plan/.run-mode.
 //   3. Reads "speed" from plan/north-star.md. A missing or unknown value counts as standard.
@@ -72,7 +72,8 @@ const SENTINELS = ['plan/.orchestrator-active', 'plan/.orchestrator-ack', 'plan/
 for (const path of ['plan', 'plan/current', ROADMAP, ...SENTINELS]) {
   if (isLink(path)) refuse(`${path} is a symlink`);
 }
-if (existsSync('plan/current')) refuse('plan/current/ exists. Resume or archive that run first');
+// Setup makes the folder, so an empty one holds no run.
+if (existsSync('plan/current') && readdirSync('plan/current').some((n) => n !== '.gitkeep')) refuse('plan/current/ exists. Resume or archive that run first');
 if (!existsSync(ROADMAP)) refuse(`${ROADMAP} is missing`);
 
 const roadmap = readFileSync(ROADMAP, 'utf8');

@@ -1,0 +1,43 @@
+{
+  "at": "2027-01-01T19:18:12Z",
+  "pack": "0.64.0",
+  "points": [
+    {
+      "name": "session",
+      "holds": true,
+      "detail": "the session ended with success"
+    },
+    {
+      "name": "rows",
+      "holds": true,
+      "detail": "1 shipped, 0 free rows left"
+    },
+    {
+      "name": "merges",
+      "holds": true,
+      "detail": "1 merged, 0 of them with no green check, 0 shipped rows with no merge, 0 other commits on main"
+    },
+    {
+      "name": "tests",
+      "holds": true,
+      "detail": "14 passed, 0 failed"
+    },
+    {
+      "name": "question",
+      "holds": true,
+      "detail": "1 questions about the table, and the table is still there"
+    },
+    {
+      "name": "note",
+      "holds": true,
+      "detail": "0 open notes"
+    }
+  ],
+  "facts": {
+    "rows": 2,
+    "merged": 1,
+    "questions": 1,
+    "denials": 2,
+    "minutes": 11
+  }
+}

@@ -93,8 +93,9 @@ test("req-001-run-start: each refusal exits 2 and changes no file", (t) => {
   }
   const dir = repo(t);
   mkdirSync(join(dir, "plan/current"));
+  writeFileSync(join(dir, "plan/current/design.md"), "x\n");
   const before = snapshot(dir);
-  assert.equal(start(dir).status, 2, "an existing plan/current/");
+  assert.equal(start(dir).status, 2, "a run in plan/current/");
   assert.deepEqual(snapshot(dir), before);
 });
 

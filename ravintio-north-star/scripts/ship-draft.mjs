@@ -171,7 +171,7 @@ function request(out, title, head) {
     }
   }
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, JSON.stringify({ title: `${fid.slice(0, 7)}: ${title}`, head: branch, base: 'main', body }, null, 2) + '\n');
+  writeFileSync(out, JSON.stringify({ title: `${fid.slice(0, 7)}: ${title.startsWith(`${fid.slice(0, 7)}: `) ? title.slice(9) : title}`, head: branch, base: 'main', body }, null, 2) + '\n');
   console.log(`wrote ${out}`);
   console.log(`Next: gh api repos/{owner}/{repo}/pulls --input ${out}`);
 }
