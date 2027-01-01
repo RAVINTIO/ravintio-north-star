@@ -35,3 +35,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Track: light, because the bundle adds no component, no schema, and no access change (2027-01-01T14:19:09Z)
+- Tests run: baseline: 457 passed, 0 failed, 2 skipped (2027-01-01T14:19:09Z)
+- Design confirmed: agent (2027-01-01T14:19:09Z)
