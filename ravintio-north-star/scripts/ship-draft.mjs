@@ -77,6 +77,8 @@ function draft(from) {
     .replace(exact(oldId), '\u0000A').replace(exact(oldId.slice(8)), '\u0000B')
     .split('\u0000A').join(fid).split('\u0000B').join(fid.slice(8))
     .replace(/\d[\d,]* passed(?:(?:,| and) \d[\d,]* (?:failed|skipped))*/g, '{{gap: test counts of this run}}')
+    // The place of a run in a pair never carries over (0000118).
+    .replace(/[^.\n]*\b(?:first|second|last) of (?:the|a) (?:pair|two)\b[^.\n]*\./g, (m) => `${m.match(/^\s*(?:- )?/)[0]}{{gap: the place of this run in its pair}}`)
     .replace(/^((?:- )?Self-corrections: )\d+/gm, '$1{{gap: count from this build log}}');
   const reviews = [];
   let titleCheck = false;

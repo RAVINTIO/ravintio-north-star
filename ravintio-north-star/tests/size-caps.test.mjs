@@ -44,6 +44,10 @@ test("req-001-cap-room: AC-2 the run start prints a Size line for a tight text",
   assert.doesNotMatch(r.stdout, /Size: all skill/);
 });
 
+test("req-004-draft-and-size-fixes: AC-3 a text with exactly 5% room counts as low", (t) => {
+  assert.equal(caps(repo(t, { words: 95 }), "--low").stdout, "docs/guide.md: 95 of 100 words, room 5\n");
+});
+
 test("req-001-cap-room: AC-3 a text over its cap exits 1", (t) => {
   const r = caps(repo(t, { words: 103 }));
   assert.equal(r.status, 1);

@@ -24,7 +24,7 @@ The human queues goals as bullets under `## Next goals`. The loop starts each on
 
 ## Next goal
 
-`goal-next.mjs` moved a queued goal into the goal and printed it. Add its bundle rows to the roadmap, and commit both files on the current branch, so its PR carries them. After the merge, go back to Step 3. Write no report between goals.
+`goal-next.mjs` moved a queued goal into the goal and printed it. Add its outcomes and bundle rows to the roadmap, as `north-star-roadmap.md` sets. Keep each earlier outcome that still holds, so its check guards against a regression. Then commit both files on the current branch, so its PR carries them. After the merge, go back to Step 3. Write no report between goals.
 
 ## Loop end after a re-measure row
 

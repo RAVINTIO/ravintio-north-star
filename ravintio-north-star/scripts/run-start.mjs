@@ -13,7 +13,7 @@
 //   7. Prints the baseline command from baseline-command.mjs and the paths to commit.
 //   8. Prints the P0 facts: version, last archive, backlog, skills inbox, and any like run (ADR-0062).
 //   9. Warns when GitHub may reject the commit email. It never prints the address (ADR-0081).
-//  10. Prints a "Size:" line for each capped text with less than 5% room (0000112, ADR-0083).
+//  10. Prints a "Size:" line for each capped text with 5% room or less (0000112, ADR-0083).
 //
 // The script never runs a git write. RAVINTIO_MARK_CLOCK replaces the clock for tests.
 // A refusal exits 2 with one stderr line and changes no file.
