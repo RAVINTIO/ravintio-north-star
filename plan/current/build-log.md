@@ -90,9 +90,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T15:15:30Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-01T15:16:14Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `44` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -102,3 +102,38 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - OS gap: local macos, CI ubuntu (2027-01-01T15:16:12Z)
 - Tests run: P3 suite in a clean clone: 530 passed, 0 failed, 2 skipped. Baseline failures: none new (2027-01-01T15:16:12Z)
 - Docs edit pass: 3 user-facing docs read, no change needed (2027-01-01T15:16:12Z)
+- Complete: P3 (2027-01-01T15:16:14Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T15:16:14Z` |
+| End | `2027-01-01T15:16:20Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `6` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Self-corrections: 2 (2027-01-01T15:16:20Z)
+- Complete: P4 (2027-01-01T15:16:20Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `14` |
+| Total wall clock (s) | `887` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | `none` |
