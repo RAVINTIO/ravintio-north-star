@@ -2,7 +2,7 @@
 
 > Read this file when a script prints `Steering notes`, or when the human says something in chat that concerns later work. The `ravintio-north-star` `SKILL.md` points here from Step 3.
 
-`plan/steer.md` holds notes in the human's own words. `build-log-phase.mjs` and `decision-queue.mjs next` print the open ones, so the agent reads them at each phase start. For a chat message about later work, run `node ravintio-north-star/scripts/steer.mjs add --words "{their words}"`.
+`plan/steer.md` holds notes in the human's own words. `run-start.mjs`, `build-log-phase.mjs`, and `decision-queue.mjs next` print the open ones, so the agent reads them at each phase start. For a chat message about later work, run `node ravintio-north-star/scripts/steer.mjs add --words "{their words}"`.
 
 Commit `plan/steer.md` first. Then act on each note:
 
@@ -14,6 +14,7 @@ Commit `plan/steer.md` first. Then act on each note:
 | States a lasting preference | Writes an ADR with `**Decided by:** human`, and quotes the words |
 | Answers a waiting question | Runs `decision-queue.mjs answer` with the words |
 | Asks a question | Answers in chat, and in the `--did` text |
+| Arrives after `status: achieved` | Answers a question, or adds the words to the goal, sets `status: active`, and adds rows |
 | Says pause, park, or skip | Follows `orchestrator-session-commands.md` |
 
 Then run `node ravintio-north-star/scripts/steer.mjs done {id} --did "{what changed, with the row or ADR}"`, and commit. Tell the human in one status line, and go on in the same turn.

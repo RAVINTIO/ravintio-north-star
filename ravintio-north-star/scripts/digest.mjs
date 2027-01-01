@@ -5,8 +5,9 @@
 //   node digest.mjs [--since <24h | 7d | 2027-01-01 | 2027-01-01T09:00:00Z>]
 //     Now: the active row and its phase, and the open notes.
 //     Waits for the human: each question with no answer, with its options.
-//     Worth a look: for each bundle that merged in the window, its ADRs when the diff rated high,
-//       its deviations, and each finding that the agent accepted or left open.
+//     Worth a look: for each bundle that merged in the window, the verdict of its independent
+//       review, its deviations, and each finding that the agent accepted or left open. A bundle
+//       with none of these stays out. The ADRs of the bundle follow.
 //     Shipped: the bundles that merged in the window. Next: the free rows in order.
 //   The default window is 24 hours.
 //
@@ -15,7 +16,7 @@
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { cellsOf, decisionsOf, openNeeds, rowsOf } from '../hooks/enforcement/roadmap-rows.mjs';
+import { answeredRow, cellsOf, decisionsOf, openNeeds, rowsOf } from '../hooks/enforcement/roadmap-rows.mjs';
 import { notesOf, readSteer } from './steer.mjs';
 
 const NEXT = 5;
@@ -55,14 +56,16 @@ const findings = (path) => read(path).split('\n').filter((l) => /^\|\s*[FS]-\d+\
   .filter((f) => /^(accepted|open)/i.test(f.status));
 function looks(row) {
   const out = [];
-  const own = adrs.filter((a) => new RegExp('^\\*\\*Feature:\\*\\*\\s*' + row.id + '\\s*$', 'm').test(a.text)).map((a) => a.path);
-  if (existsSync(join(row.dir, 'independent-review.md'))) out.push('The diff rated high, and a fresh reviewer cleared it. Decisions: ' + (own.join(', ') || 'no ADR'));
+  const review = read(join(row.dir, 'independent-review.md'));
+  if (review) out.push('A fresh reviewer read the diff. Verdict: ' + (/^\*\*Verdict:\*\*\s*(.+)$/m.exec(review)?.[1].trim() ?? 'none'));
   const changelog = list('plan/changelog').filter((f) => f.startsWith(row.id + '-')).at(-1);
   const deviations = /^## Deviations\s*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(changelog ? read('plan/changelog/' + changelog) : '')?.[1] ?? '';
   for (const l of deviations.split('\n')) if (/^- /.test(l) && !/^- none\b/i.test(l)) out.push('Deviation: ' + l.slice(2).trim());
   for (const file of ['independent-review.md', 'security-report.md']) {
     for (const f of findings(join(row.dir, file))) out.push('Finding ' + f.id + ' (' + f.severity + ', ' + f.status.toLowerCase() + '): ' + f.about);
   }
+  const own = adrs.filter((a) => new RegExp('^\\*\\*Feature:\\*\\*\\s*`?' + row.id + '`?\\s*$', 'm').test(a.text)).map((a) => a.path);
+  if (out.length) out.push('Decisions: ' + (own.join(', ') || 'no ADR'));
   return out;
 }
 
@@ -77,7 +80,8 @@ print('Now', [
   ...notes.map((n) => '- Note not read yet: ' + n.text),
 ], 'No row is active.');
 
-const questions = decisionsOf(read('plan/decisions.md')).filter((d) => !d.answer);
+const decisions = decisionsOf(read('plan/decisions.md'));
+const questions = decisions.filter((d) => !d.answer);
 const parts = read('plan/decisions.md').split(/^(?=## )/m);
 print('Waits for the human', questions.flatMap((d) => {
   const part = parts.find((p) => p.startsWith('## ' + d.id + ':')) ?? '';
@@ -91,6 +95,7 @@ print('Worth a look', shipped.flatMap((r) => {
 }), 'Nothing.');
 print('Shipped', shipped.map((r) => '- ' + iso(r.at) + ' ' + r.id + ', ' + prOf(r.id) + ': ' + r.outcome), 'Nothing in this window.');
 const planned = rows.filter((r) => r.status === 'planned');
-print('Next', planned.slice(0, NEXT).map((r) => '- ' + r.id + ': ' + r.outcome + (openNeeds(r, rows).length ? ' [not free yet]' : '')), 'No planned row.');
+const answered = answeredRow(rows, decisions);
+print('Next', [...(answered ? ['- ' + answered.id + ': ' + answered.outcome + ' [has its answer]'] : []), ...planned.slice(0, NEXT).map((r) => '- ' + r.id + ': ' + r.outcome + (openNeeds(r, rows).length ? ' [not free yet]' : ''))], 'No planned row.');
 if (planned.length > NEXT) console.log('- and ' + (planned.length - NEXT) + ' more');
 console.log('\nTo steer, write a line in plan/steer.md or say it in chat.');

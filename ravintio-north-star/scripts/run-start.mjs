@@ -23,6 +23,7 @@ import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { archivesByStart } from './run-facts.mjs';
+import { steerLines } from './steer.mjs';
 import { isLow, lineOf, sizeRows } from './size-caps.mjs';
 import { openNeeds, rowsOf } from '../hooks/enforcement/roadmap-rows.mjs';
 
@@ -188,3 +189,5 @@ if (like) {
   console.log(`Draft: node ravintio-north-star/scripts/p0-draft.mjs ${fid} --from plan/_archive/${like}`);
   console.log('Draft P1 and P3: add --phase 1 at the P1 start and --phase 3 at the P3 start (0000082)');
 }
+// P0 is a safe point too, and the phase script that opened it ran with its output held back.
+for (const l of steerLines()) console.log(l);

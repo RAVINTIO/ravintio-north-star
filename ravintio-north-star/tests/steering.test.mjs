@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { PACK, runScript, tempDir } from "./helpers.mjs";
 
@@ -30,7 +30,7 @@ const ROADMAP = "# Roadmap\n\n## Features\n\n| Order | Feature id | Title | Outc
 test("req-001-steering-notes: AC-1 loose lines, bullets, and wrapped lines each count once", (t) => {
   const dir = tempDir(t);
   assert.equal(run(dir, "steer.mjs", "list").status, 0, "no file is no note");
-  put(dir, { [STEER]: "Use Postgres, not MySQL\n\n- make the page faster\n  and smaller\n- [ ] add French\n- [x] finished by hand\n\n## Done\n\n- old one\n" });
+  put(dir, { [STEER]: "Use Postgres, not MySQL\n\n- make the page faster\n  and smaller\n- [ ] add French\n- [x] finished by hand\n\n## Done\n\n- 2027-01-01T09:00:00Z: \"old one\" Did: it\n" });
   const r = run(dir, "steer.mjs", "list");
   assert.equal(r.status, 0);
   assert.equal(ids(r.stdout).length, 3, r.stdout);
@@ -39,8 +39,37 @@ test("req-001-steering-notes: AC-1 loose lines, bullets, and wrapped lines each 
 
 test("req-001-steering-notes: a file with a header, a quote, and CRLF line ends reads the same", (t) => {
   const dir = tempDir(t);
-  put(dir, { [STEER]: '---\r\ntitle: "Steer"\r\n---\r\n# Steer\r\n\r\n> Write here.\r\n\r\n## Notes\r\n\r\n- one\r\n- two\r\n\r\n## Done\r\n' });
+  put(dir, { [STEER]: '---\r\ntitle: "Steer"\r\n---\r\n# Steer\r\n\r\n> Write a line under Notes at any time, in your own words.\r\n\r\n## Notes\r\n\r\n- one\r\n- two\r\n\r\n## Done\r\n' });
   assert.equal(ids(run(dir, "steer.mjs", "list").stdout).length, 2);
+});
+
+test("req-001-steering-notes: no line of the human gets lost, wherever it stands", (t) => {
+  const dir = tempDir(t);
+  run(dir, "steer.mjs", "add", "--words", "first");
+  run(dir, "steer.mjs", "done", ids(run(dir, "steer.mjs", "list").stdout)[0], "--did", "x");
+  writeFileSync(join(dir, STEER), text(dir, STEER) + "- use Postgres\n\n#81 broke the login page\n\n# Stop using MySQL\n\n> quoted wish\n");
+  const out = run(dir, "steer.mjs", "list").stdout;
+  assert.equal(ids(out).length, 4, out);
+  for (const s of ["use Postgres", "#81 broke the login page", "Stop using MySQL", "quoted wish"]) assert.ok(out.includes(s), s);
+  assert.ok(!out.includes("first"));
+});
+
+test("req-001-steering-notes: a chat message that starts with a tick box stays open", (t) => {
+  const dir = tempDir(t);
+  const r = run(dir, "steer.mjs", "add", "--words", "[x] marks should be blue");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(run(dir, "steer.mjs", "list").stdout, /marks should be blue/);
+});
+
+test("req-001-steering-notes: the run start and an achieved goal show a note too", (t) => {
+  const dir = tempDir(t);
+  const north = '---\nstatus: "active"\nspeed: "fast"\n---\n# N\n\n## Goal\n\nx\n';
+  put(dir, { [STEER]: "- prefer small pages\n", "plan/roadmap.md": ROADMAP, "plan/north-star.md": north });
+  const r = run(dir, "run-start.mjs", "0000004-mail");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /prefer small pages/);
+  writeFileSync(join(dir, "plan/north-star.md"), north.replace("active", "achieved"));
+  assert.match(run(dir, "resume-detect.mjs").stdout, /^steering notes: 1$/m);
 });
 
 test("req-001-steering-notes: AC-3 add and done keep every other note", (t) => {
@@ -88,6 +117,10 @@ test("req-001-steering-notes: achieve refuses while a note is open", (t) => {
   const r = run(dir, "goal-check.mjs", "achieve");
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(text(dir, "plan/north-star.md"), /status: "active"/);
+  rmSync(join(dir, STEER));
+  put(dir, { "other.md": "- x\n" });
+  symlinkSync(join(dir, "other.md"), join(dir, STEER));
+  assert.equal(run(dir, "goal-check.mjs", "achieve").status, 1, "a symlink");
 });
 
 test("req-002-own-words: AC-1 the words of the human never fail the prose check", (t) => {
@@ -139,6 +172,22 @@ test("req-003-digest: AC-1 to AC-3 one page says what waits, what to review, and
   assert.match(run(dir, "digest.mjs", "--since", "20d").stdout, /0000001-old/);
   assert.match(run(dir, "digest.mjs", "--since", "2026-12-19").stdout, /0000001-old/);
   assert.equal(run(dir, "digest.mjs", "--since", "soon").status, 2);
+});
+
+test("req-003-digest: it reads the verdict, names each ADR, and shows an answered row", (t) => {
+  const dir = shipped(t);
+  const review = "plan/_archive/0000002-login-2027-01-02/independent-review.md";
+  writeFileSync(join(dir, review), text(dir, review).replace("clear", "findings open"));
+  assert.match(run(dir, "digest.mjs").stdout, /[Vv]erdict: findings open/);
+  rmSync(join(dir, review));
+  assert.match(run(dir, "digest.mjs").stdout, /0000002-login.*\n(.*\n)*.*0009-sign-in\.md/);
+  writeFileSync(join(dir, "plan/decisions.md"), text(dir, "plan/decisions.md").replace("**Answer:**", "**Answer:** A"));
+  assert.match(run(dir, "digest.mjs").stdout.split("## Next")[1], /0000003-pay.*answer/);
+});
+
+test("req-002-own-words: the write hook skips the same files", () => {
+  const line = (f) => /SCOPE_SKIP_FILES = (.*)$/m.exec(readFileSync(join(PACK, f), "utf8"))[1];
+  assert.equal(line("hooks/enforcement/prose-on-write.mjs"), line("scripts/prose-check.mjs"));
 });
 
 test("req-003-digest: a quiet window says so, and no roadmap exits 2", (t) => {

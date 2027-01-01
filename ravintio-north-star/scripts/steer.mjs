@@ -9,8 +9,8 @@
 //   node steer.mjs done <id> --did <text>
 //     Moves the note under "## Done" with the time and what the agent did.
 //
-// The human writes in any form. Each bullet is a note, and so is each loose paragraph above
-// "## Done". A ticked box counts as done. The id comes from the text, so a new note never
+// The human writes in any form. Each bullet, heading, and loose paragraph is a note, wherever it
+// stands. Only a ticked box and a line that `done` wrote, with its time, count as done. The id comes from the text, so a new note never
 // changes the id of another. A refusal exits 2 and changes no file. The script runs no git write.
 // RAVINTIO_MARK_CLOCK replaces the clock for tests.
 
@@ -25,6 +25,10 @@ const HEADER = [
   '## Notes', '', '## Done', '',
 ].join('\n');
 
+// The lines that this script writes, and that hold no note.
+const OWN = /^(# Steer|## Notes|## Done|> Write a line under Notes\b.*|<!--.*-->)\s*$/i;
+const CLOSED = /^- \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z: /;
+
 const flat = (text) => text.replace(/\s+/g, ' ').trim();
 
 /** The open notes of a steer file: { id, text, from, to }, with the line range of each. */
@@ -36,10 +40,9 @@ export function notesOf(text) {
   let note = null;
   for (; at < lines.length; at += 1) {
     const line = lines[at];
-    if (/^## Done\s*$/i.test(line)) break;
-    if (!line.trim() || /^(#|>|<!--)/.test(line)) { note = null; continue; }
+    if (!line.trim() || OWN.test(line) || CLOSED.test(line)) { note = null; continue; }
     const bullet = /^ ?(?:[-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?(.*)$/.exec(line);
-    if (bullet || !note) {
+    if (bullet || !note || /^#/.test(line)) {
       note = { text: bullet ? bullet[2] : line, from: at, to: at, ticked: /x/i.test(bullet?.[1] ?? '') };
       notes.push(note);
     } else {
@@ -64,7 +67,9 @@ export function readSteer() {
 
 /** The lines that a loop script prints for the open notes, or none. */
 export function steerLines() {
-  const notes = notesOf(readSteer() ?? '');
+  const text = readSteer();
+  if (text === null) return ['Steering notes: ' + STEER + ' is not a plain file, so nobody can read it'];
+  const notes = notesOf(text);
   if (!notes.length) return [];
   return ['Steering notes: ' + notes.length + '. Act on each one now, as north-star-steering.md sets', ...notes.map((n) => '  ' + n.id + ': ' + n.text)];
 }
@@ -95,10 +100,12 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[
     if (end < 0) end = lines.length - 1;
     while (end > 0 && !lines[end - 1].trim()) end -= 1;
     const heading = /^(#|>)/.test(lines[end - 1] ?? '') ? [''] : [];
-    lines.splice(end, 0, ...heading, '- ' + value);
+    // A tick box at the start of the words would close the note at once.
+    const entry = '- ' + value.replace(/^\[(?=[ xX]\])/, '\\[');
+    lines.splice(end, 0, ...heading, entry);
     mkdirSync('plan', { recursive: true });
     writeFileSync(STEER, lines.join('\n'));
-    console.log('steer: added ' + notesOf('- ' + value)[0].id);
+    console.log('steer: added ' + notesOf(entry)[0].id);
     console.log('Commit: git add ' + STEER);
   } else if (command === 'done' && flag === '--did' && value && at === 1) {
     const note = notes.find((n) => n.id === rest[0]);

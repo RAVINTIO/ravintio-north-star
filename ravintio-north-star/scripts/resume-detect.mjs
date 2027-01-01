@@ -107,7 +107,8 @@ try {
     const status = git("status", "--porcelain", "--untracked-files=all", "--", ...reports);
     if (status !== null && status.split("\n").some((l) => l.startsWith("??"))) out.push("untracked P3 report: no P3 block");
   }
-  // 11. North star and roadmap (ADR-0002, ADR-0003).
+  // 11. North star and roadmap (ADR-0002, ADR-0003), and the notes of the human (ADR-0091).
+  const notes = notesOf(read(p("plan", "steer.md")) ?? "");
   const ns = read(p("plan", "north-star.md"));
   const body = ns === null ? "" : ns.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
   const goal = /^## Goal\s*\r?\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(body)?.[1] ?? body;
@@ -117,8 +118,6 @@ try {
     out.push("north star achieved");
   } else {
     out.push("north star active");
-    const notes = notesOf(read(p("plan", "steer.md")) ?? "");
-    if (notes.length) out.push(`steering notes: ${notes.length}`);
     const roadmap = read(p("plan", "roadmap.md"));
     if (roadmap === null) {
       out.push("no roadmap");
@@ -149,6 +148,7 @@ try {
       else out.push("roadmap: no planned feature");
     }
   }
+  if (notes.length) out.push(`steering notes: ${notes.length}`);
 } catch {
   // Report what was found so far.
 }

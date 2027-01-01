@@ -144,7 +144,12 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[
     for (const r of held) console.log('goal-check: ' + r.id + ' waits for the human, so the goal is open');
     process.exit(1);
   }
-  const notes = command === 'achieve' ? notesOf(readSteer() ?? '') : [];
+  const steer = command === 'achieve' ? readSteer() : '';
+  if (steer === null) {
+    console.log('goal-check: plan/steer.md is not a plain file, so a note can hide there');
+    process.exit(1);
+  }
+  const notes = notesOf(steer);
   if (notes.length) {
     for (const n of notes) console.log('goal-check: the note ' + n.id + ' is open: ' + n.text);
     process.exit(1);
