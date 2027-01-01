@@ -30,18 +30,6 @@ Create `plan/current/loop-state-{loop-id}.md` from `ravintio-north-star/template
 
 While any loop-state file has `status: active`, the `ratchet-check.mjs` hook guards `plan/current/` artifact writes. Set `status: done` or `status: escalated` when the loop exits. Never leave a dead loop armed.
 
-## The Iteration Cycle
-
-```
-while state.status == active:
-  1. ACT      : do one bounded unit of loop work (one critique pass, one fix, one verification)
-  2. OBSERVE  : collect the evidence (findings, check output, observed behaviour)
-  3. RECORD   : append one run-log record: action, observation, decision
-  4. DECIDE   : continue | done | escalate, per the stop rules below
-```
-
-One iteration = one record.
-
 ## Stop Rules
 
 Armed on every loop, checked at every DECIDE:
@@ -53,11 +41,6 @@ Armed on every loop, checked at every DECIDE:
 | Iteration cap | iteration == cap (default **3**, the validate-and-accept CI loop uses **5**, a skill may declare its own) | `escalate` |
 | no-progress | The same gap/finding survives **2 consecutive iterations** without measurable change | `escalate`: do not spend the remaining cap restating the problem |
 
-## Escalation Format
+## Cycle and escalation
 
-On `escalate`, populate the state file's Escalation Context section (stop rule hit, outstanding finding, attempts summary, recommended next step). Then emit, using the owning phase's prefix such as `P3 Validate:`:
-
-```
-{phase-prefix} Blocked ({loop-id}): {one-line outstanding finding}
-Escalation context: plan/current/loop-state-{loop-id}.md
-```
+Each iteration does one bounded unit of work and appends one record. Read `references/loop-runner-cycle.md` for the steps and the escalation message.

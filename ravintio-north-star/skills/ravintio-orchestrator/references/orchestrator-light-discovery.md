@@ -85,12 +85,13 @@ A light run follows this section from P1 to P4 in place of the four phase skills
 
 1. Commit, then run the suite in a clean clone: `node ravintio-north-star/scripts/clean-clone-test.mjs -- {suite command}`. Save the output outside the repo.
 2. Run `node ravintio-north-star/scripts/baseline-failures.mjs check {output}` and `node ravintio-north-star/scripts/archetype-gates.mjs`. Stop only on a `new:` suite. Log any `OS gap:` line.
-3. If a like run exists, run its `p0-draft.mjs` command with `--phase 3`. Rewrite each outcome from this run:
+3. Run `node ravintio-north-star/scripts/risk-rate.mjs rate`. If it prints `risk: high`, follow `validate-independent-review.md` in the `ravintio-validate-and-accept` skill.
+4. If a like run exists, run its `p0-draft.mjs` command with `--phase 3`. Rewrite each outcome from this run:
    - `security-report.md`: each finding with its file, severity, and mitigation
    - `acceptance-evidence.md`: checks, docs edit pass, and one row per criterion with its outcome and a `file:line` cite or a command result
-4. A criterion that needs the merge reads `not-verifiable` with its reason.
-5. For a docs diff under 30 lines, run the docs edit pass inline against `writing-standards.md`. Log its cycles and the final `prose-check.mjs check` exit code.
-6. Commit each report on its own.
+5. A criterion that needs the merge reads `not-verifiable` with its reason.
+6. For a docs diff under 30 lines, run the docs edit pass inline against `writing-standards.md`. Log its cycles and the final `prose-check.mjs check` exit code.
+7. Commit each report on its own.
 
 ### P4: Ship
 

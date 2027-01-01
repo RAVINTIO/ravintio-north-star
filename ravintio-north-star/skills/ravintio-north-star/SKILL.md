@@ -67,7 +67,7 @@ Ship raises the PR and waits for CI. `{sha}` is the PR head, `head.sha`, never t
 1. Run `node ravintio-north-star/scripts/ci-wait.mjs checks {sha} --repo {owner}/{repo}` in the foreground with a `timeout` of 600000. If the call times out, run it again.
 2. If it exits 3, no check run started. Stop: `P4 Ship: Blocked: no CI check run started for PR #{n} within 10 minutes.`
 3. If it exits 1, fix the failed check on the branch, push, and wait again. After 5 attempts, take the 5-attempt stop.
-4. When every check passes, run `git checkout -q --detach`. Then merge with one allowed shape, alone, with no pipe:
+4. When every check passes, run `node ravintio-north-star/scripts/risk-rate.mjs gate`. If it exits 1, go back to the independent review. Then run `git checkout -q --detach`. Then merge with one allowed shape, alone, with no pipe:
    - `gh pr merge {n} --squash --delete-branch`
    - `gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f merge_method=squash` where the host refuses `gh pr`
 5. If the merge fails, stop: `P4 Ship: Blocked: merge of PR #{n} failed with {exact error}.`
@@ -78,6 +78,7 @@ Ship raises the PR and waits for CI. `{sha}` is the PR head, `head.sha`, never t
    - Where the host allows one push branch only, run `node ravintio-north-star/scripts/branch-reset.mjs {branch}`.
    - Before the next PR, run `git ls-remote --heads origin {branch}` again. If the branch is gone, push with `-u` again.
 7. Run `node ravintio-north-star/scripts/post-squash.mjs {feature-id} {n} {sha} --repo {owner}/{repo}` from the repo root. Commit them on the new branch in one commit. <!-- rule: ns-no-records-pr --> They ship with the next bundle, never in a PR of their own.
+8. <!-- rule: ns-healthy-main --> Run `node ravintio-north-star/scripts/main-health.mjs {merge_commit_sha of the PR} --repo {owner}/{repo}` in the background, and start the next row. Act on its result before the next merge. If it does not exit 0, follow `references/north-star-recovery.md`.
 
 Go back to Step 3.
 
