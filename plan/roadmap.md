@@ -75,8 +75,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 61 | 0000119-decision-queue | Decision queue | O2: an item that needs the human waits in one list, and the loop goes on with each row that does not depend on it | shipped | [#80](https://github.com/RAVINTIO/ravintio-north-star/pull/80) |
 | 62 | 0000120-risk-and-recovery | Risk and recovery | O3: a risk rating for each diff, an independent review for a high-risk one, and a revert PR when a merge breaks `main` | shipped | [#81](https://github.com/RAVINTIO/ravintio-north-star/pull/81) |
 | 63 | 0000121-steering-and-digest | Steering and digest | O4: the human leaves a note at any time, and one command prints what shipped, what to review, and what waits | shipped | [#82](https://github.com/RAVINTIO/ravintio-north-star/pull/82) |
-| 64 | 0000122-live-trial | Live trial kit | O5: one command sets up a sample repo with a local stand-in for GitHub, one script judges the run, and the defects of a hand run get a fix | waiting | - |
-| 65 | 0000123-unattended-trial | Unattended trial | O5: a session with no human builds the sample application, and the record holds the verdict (needs 0000122) | waiting | - |
+| 64 | 0000122-live-trial | Live trial kit | O5: one command sets up a sample repo with a local stand-in for GitHub, one script judges the run, and the defects of a hand run get a fix | active | - |
+| 65 | 0000123-unattended-trial | Unattended trials and their fixes | O5: eleven sessions with no human build small applications, the record holds the verdict, and the defects that stopped or slowed them get a fix (needs 0000122) | planned | - |
 
 ## Outcomes
 
@@ -246,3 +246,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-01T15:28:32Z: the check of O5 set to the trial record (a unit test can't prove that a live run happened).
 - 2027-01-01T15:31:35Z: 0000123-unattended-trial set to waiting (D-001).
 - 2027-01-01T15:43:57Z: 0000122-live-trial set to waiting (D-002).
+- 2027-01-01T21:08:51Z: 0000122-live-trial set to active (the human answered D-002 and allowed more review rounds).
+- 2027-01-01T21:08:51Z: 0000123-unattended-trial set to planned, with the fixes of the eleven trials (four of them stopped on a rule of the pack).
