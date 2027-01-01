@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "fast"
 ---
 # North Star
@@ -114,6 +114,16 @@ Then close every outstanding fix and recommendation. The human approved this on 
 - **Language standards:** Fill the 30 placeholder files across 15 languages, from official documentation.
 
 Then stop the loop from waiting for `/clear`. The human approved this on 2026-12-31. The `ravintio-north-star` skill still tells the agent to stop and ask for `/clear` before a re-measure row. Remove that stop, start the row in the same session, and have the record note how the session began.
+
+Then make the pack a build partner that an experienced engineer steers and does not babysit. The human set this on 2027-01-01: fewer interruptions, and autonomous work that is safer and has a clear purpose. Past runs show two gaps. One blocked item stops the whole loop, and `achieved` means only that the roadmap is empty. Ship these as five bundles, with one branch and one PR each:
+
+- **Goal contract:** The north star names outcomes, and each outcome has a check that a script can run. The loop reports `achieved` only when every check passes. Each roadmap row names the outcome it serves. The loop opens with one short brief of its plan and assumptions, and does not wait for a reply. This bundle also fixes the stale facts in the P0 and ship drafts, and the missing overview size warning.
+- **Decision queue:** An item that needs the human waits in one list, with its options and a recommendation. The loop goes on with every row that does not depend on it. Destructive schema changes, credentials, and open security findings still need the human's answer.
+- **Risk and recovery:** A script rates each diff by what it touches. A high-risk diff gets an independent review before the merge. After each merge, the loop checks the health of `main`. If the merge broke it, the loop raises a revert PR.
+- **Steering and digest:** The human can leave a note at any time, and the loop picks it up at the next safe point. One command prints what shipped, which decisions deserve a look, and what waits.
+- **Live trial:** Build a small sample application from a north star, with the new rules. Count the interruptions, and report what the trial did not prove.
+
+Do not loosen a guard on the agent's own actions. The human still applies the `merge-guard` proposal of backlog 0000104.
 
 ## Next goals
 

@@ -71,6 +71,23 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 57 | 0000115-remeasure-run-16 | Sixteenth re-measure run | The same small run after `/clear`, after rows 52 to 56 | shipped | [#76](https://github.com/RAVINTIO/ravintio-north-star/pull/76) |
 | 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | A repeat of row 57 after `/clear`, so the pair shows the spread | shipped | [#77](https://github.com/RAVINTIO/ravintio-north-star/pull/77) |
 | 59 | 0000117-no-clear-wait | No wait for `/clear` | A re-measure row starts in the same session, and its record notes how the session began | shipped | [#78](https://github.com/RAVINTIO/ravintio-north-star/pull/78) |
+| 60 | 0000118-goal-contract | Goal contract | O1: outcomes with checks, an `achieved` status that the checks prove, an opening brief with no wait, and the draft and size-warning fixes | planned | - |
+| 61 | 0000119-decision-queue | Decision queue | O2: an item that needs the human waits in one list, and the loop goes on with each row that does not depend on it | planned | - |
+| 62 | 0000120-risk-and-recovery | Risk and recovery | O3: a risk rating for each diff, an independent review for a high-risk one, and a revert PR when a merge breaks `main` | planned | - |
+| 63 | 0000121-steering-and-digest | Steering and digest | O4: the human leaves a note at any time, and one command prints what shipped, what to review, and what waits | planned | - |
+| 64 | 0000122-live-trial | Live trial | O5: the new rules build a small sample application, and the record counts each interruption | planned | - |
+
+## Outcomes
+
+Each outcome of the current goal has a check that a script can run. The loop reports `achieved` only when every check passes.
+
+| Id | Outcome | Check |
+|----|---------|-------|
+| O1 | The loop reports `achieved` only when each outcome check passes | `node --test ravintio-north-star/tests/goal-check.test.mjs` |
+| O2 | One item that waits for the human does not stop the other rows | `node --test ravintio-north-star/tests/decision-queue.test.mjs` |
+| O3 | A high-risk diff needs an independent review, and a broken `main` gets a revert PR | `node --test ravintio-north-star/tests/risk-and-recovery.test.mjs` |
+| O4 | The human steers with a note and reads the state with one command | `node --test ravintio-north-star/tests/steering.test.mjs` |
+| O5 | The loop builds a sample application with no wait for the human | `node --test ravintio-north-star/tests/live-trial.test.mjs` |
 
 ## Change log
 
@@ -214,3 +231,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-31T20:27:49Z: row 59 added (the human approved the goal in chat).
 - 2026-12-31T20:27:51Z: 0000117-no-clear-wait set to active (first planned row).
 - 2026-12-31T20:33:46Z: 0000117-no-clear-wait set to shipped (PR 78 squashed into main).
+- 2027-01-01T14:17:28Z: rows 60 to 64 added as planned (the human asked in chat for a more ambitious goal).
