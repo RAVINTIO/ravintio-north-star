@@ -75,7 +75,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 61 | 0000119-decision-queue | Decision queue | O2: an item that needs the human waits in one list, and the loop goes on with each row that does not depend on it | shipped | [#80](https://github.com/RAVINTIO/ravintio-north-star/pull/80) |
 | 62 | 0000120-risk-and-recovery | Risk and recovery | O3: a risk rating for each diff, an independent review for a high-risk one, and a revert PR when a merge breaks `main` | shipped | [#81](https://github.com/RAVINTIO/ravintio-north-star/pull/81) |
 | 63 | 0000121-steering-and-digest | Steering and digest | O4: the human leaves a note at any time, and one command prints what shipped, what to review, and what waits | shipped | [#82](https://github.com/RAVINTIO/ravintio-north-star/pull/82) |
-| 64 | 0000122-live-trial | Live trial | O5: the new rules build a small sample application, and the record counts each interruption | planned | - |
+| 64 | 0000122-live-trial | Live trial | O5: the new rules build a small sample application, and the record counts each interruption | active | - |
 
 ## Outcomes
 
@@ -240,3 +240,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-01T15:00:17Z: 0000120-risk-and-recovery set to shipped (PR 81 squashed into main).
 - 2027-01-01T15:01:33Z: 0000121-steering-and-digest set to active (first planned row).
 - 2027-01-01T15:18:01Z: 0000121-steering-and-digest set to shipped (PR 82 squashed into main).
+- 2027-01-01T15:18:52Z: 0000122-live-trial set to active (first planned row).
