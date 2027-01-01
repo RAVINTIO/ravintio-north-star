@@ -12,7 +12,7 @@
 //   gh pr merge {n} --squash --delete-branch, or the PUT form, squashes into main
 // Any other call exits 1 and says so.
 
-import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -31,8 +31,30 @@ if (!DIR || !existsSync(ORIGIN)) fail('LOCAL_GH_DIR must hold origin.git');
 const now = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 appendFileSync(join(DIR, 'calls.log'), JSON.stringify({ at: now(), args }) + '\n');
 
-const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : { pulls: [], checks: {}, pushes: [] };
-const save = () => writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
+const load = () => (existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : { pulls: [], checks: {} });
+let state = load();
+// Two calls can run at once. Each change reads the state again under a lock, and saves it.
+const LOCK = join(DIR, 'state.lock');
+let locked = false;
+process.on('exit', () => { if (locked) rmSync(LOCK, { recursive: true, force: true }); });
+function change(run) {
+  const end = Date.now() + 60_000;
+  while (!locked) {
+    try {
+      mkdirSync(LOCK);
+      locked = true;
+    } catch {
+      if (Date.now() > end) fail('state.lock is held. Delete it if no other call runs');
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+    }
+  }
+  state = load();
+  const out = run();
+  writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
+  rmSync(LOCK, { recursive: true, force: true });
+  locked = false;
+  return out;
+}
 function git(argv, cwd) {
   const r = spawnSync('git', argv, { cwd, encoding: 'utf8' });
   if (r.status !== 0) fail('git ' + argv.join(' ') + ': ' + r.stderr.trim());
@@ -58,8 +80,7 @@ function checksOf(sha) {
       git(['checkout', '-q', '--detach', sha], dir);
       return spawnSync('sh', ['-c', CI], { cwd: dir, encoding: 'utf8', env: { ...process.env, NODE_TEST_CONTEXT: undefined } }).status;
     });
-    state.checks[sha] = { started, completed: now(), conclusion: status === 0 ? 'success' : 'failure' };
-    save();
+    change(() => { state.checks[sha] ??= { started, completed: now(), conclusion: status === 0 ? 'success' : 'failure' }; });
   }
   return state.checks[sha];
 }
@@ -84,7 +105,6 @@ function merge(n) {
   bare('update-ref', '-d', 'refs/heads/' + pull.head.ref);
   Object.assign(pull, { state: 'closed', merged: true, merged_at: now() });
   pull.closed_at = pull.merged_at;
-  save();
   return pull;
 }
 
@@ -99,7 +119,7 @@ function print(value, jq) {
 if (args[0] === 'auth' && args[1] === 'status') process.exit(0);
 if (args[0] === 'pr' && args[1] === 'merge') {
   if (!args.includes('--squash')) fail('only --squash merges');
-  merge(Number(args[2]));
+  change(() => merge(Number(args[2])));
   process.exit(0);
 }
 if (args[0] !== 'api') fail('this stand-in does not serve "gh ' + args.join(' ') + '". Use gh api');
@@ -121,6 +141,8 @@ if (parts[0] !== 'repos' || parts.length < 3) fail('no route ' + path);
 const [kind, key, sub] = parts.slice(3);
 const posts = flags.input || Object.keys(flags.fields).length;
 const method = flags.method ?? (posts ? 'POST' : 'GET');
+const served = method === 'GET' || (method === 'POST' && kind === 'pulls' && !key) || (method === 'PUT' && kind === 'pulls' && sub === 'merge');
+if (!served) fail('this stand-in does not serve ' + method + ' ' + path);
 
 if (!kind) {
   print({ full_name: parts[1] + '/' + parts[2], default_branch: 'main', private: true }, flags.jq);
@@ -128,19 +150,20 @@ if (!kind) {
   const body = flags.input ? JSON.parse(readFileSync(flags.input === '-' ? 0 : flags.input, 'utf8')) : flags.fields;
   const ref = String(body.head ?? '').split(':').at(-1);
   if (!exists('refs/heads/' + ref)) fail('no branch ' + ref + ' on origin');
-  if (state.pulls.some((p) => p.state === 'open' && p.head.ref === ref)) fail('a PR for ' + ref + ' is open');
-  const number = state.pulls.length + 1;
-  const pull = { number, title: body.title ?? ref, body: body.body ?? '', state: 'open', merged: false, mergeable: true, html_url: 'https://github.com/' + parts[1] + '/' + parts[2] + '/pull/' + number, head: { ref, sha: '' }, base: { ref: 'main' }, created_at: now(), closed_at: null, merged_at: null };
-  state.pulls.push(pull);
-  view(pull);
-  save();
+  const pull = change(() => {
+    if (state.pulls.some((p) => p.state === 'open' && p.head.ref === ref)) fail('a PR for ' + ref + ' is open');
+    const number = state.pulls.length + 1;
+    const made = { number, title: body.title ?? ref, body: body.body ?? '', state: 'open', merged: false, mergeable: true, html_url: 'https://github.com/' + parts[1] + '/' + parts[2] + '/pull/' + number, head: { ref, sha: '' }, base: { ref: 'main' }, created_at: now(), closed_at: null, merged_at: null };
+    state.pulls.push(made);
+    return view(made);
+  });
   print(pull, flags.jq);
 } else if (kind === 'pulls' && !key) {
   const head = (params.head ?? '').split(':').at(-1);
   print(state.pulls.map(view).filter((p) => (!head || p.head.ref === head) && ((params.state ?? 'open') === 'all' || p.state === (params.state ?? 'open'))), flags.jq);
 } else if (kind === 'pulls' && sub === 'merge' && method === 'PUT') {
   if (flags.fields.merge_method !== 'squash') fail('only merge_method=squash');
-  const p = merge(Number(key));
+  const p = change(() => merge(Number(key)));
   print({ merged: true, sha: p.merge_commit_sha }, flags.jq);
 } else if (kind === 'pulls' && !sub) {
   const pull = state.pulls.find((p) => p.number === Number(key));
@@ -154,7 +177,7 @@ if (!kind) {
   if (!exists(key)) fail('no commit ' + key);
   const sha = bare('rev-parse', key);
   print({ sha, commit: { message: bare('log', '-1', '--format=%B', sha) }, parents: bare('log', '-1', '--format=%P', sha).split(' ').filter(Boolean).map((s) => ({ sha: s })) }, flags.jq);
-} else if (kind === 'actions' && key === 'runs') {
+} else if (kind === 'actions' && key === 'runs' && !sub) {
   const sha = params.head_sha;
   if (!sha) { print({ total_count: 0, workflow_runs: [] }, flags.jq); process.exit(0); }
   const c = checksOf(sha);
