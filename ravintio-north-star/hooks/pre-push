@@ -7,6 +7,9 @@ TARGET_BRANCH="origin/main"
 # Fetch latest to ensure accurate comparison
 git fetch origin main > /dev/null 2>&1
 
+# The first push of a new repo has no main to compare with.
+git rev-parse -q --verify "$TARGET_BRANCH" > /dev/null || exit 0
+
 # Get the cumulative list of files changed on this branch compared to main
 CHANGED_FILES=$(git diff --name-only $TARGET_BRANCH...HEAD)
 

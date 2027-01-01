@@ -76,7 +76,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 62 | 0000120-risk-and-recovery | Risk and recovery | O3: a risk rating for each diff, an independent review for a high-risk one, and a revert PR when a merge breaks `main` | shipped | [#81](https://github.com/RAVINTIO/ravintio-north-star/pull/81) |
 | 63 | 0000121-steering-and-digest | Steering and digest | O4: the human leaves a note at any time, and one command prints what shipped, what to review, and what waits | shipped | [#82](https://github.com/RAVINTIO/ravintio-north-star/pull/82) |
 | 64 | 0000122-live-trial | Live trial kit | O5: one command sets up a sample repo with a local stand-in for GitHub, one script judges the run, and the defects of a hand run get a fix | active | - |
-| 65 | 0000123-unattended-trial | Unattended trial | O5: a session with no human builds the sample application, and the record holds the verdict (needs 0000122) | planned | - |
+| 65 | 0000123-unattended-trial | Unattended trial | O5: a session with no human builds the sample application, and the record holds the verdict (needs 0000122) | waiting | - |
 
 ## Outcomes
 
@@ -244,3 +244,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-01T15:18:52Z: 0000122-live-trial set to active (first planned row).
 - 2027-01-01T15:28:32Z: 0000122-live-trial narrowed to the trial kit, and 0000123-unattended-trial added (the harness refused to start an unattended session, so that run needs the human's permission).
 - 2027-01-01T15:28:32Z: the check of O5 set to the trial record (a unit test can't prove that a live run happened).
+- 2027-01-01T15:31:35Z: 0000123-unattended-trial set to waiting (D-001).

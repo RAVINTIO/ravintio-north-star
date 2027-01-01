@@ -45,6 +45,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T15:28:37Z` |
+| End | `2027-01-01T15:29:29Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `52` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2027-01-01T15:29:29Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T15:29:29Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -54,3 +70,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-correction: P1 opened before the design commit, because one long sentence blocked that commit. The agent cut the sentence and committed (2027-01-01T15:29:29Z)
+- RED: U1 (2027-01-01T15:29:30Z)
+- RED: U2 (2027-01-01T15:29:32Z)
+- RED: U3 (2027-01-01T15:29:33Z)
+- GREEN: U1 (2027-01-01T15:31:38Z)
+- GREEN: U2 (2027-01-01T15:31:49Z)
+- GREEN: U3 (2027-01-01T15:32:00Z)

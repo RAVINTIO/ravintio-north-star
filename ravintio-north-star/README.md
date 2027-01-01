@@ -34,6 +34,10 @@ See [getting-started.md](getting-started.md) for the full steps and [pipeline-re
 - To read the state, run `node ravintio-north-star/scripts/digest.mjs --since 24h`. It prints what waits for you, what is worth a look, and what shipped.
 - To answer a question, write after `**Answer:**` in `plan/decisions.md`, or reply in chat. Other work goes on in the meantime.
 
+## Try it on a sample
+
+Run `node ravintio-north-star/scripts/trial.mjs setup {empty folder}`. It makes a sample repo with a goal and a local stand-in for GitHub, and prints the command that starts the loop there. The session runs with no human. When it ends, `trial.mjs judge {folder}` says what held and what failed.
+
 ## Tests
 
 ```bash
