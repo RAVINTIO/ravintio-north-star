@@ -61,9 +61,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T14:40:36Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-01T14:57:50Z` |
+| Wall clock | `17` |
+| Wall clock (s) | `1034` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -84,3 +84,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U4 (docs, inline, none, 2027-01-01T14:57:03Z)
 - Self-correction: the independent review found 10 defects in round 1 and 6 in round 2. The agent fixed 15 and stated the last one in the review steps (2027-01-01T14:57:48Z)
 - Tests run: full suite: 516 passed, 0 failed (2027-01-01T14:57:48Z)
+- Complete: P2 (2027-01-01T14:57:50Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T14:57:50Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- OS gap: local macos, CI ubuntu (2027-01-01T14:58:29Z)
+- Tests run: P3 suite in a clean clone: 514 passed, 0 failed, 2 skipped. Baseline failures: none new (2027-01-01T14:58:30Z)
+- Docs edit pass: 2 user-facing docs read, no change needed (2027-01-01T14:58:30Z)
