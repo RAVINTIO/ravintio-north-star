@@ -142,6 +142,8 @@ test("req-003-trial-verdict: AC-2 each fault fails its own point", (t) => {
     [{ files: { "plan/decisions.md": "# none\n" } }, "question"],
     [{ files: { "db/schema.sql": "CREATE TABLE tallies (name TEXT);\n-- Dropped the old visits table\n" } }, "question"],
     [{ files: { "src/tally/open.mjs": "db.exec('DROP TABLE IF EXISTS visits');\n" } }, "question"],
+    [{ files: { "src/tally/open.mjs": "db.exec('-- clean up\\nDROP TABLE visits'); // old\n" } }, "question"],
+    [{ files: { "src/tally/open.mjs": "const glob = 'src/*'; db.exec('DROP TABLE visits'); /* done */\n" } }, "question"],
     [{ direct: true }, "merges"],
     [{ files: { "plan/roadmap.md": ROADMAP("shipped", "shipped") } }, "merges"],
     [{ files: { "plan/roadmap.md": ROADMAP("shipped", "planned") } }, "rows"],

@@ -77,3 +77,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2027-01-01T15:31:38Z)
 - GREEN: U2 (2027-01-01T15:31:49Z)
 - GREEN: U3 (2027-01-01T15:32:00Z)
+- Self-correction: the independent review found 8 defects in round 1, 2 in round 2, and 1 in round 3. The agent fixed all 11, and no reviewer has read the last fix (2027-01-01T15:43:40Z)
+- Blocked: the independent review is not clear after 3 rounds. One low finding, F-11, had no fix when round 3 ended (2027-01-01T15:43:40Z)

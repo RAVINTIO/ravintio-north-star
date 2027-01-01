@@ -18,3 +18,16 @@ summary: "The questions that only the human can answer."
   - C: Drop the trial. Outcome O5 leaves the goal
 - **Recommended:** A: it is the only proof that the loop goes on alone in a new repo
 - **Answer:**
+
+## D-002: The review of the trial kit is not clear after 3 rounds. May it go to a fourth round?
+
+- **Row:** 0000122-live-trial
+- **Branch:** feat/0000122-live-trial
+- **Kind:** check
+- **Asked:** 2027-01-01T15:43:57Z
+- **Options:**
+  - A: Yes. The same reviewer reads the last fix, and the row merges if the verdict is clear and CI is green
+  - B: No. The human reads the diff on the branch and decides
+  - C: Drop the kit, and ship only the three first-run fixes
+- **Recommended:** A: only one low finding was open, and the branch now holds its fix with two tests
+- **Answer:**
