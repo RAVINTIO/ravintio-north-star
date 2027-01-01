@@ -45,6 +45,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T14:40:35Z` |
+| End | `2027-01-01T14:40:36Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2027-01-01T14:40:36Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T14:40:36Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -54,3 +70,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2027-01-01T14:41:29Z)
+- RED: U2 (2027-01-01T14:41:31Z)
+- RED: U3 (2027-01-01T14:41:33Z)
+- Requirement change: additive: this repo lists its own risk paths in ravintio-overrides/risk-paths.txt, so the folder joins the component paths (2027-01-01T14:43:45Z)
+- GREEN: U1 (2027-01-01T14:44:48Z)
+- GREEN: U2 (2027-01-01T14:44:58Z)
+- GREEN: U3 (2027-01-01T14:45:05Z)

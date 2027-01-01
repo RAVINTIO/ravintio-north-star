@@ -31,6 +31,7 @@ description: CI, security review, execution verification, and the acceptance evi
 | When the run changed a user-facing doc | `references/validate-docs-edit-pass.md` |
 | When the run changed a pack skill or hook | `references/validate-pack-edits.md` |
 | When the code leaves a critical or high finding unmitigated | `references/validate-security-stop.md` |
+| When `risk-rate.mjs rate` prints `risk: high` | `references/validate-independent-review.md` |
 
 ## Input
 
@@ -102,6 +103,8 @@ Produce `plan/current/security-report.md`. Every finding names a specific file, 
 - **Data exposure**: over-broad responses, logs leaking sensitive values, open network surface
 
 Structure: a findings table (finding, location, severity Critical/High/Medium/Low, mitigation or "not mitigated"), then an overall risk rating and the top actions before production. If in doubt, rate higher. Cross-reference the risk register: confirm whether the code mitigates each identified risk or leaves it open. If the code leaves any critical or high finding unmitigated, follow `references/validate-security-stop.md`.
+
+<!-- rule: p3-risk-rate --> Then commit the code and run `node ravintio-north-star/scripts/risk-rate.mjs rate`. A high-risk diff needs an independent review before acceptance.
 
 ## Acceptance
 

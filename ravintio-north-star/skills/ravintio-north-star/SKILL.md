@@ -78,6 +78,7 @@ Ship raises the PR and waits for CI. `{sha}` is the PR head, `head.sha`, never t
    - Where the host allows one push branch only, run `node ravintio-north-star/scripts/branch-reset.mjs {branch}`.
    - Before the next PR, run `git ls-remote --heads origin {branch}` again. If the branch is gone, push with `-u` again.
 7. Run `node ravintio-north-star/scripts/post-squash.mjs {feature-id} {n} {sha} --repo {owner}/{repo}` from the repo root. Commit them on the new branch in one commit. <!-- rule: ns-no-records-pr --> They ship with the next bundle, never in a PR of their own.
+8. <!-- rule: ns-healthy-main --> Run `node ravintio-north-star/scripts/main-health.mjs {merge_commit_sha of the PR} --repo {owner}/{repo}` in the background, and start the next row. Act on its result before the next merge. If it does not exit 0, follow `references/north-star-recovery.md`.
 
 Go back to Step 3.
 

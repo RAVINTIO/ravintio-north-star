@@ -23,11 +23,12 @@ After the human acts, the run resumes from the build log with no other question.
 
 | Exception | Scope | Message |
 |-----------|-------|---------|
-| A requirement or check still fails after 5 attempts. A failed CI check on the PR counts. | row | `P2 Implement: Blocked: {requirement or check} still fails after 5 attempts. Review the escalation and choose the next step.` (P3 uses `P3 Validate:`, P4 uses `P4 Ship:`) |
+| A requirement or check still fails after 5 attempts. A failed CI check on the PR counts, and so does an independent review that is not clear after 3 rounds. | row | `P2 Implement: Blocked: {requirement or check} still fails after 5 attempts. Review the escalation and choose the next step.` (P3 uses `P3 Validate:`, P4 uses `P4 Ship:`) |
 | A destructive schema operation: drop column, drop table, or rename | row | `P2 Implement: Blocked: destructive schema change proposed at {path}. Approve or reject the migration proposal.` |
 | The P3 security review finds an unmitigated critical or high issue | row | `P3 Validate: Blocked: {n} unmitigated critical or high security findings. Approve a mitigation or accept the risk.` |
 | A push, PR creation, or merge fails, or no CI check run starts within 10 minutes | loop | `P4 Ship: Blocked: {command} failed with {exact error}. Fix the remote or the credentials, then tell the agent to retry.` (other phases use their own prefix) |
 | A possible credential appears in a file the run will commit, or in a PR body | loop | `{prefix} Blocked: possible credential in {path}. Remove it or confirm it is not a secret.` Stop before the commit and before any push. Never print the value. |
+| A merge broke `main`, and no revert can heal it, such as after a migration | loop | `Supervise: Blocked: {check} fails on main since PR #{n}, and a revert is not safe because {reason}. Options: {a} or {b}.` |
 | <!-- rule: stops-north-star-conflict --> A north-star conflict: a feature would break a limit in `plan/north-star.md`, or the north star can't settle a choice that is hard to reverse | row | `{prefix} Blocked: north-star conflict: {choice or limit}. Options: {a} or {b}. Update plan/north-star.md or name an option.` |
 
 <!-- rule: stops-dependency-agent --> A new library or service is not a stop. Weigh it against the north star's limits and the pack's library standards. Record it in an ADR and add it to the `Approved dependencies` field of `design.md`. A library that breaks a north-star limit is a north-star conflict.

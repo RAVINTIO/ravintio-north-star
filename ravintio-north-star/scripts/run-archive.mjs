@@ -5,7 +5,8 @@
 //   Run from the repo root, after build-log-phase.mjs summary. The script:
 //   1. Refuses a feature id that the log header does not name, a missing
 //      plan/current/build-report.md, or a log that fails build-log-check.mjs. It also
-//      refuses a .md file in plan/current/ that holds a leftover {{gap}} (0000111, ADR-0082).
+//      refuses a .md file in plan/current/ that holds a leftover {{gap}} (0000111, ADR-0082),
+//      and a high-risk diff with no clear independent review (0000120, ADR-0090).
 //   2. Picks plan/_archive/{feature-id}-{date}/, with -2 and onwards when it exists.
 //   3. Writes the build report: the title, the run speed, a "## Phases" table from the log,
 //      the agent's sections from plan/current/build-report.md, and the workflow-metrics.mjs output.
@@ -71,6 +72,11 @@ if (gaps.length) refuse(`${gaps.join(', ')} ${gaps.length > 1 ? 'hold' : 'holds'
 
 const check = spawnSync(process.execPath, [join(HERE, 'build-log-check.mjs'), LOG], { encoding: 'utf8' });
 if (check.status !== 0) refuse(`build-log-check.mjs failed: ${check.stdout.trim().split('\n').join(' ')}`);
+
+// A high-risk diff needs a clear independent review. Outside a git repo with origin/main, no rating exists.
+const gate = spawnSync(process.execPath, [join(HERE, 'risk-rate.mjs'), 'gate'], { encoding: 'utf8' });
+if (gate.status === 1) refuse(`risk-rate.mjs gate failed: ${gate.stdout.trim().split('\n').join(' ')}`);
+if (gate.status !== 0) console.log(`Risk: not rated. ${gate.stderr.trim()}`);
 
 const speed = (log.match(/^\| Run speed \| `([a-z]+)` \|/m) ?? [])[1] ?? 'standard';
 const field = (block, name) => {

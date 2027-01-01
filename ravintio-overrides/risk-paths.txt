@@ -1,0 +1,5 @@
+# Paths that rate high in this repo, on top of the list in risk-rate.mjs.
+# The skill texts are the rules that the agent follows, so a change to them needs a fresh reviewer.
+ravintio-north-star/skills/**
+ravintio-north-star/templates/standard-boot.md
+ravintio-north-star/setup*
