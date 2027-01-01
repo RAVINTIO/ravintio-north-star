@@ -106,7 +106,7 @@ const roadmapText = read('plan/roadmap.md');
 const open = roadmapText.split('\n')
   .filter((l) => /^\|\s*\d+\s*\|/.test(l))
   .map((l) => l.split('|').map((c) => c.trim()))
-  .find((c) => c[2] !== fid && ['planned', 'active'].includes(c[5]));
+  .find((c) => c[2] !== fid && ['planned', 'active', 'waiting'].includes(c[5]));
 const goal = roadmapText.split('\n').find((l) => l.includes(`| ${fid} |`)).split('|')[4].trim();
 const version = versionOf('.')?.current;
 if (!version) refuse('product.yml has no version');

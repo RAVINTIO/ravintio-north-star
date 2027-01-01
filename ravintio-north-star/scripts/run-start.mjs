@@ -4,7 +4,7 @@
 // Usage: node run-start.mjs <feature-id> [--skills S] [--notes N]
 //   Run from the repo root. The script:
 //   1. Refuses an existing plan/current/, a feature id with no roadmap row, a row that
-//      is not "planned", or another "active" row.
+//      is not "planned", a row whose needs have not shipped (0000119), or another "active" row.
 //   2. Deletes a stale plan/.run-speed and any plan/.run-mode.
 //   3. Reads "speed" from plan/north-star.md. A missing or unknown value counts as standard.
 //   4. Runs build-log-phase.mjs init and open 0, so the P0 block opens before the baseline.
@@ -24,6 +24,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { archivesByStart } from './run-facts.mjs';
 import { isLow, lineOf, sizeRows } from './size-caps.mjs';
+import { openNeeds, rowsOf } from '../hooks/enforcement/roadmap-rows.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SPEEDS = ['standard', 'fast'];
@@ -87,6 +88,9 @@ if (rowIndex < 0) refuse(`no roadmap row for ${fid}`);
 const cells = lines[rowIndex].split('|');
 const status = cells[5].trim();
 if (status !== 'planned') refuse(`the ${fid} row is ${status}, not planned`);
+const allRows = rowsOf(roadmap);
+const needs = openNeeds(allRows.find((r) => r.id === fid) ?? { needs: [] }, allRows);
+if (needs.length) refuse(`${fid} needs ${needs.join(' and ')}, which has not shipped`);
 if (!/^## Change log\s*$/m.test(roadmap)) refuse(`${ROADMAP} has no "## Change log" section`);
 
 let speed = 'standard';

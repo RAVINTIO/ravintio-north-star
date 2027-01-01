@@ -61,4 +61,4 @@ Commit each real artifact at once.
 
 ## Escalation
 
-If a check still fails after 5 attempts, or an exception stop or north-star conflict applies, **STOP**. State what blocks the run and ask the human for direction. The stops are in `references/orchestrator-exception-stops.md` in the orchestrator skill. Settle every other open choice from the north star, prior ADRs, and good practice.
+If a check still fails after 5 attempts, or an exception stop or north-star conflict applies, **STOP** that row. The stops and their scope are in `references/orchestrator-exception-stops.md` in the orchestrator skill. Queue a row stop in `plan/decisions.md` and go on with a free row. On a loop stop, ask the human for direction. Settle every other open choice from the north star, prior ADRs, and good practice.

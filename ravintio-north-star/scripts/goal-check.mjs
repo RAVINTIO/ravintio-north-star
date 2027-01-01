@@ -10,6 +10,7 @@
 //     a failed check. The timeout is per check, 900 seconds by default.
 //   node goal-check.mjs achieve [--timeout seconds]
 //     Does the same. Then it sets "status: achieved" in plan/north-star.md if no check failed.
+//     A row that waits for the human holds it back (0000119).
 //   run and achieve exit 0 = each outcome passed, 1 = a check failed, 3 = no check failed but at
 //   least one outcome is unproven, because its check reads "human".
 // Exit 2 = no outcomes, a wrong call, or an unreadable file. No file changes then.
@@ -23,6 +24,7 @@ import { lstatSync, readFileSync, realpathSync, existsSync, writeFileSync } from
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cellsOf, decisionsOf, questionsOf, rowsOf } from '../hooks/enforcement/roadmap-rows.mjs';
 
 const NORTH = 'plan/north-star.md';
 const ROADMAP = 'plan/roadmap.md';
@@ -39,9 +41,6 @@ function read(path) {
   }
 }
 
-// The cells of a table row, with each escaped pipe restored.
-const cellsOf = (line) => line.trim().replace(/^\|/, '').split(/(?<!\\)\|/).map((c) => c.replace(/\\\|/g, '|').trim());
-
 /** The outcomes of a file's "## Outcomes" table: { id, text, check }. */
 export function outcomesOf(text) {
   const lines = text.split(/\r?\n/);
@@ -55,12 +54,6 @@ export function outcomesOf(text) {
     out.push({ id, text: outcome, check: check.replace(/^`+|`+$/g, '').trim() });
   }
   return out;
-}
-
-/** The roadmap rows: { id, outcome, status }. */
-export function rowsOf(text) {
-  return text.split(/\r?\n/).filter((l) => /^\|\s*\d+\s*\|/.test(l)).map(cellsOf)
-    .map((c) => ({ id: c[1], outcome: c[3] ?? '', status: (c[4] ?? '').replace(/`/g, '') }));
 }
 
 export const readOutcomes = (root = '.') => [...outcomesOf(read(join(root, NORTH))), ...outcomesOf(read(join(root, ROADMAP)))];
@@ -81,6 +74,11 @@ export function lintGoal(root = '.') {
     const serves = named(r.outcome);
     if (!serves.length) found.push(r.id + ' names no outcome');
     for (const id of serves) if (!ids.includes(id)) found.push(r.id + ' names ' + id + ', which does not exist');
+  }
+  for (const r of rows.filter((x) => OPEN.includes(x.status))) {
+    if (r.vague) found.push(r.id + ' needs something that names no feature id');
+    if (r.status === 'waiting' && !questionsOf(r, decisionsOf(read(join(root, 'plan/decisions.md')))).length) found.push(r.id + ' waits with no question in plan/decisions.md');
+    for (const id of r.needs) if (!rows.some((x) => x.id.startsWith(id + '-') && x.status !== 'dropped')) found.push(r.id + ' needs ' + id + ', which no open or shipped row holds');
   }
   for (const id of new Set(ids)) if (!rows.some((r) => r.status !== 'dropped' && named(r.outcome).includes(id))) found.push('no row serves ' + id);
   return found;
@@ -140,6 +138,11 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[
   const seconds = at < 0 ? 900 : Number(args[at + 1]);
   if (!(seconds > 0)) refuse('--timeout needs a number of seconds');
   if (command === 'achieve' && !read(NORTH)) refuse('cannot read ' + NORTH);
+  const held = rowsOf(read(ROADMAP)).filter((r) => r.status === 'waiting');
+  if (command === 'achieve' && held.length) {
+    for (const r of held) console.log('goal-check: ' + r.id + ' waits for the human, so the goal is open');
+    process.exit(1);
+  }
   const code = runChecks(outcomes, seconds);
   if (command === 'achieve' && code !== 1) setAchieved();
   process.exit(code);

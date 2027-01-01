@@ -94,6 +94,7 @@
 | [ADR-0086](adr/0086-no-clear-wait.md) | The loop never stops to ask for `/clear` | accepted |
 | [ADR-0087](adr/0087-steered-autonomy-rows.md) | Five bundle rows for steered autonomy | accepted |
 | [ADR-0088](adr/0088-goal-contract.md) | Outcomes with checks decide when a goal is achieved | accepted |
+| [ADR-0089](adr/0089-decision-queue.md) | A question for the human holds up one row, and the loop goes on | accepted |
 
 ## Status key
 

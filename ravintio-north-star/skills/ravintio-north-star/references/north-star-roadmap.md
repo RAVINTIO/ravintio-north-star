@@ -14,6 +14,7 @@ Skip to the opening brief if `plan/roadmap.md` exists and holds outcomes for the
    - Never weaken a check to make it pass. Log each change to a check in the change log, with its reason.
 2. Split the goal into features that each ship one visible outcome. Prefer thin vertical slices. Put the walking skeleton first.
    - <!-- rule: ns-bundle-rows --> Group them into bundles, one per row. A bundle holds about four features, or up to ten small fixes. Name each feature in the Outcome cell, after the id of the outcome it serves, as in `O1: a booking form`.
+   - <!-- rule: ns-row-needs --> If a row can't start before another one ships, end its Outcome cell with `(needs 0000118)`. Leave it out when the order is only a preference, so a row that waits holds up no more than it must.
    - Give a row to one feature alone only when later features need it merged first.
 3. Reserve one feature id per row with `node ravintio-north-star/scripts/reserve-id.mjs {count} --commit`.
 4. Write `plan/roadmap.md` from the template. Every row starts `planned`.
