@@ -30,4 +30,4 @@ summary: "The questions that only the human can answer."
   - B: No. The human reads the diff on the branch and decides
   - C: Drop the kit, and ship only the three first-run fixes
 - **Recommended:** A: only one low finding was open, and the branch now holds its fix with two tests
-- **Answer:**
+- **Answer:** "73s run as many reviews as you like." (the human in chat, 2027-01-01T21:07:46Z)
