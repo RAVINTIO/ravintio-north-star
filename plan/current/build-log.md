@@ -61,9 +61,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T15:29:29Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-01T21:09:53Z` |
+| Wall clock | `340` |
+| Wall clock (s) | `20424` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -85,3 +85,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, inline, none, 2027-01-01T21:09:08Z)
 - Done: U3 (docs, inline, none, 2027-01-01T21:09:08Z)
 - Tests run: full suite: 540 passed, 0 failed (2027-01-01T21:09:51Z)
+- Complete: P2 (2027-01-01T21:09:53Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T21:09:53Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- OS gap: local macos, CI ubuntu (2027-01-01T21:10:37Z)
+- Tests run: P3 suite in a clean clone: 538 passed, 0 failed, 2 skipped. Baseline failures: none new (2027-01-01T21:10:37Z)
+- Docs edit pass: 3 user-facing docs read, no change needed (2027-01-01T21:10:38Z)
