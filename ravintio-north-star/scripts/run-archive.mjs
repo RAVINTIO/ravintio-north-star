@@ -82,6 +82,10 @@ if (gate.status !== 0) {
   console.log(`Risk: not rated. ${gate.stderr.trim()}`);
 }
 
+// A green check must cover the product, because nobody reads the PR before the merge.
+const ci = spawnSync(process.execPath, [join(HERE, 'product-ci.mjs')], { encoding: 'utf8' });
+if (ci.status === 1) refuse(ci.stdout.trim());
+
 const speed = (log.match(/^\| Run speed \| `([a-z]+)` \|/m) ?? [])[1] ?? 'standard';
 const field = (block, name) => {
   const m = block.match(new RegExp(`^\\| ${name.replace(/[()]/g, '\\$&')} \\| \`?([^|\`]*?)\`? \\|`, 'm'));

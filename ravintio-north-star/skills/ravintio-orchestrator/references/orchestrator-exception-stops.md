@@ -23,7 +23,7 @@ After the human acts, the run resumes from the build log with no other question.
 
 | Exception | Scope | Message |
 |-----------|-------|---------|
-| A requirement or check still fails after 5 attempts. A failed CI check on the PR counts, and so does an independent review that is not clear after 3 rounds. | row | `P2 Implement: Blocked: {requirement or check} still fails after 5 attempts. Review the escalation and choose the next step.` (P3 uses `P3 Validate:`, P4 uses `P4 Ship:`) |
+| A requirement or check still fails after 5 attempts. A failed CI check on the PR counts, and so does a finding of the independent review that is still open after 3 fixes. | row | `P2 Implement: Blocked: {requirement or check} still fails after 5 attempts. Review the escalation and choose the next step.` (P3 uses `P3 Validate:`, P4 uses `P4 Ship:`) |
 | A destructive schema operation: drop column, drop table, or rename | row | `P2 Implement: Blocked: destructive schema change proposed at {path}. Approve or reject the migration proposal.` |
 | The P3 security review finds an unmitigated critical or high issue | row | `P3 Validate: Blocked: {n} unmitigated critical or high security findings. Approve a mitigation or accept the risk.` |
 | A push, PR creation, or merge fails, or no CI check run starts within 10 minutes | loop | `P4 Ship: Blocked: {command} failed with {exact error}. Fix the remote or the credentials, then tell the agent to retry.` (other phases use their own prefix) |

@@ -4,7 +4,7 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-31T20:32:02Z
+**Achieved:** 2027-01-01T21:36:40Z
 **North star:** `plan/north-star.md`
 
 ## Summary
@@ -36,6 +36,16 @@ The results:
 - The pair shows no proven fall in the mean from rows 47 to 56, because the spread is wider than the fall in 0000115.
 
 `plan/token-baseline.md` holds the baseline and each re-measure.
+
+On 2027-01-01, the human asked for a build partner that an experienced engineer steers and does not babysit. Rows 60 to 65 shipped it:
+
+- Outcomes with checks, which the loop must pass before it reports `achieved`.
+- A list of questions that holds up one row, and not the whole loop.
+- A risk rating for each diff, an independent review, and a revert PR for a broken `main`.
+- Notes from the human at any time, and a digest in one command.
+- A trial kit, and the fixes from eleven unattended trials.
+
+Each of the eleven trials built a working first version, and seven merged with no human. `plan/trials/2027-01-01-languages.md` holds the results. No trial has run since the fixes, and no trial used real GitHub.
 
 ## Shipped features
 
@@ -100,6 +110,12 @@ The results:
 | 57 | 0000115-remeasure-run-16 | Sixteenth re-measure run | [#76](https://github.com/RAVINTIO/ravintio-north-star/pull/76) | 0.58.0 |
 | 58 | 0000116-remeasure-run-17 | Seventeenth re-measure run | [#77](https://github.com/RAVINTIO/ravintio-north-star/pull/77) | 0.59.0 |
 | 59 | 0000117-no-clear-wait | No wait for `/clear` | [#78](https://github.com/RAVINTIO/ravintio-north-star/pull/78) | 0.60.0 |
+| 60 | 0000118-goal-contract | Goal contract | [#79](https://github.com/RAVINTIO/ravintio-north-star/pull/79) | 0.61.0 |
+| 61 | 0000119-decision-queue | Decision queue | [#80](https://github.com/RAVINTIO/ravintio-north-star/pull/80) | 0.62.0 |
+| 62 | 0000120-risk-and-recovery | Risk and recovery | [#81](https://github.com/RAVINTIO/ravintio-north-star/pull/81) | 0.63.0 |
+| 63 | 0000121-steering-and-digest | Steering and digest | [#82](https://github.com/RAVINTIO/ravintio-north-star/pull/82) | 0.64.0 |
+| 64 | 0000122-live-trial | Live trial kit | [#83](https://github.com/RAVINTIO/ravintio-north-star/pull/83) | 0.65.0 |
+| 65 | 0000123-unattended-trial | Unattended trials and their fixes | the PR of this report | 0.66.0 |
 
 ## Speed
 
@@ -135,6 +151,20 @@ Before the merge of row 58, the command printed these figures for the later rows
 
 Goal to merge: 4.8 hours across 8 runs
 Active: 1.6 hours. Ship share: 12%
+
+Before the merge of row 65, the command printed these figures for rows 60 to 65. Row 64 waited for the human for most of its idle time:
+
+| Run | Lead (min) | Active (min) | Idle (min) | Ship share |
+|-----|------------|--------------|------------|------------|
+| 0000118-goal-contract-2027-01-01 | 8 | 8 | 0 | 18% |
+| 0000119-decision-queue-2027-01-01 | 12 | 12 | 0 | 21% |
+| 0000120-risk-and-recovery-2027-01-01 | 21 | 21 | 0 | 7% |
+| 0000121-steering-and-digest-2027-01-01 | 16 | 16 | 0 | 10% |
+| 0000122-live-trial-2027-01-01 | 354 | 29 | 325 | 7% |
+| 0000123-unattended-trial-2027-01-01 | 14 | 14 | 0 | 2% |
+
+Goal to merge: 7.2 hours across 6 runs
+Active: 1.7 hours. Ship share: 9%
 
 ## Live proof
 
@@ -248,6 +278,13 @@ The 0000115 session measured rows 47 to 56 as a block. The 0000116 session repea
 | ADR-0084 | Live proof | agent |
 | ADR-0085 | Sourced language standards | agent |
 | ADR-0086 | No wait for a clear | agent |
+| ADR-0087 | Steered autonomy rows | agent |
+| ADR-0088 | Goal contract | agent |
+| ADR-0089 | Decision queue | agent |
+| ADR-0090 | Risk and recovery | agent |
+| ADR-0091 | Steering and digest | agent |
+| ADR-0092 | Live trial kit | agent |
+| ADR-0093 | Fixes from eleven unattended trials | agent, and the human for the review limit |
 
 ## Stops
 
@@ -257,11 +294,17 @@ The 0000115 session measured rows 47 to 56 as a block. The 0000116 session repea
 | between 0000068 and 0000062 | The agent ended its turn after the PR #18 merge while planned rows remained. The run sat idle from 23:36 to 00:07 UTC | The human asked for a status. The agent resumed and filed backlog 0000069 |
 | 0000096-remeasure-run-15 | GitHub rejected a P3 push with GH007, over email privacy. The run waited from 02:15 to 05:40 UTC | The human chose the `noreply` address. The agent set it for this repo and rewrote five unpushed commits |
 | between 0000115 and 0000116 | The skill told the agent to ask for `/clear` before a re-measure row. The run waited from 09:23 to 11:11 UTC | The human ran `/clear` and said to go on. They then asked the agent not to wait next time |
+| 0000122-live-trial | The independent review was not clear after 3 rounds, with one low finding | The human allowed more rounds in D-002. Round 4 was clear |
+| 0000123-unattended-trial | The harness refused the start of an unattended session | The human allowed it in D-001 |
 
 ## Open items
 
 - Backlog 0000104: `merge-guard` blocks read-only commands. A tested patch and its apply steps wait for the human.
 - `p0-draft.mjs` copied a stale run speed and renumbered a criterion in 0000116. `ship-draft.mjs` copied a stale sentence. Neither has a backlog entry.
+- The live copies in `.claude/hooks/` are older than the pack. The harness refused the copy, and the human installs them with `setup.sh claude-code`.
+- No revert has run on GitHub. Tests cover `revert-merge.mjs`.
+- No trial has used real GitHub, shipped two rows, or run with the fixes of row 65.
+- `product-ci.mjs` accepts two odd workflows that do not test an open PR, and it refuses a push filter that covers the feature branch.
 - Row 52 closed backlog 0000106 and 0000109.
 - Row 47 closed backlog 0000099, and row 48 closed backlog 0000097.
 

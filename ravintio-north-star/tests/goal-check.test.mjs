@@ -11,7 +11,7 @@ const OK = NODE + ' -e "process.exit(0)"';
 const BAD = NODE + ' -e "console.log(42); process.exit(1)"';
 const code = (c) => String.fromCharCode(96) + c + String.fromCharCode(96);
 
-function repo(t, { outcomes = [["O1", "It works", code(OK)]], rows = [["0000001-demo", "O1: a demo", "planned"]], north = "" } = {}) {
+function repo(t, { outcomes = [["O1", "It works", code(OK)]], rows = [["0000001-demo", "O1: a demo", "shipped"]], north = "" } = {}) {
   const dir = tempDir(t);
   mkdirSync(join(dir, "plan"), { recursive: true });
   writeFileSync(join(dir, "plan/north-star.md"), "---\nstatus: \"active\"\n---\n# North Star\n\n## Goal\n\nA demo.\n" + north);

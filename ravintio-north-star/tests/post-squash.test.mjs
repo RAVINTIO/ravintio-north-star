@@ -46,6 +46,15 @@ function records(dir, responses, args = [FID, "16", SHA, "--repo", REPO]) {
   return spawnSync(process.execPath, [join(PACK, "scripts/post-squash.mjs"), ...args], { cwd: dir, env, encoding: "utf8" });
 }
 
+test("0000123 req-003-closed-rows: AC-3 a row that achieve closed gets its PR link", () => {
+  const dir = fixture("shipped");
+  const r = records(dir, OK);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(files(dir)[0], /\| shipped \| \[#16\]\(/);
+  const linked = fixture("shipped", " [#9](https://github.com/acme/widget/pull/9) ");
+  assert.equal(records(linked, OK).status, 2, "a row with a link stays");
+});
+
 test("req-002-post-squash-records: the script writes the five records at the close time", () => {
   const dir = fixture();
   const r = records(dir, OK);

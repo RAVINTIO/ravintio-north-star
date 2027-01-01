@@ -35,8 +35,9 @@ import { checkMessage, checkText, RULES } from "../hooks/enforcement/prose-rules
 const DEFAULT_BASELINE = "plan/state/prose-baseline.json";
 const SCOPE_ROOTS = ["docs/", "ravintio-north-star/", "ravintio-overrides/", "plan/", "src/", ".github/"];
 const SCOPE_SKIP = ["plan/_archive/", "ravintio-north-star/tests/", "node_modules/", ".git/", "src/ravintio-north-star/tests/"];
-// The last two hold the words of the human, and no style rule may block those (ADR-0091).
-const SCOPE_SKIP_FILES = new Set(["CLAUDE.md", "AGENTS.md", "plan/steer.md", "plan/decisions.md"]);
+// These hold the words of the human, and no style rule may block those (ADR-0091, ADR-0093).
+const HUMAN_FILES = ["plan/steer.md", "plan/decisions.md", "plan/north-star.md"];
+const SCOPE_SKIP_FILES = new Set(["CLAUDE.md", "AGENTS.md", "plan/steer.md", "plan/decisions.md", "plan/north-star.md"]);
 
 function fail(message, code = 2) {
   process.stderr.write(`prose-check: ${message}\n`);
@@ -168,7 +169,7 @@ function runCheck(opts) {
 
   const baselineFile = path.resolve(opts.root, opts.baseline ?? DEFAULT_BASELINE);
   const baseline = readBaseline(baselineFile).files;
-  const files = opts.files ?? (opts.staged ? stagedFiles(opts.root) : listFiles(opts.root));
+  const files = opts.files?.filter((f) => !HUMAN_FILES.includes(f.replace(/^\.\//, ""))) ?? (opts.staged ? stagedFiles(opts.root) : listFiles(opts.root));
   let bad = 0;
   for (const rel of files) {
     const found = breachesOf(opts.root, rel);

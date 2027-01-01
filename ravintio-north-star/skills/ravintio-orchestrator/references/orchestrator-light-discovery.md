@@ -34,7 +34,7 @@ A light run still writes `discovery.md`, `design.md`, and the build log. The des
 - `## Product Layer`
 - `## Architecture Layer`
 - `## Engineering Layer`
-- `## Component Paths`
+- `## Component Paths`, with each start or test script at the repo root
 - `## Scope`
 - `## Assumptions`
 - `## Risks`
@@ -76,7 +76,7 @@ A light run follows this section from P1 to P4 in place of the four phase skills
 
 1. For each unit, write the failing test or check. Then run `node ravintio-north-star/scripts/build-log-mark.mjs RED {unit} -- {check command}`. A docs unit skips this line.
 2. Make the change. Then run the script with `GREEN {unit} -- {check command}`, which runs the check and logs a pass only. Then run it with `Done {unit} --class content --tier inline --effort none`.
-3. Copy each changed pack skill file to its `.claude/` path in the same commit.
+3. Copy each changed pack skill file to its `.claude/` path in the same commit. Before a new file in `docs/`, write its manifest in `docs/manifest/`. If no workflow runs the product tests, add one. `product-ci.mjs` checks it, and the archive refuses without one.
 4. Run `node ravintio-north-star/scripts/prose-check.mjs check --files {changed docs}` and `node ravintio-north-star/scripts/docs-check.mjs ship --base origin/main`.
 5. Run the full suite once in the foreground, with the command that `baseline-command.mjs` prints.
 6. Log `Tests run: REQ-{nnn}: {checks}` and `Tests run: full suite: {n} passed, {m} failed` with `build-log-phase.mjs line`. The script adds the time.
@@ -94,6 +94,8 @@ A light run follows this section from P1 to P4 in place of the four phase skills
 7. Commit each report on its own.
 
 ### P4: Ship
+
+Open P4 before you commit `build-report.md`. The `pre-commit` hook refuses an earlier commit. You can draft it while the reviewer works, if the draft stays outside the repo.
 
 1. If a like run exists, run `node ravintio-north-star/scripts/ship-draft.mjs {feature-id} --from {like run}`. Fix each `Review:` line in the changelog and `build-report.md`. Source each build report fact from the build log.
 2. Log `Self-corrections: {n}`. Then run `build-log-phase.mjs summary --self-corrections {n}` and `node ravintio-north-star/scripts/build-log-check.mjs plan/current/build-log.md`.
