@@ -11,7 +11,7 @@ description: Owns the RAVINTIO North Star outer loop. Turns the human's north st
 
 ## Hard Limits
 
-1. **The north star is the only human input.** Ask the human nothing else. Settle each open choice from the north star, prior ADRs, and good practice, and record it in an ADR.
+1. **The north star is the only routine human input.** A question from an exception stop waits in `plan/decisions.md`. Settle each open choice from the north star, prior ADRs, and good practice, and record it in an ADR.
 2. **One bundle at a time.** A roadmap row is a bundle with one branch and one PR. Never start a row while another one is `active`.
 3. **The roadmap lands first.** Write and commit `plan/roadmap.md` before the first P0.
 4. **Merge only through the two allowed shapes** in `merge-guard`, and only after a clean P3 and green CI.
@@ -23,6 +23,7 @@ description: Owns the RAVINTIO North Star outer loop. Turns the human's north st
 |--------------------|------------|
 | When `plan/roadmap.md` does not exist, or a goal starts | `references/north-star-roadmap.md` |
 | When you need the loop as a diagram | `references/north-star-loop-diagram.md` |
+| On a row stop, an answer from the human, or no free row | `references/north-star-decisions.md` |
 | Before you write `plan/north-star.md`, `plan/roadmap.md`, or `plan/north-star-report.md` | `references/north-star-files.md` |
 
 ## Loop
@@ -47,7 +48,7 @@ If `plan/roadmap.md` does not exist, follow `references/north-star-roadmap.md`.
 
 1. Read `plan/roadmap.md` again. Then follow `## Before the next bundle` in `references/north-star-files.md`.
 2. If a row is `active`, resume it. Hand it to the orchestrator's resume detection.
-3. Otherwise take the first `planned` row. If none remains, go to Step 6.
+3. <!-- rule: ns-free-row --> Otherwise run `node ravintio-north-star/scripts/decision-queue.mjs next`, and take the row it prints. If it exits 3, follow `references/north-star-decisions.md`. If it exits 4, go to Step 6.
 4. Before the start, check the row against the north star's Limits. If it breaks one, take the north-star conflict stop.
 5. Run `node ravintio-north-star/scripts/run-start.mjs {feature-id}` and commit the paths it prints.
 
@@ -82,7 +83,7 @@ Go back to Step 3.
 
 ### Step 6: Loop end
 
-When no `planned` or `active` row remains beside the current one, do this in its P4, after the archive and before the push. Run `node ravintio-north-star/scripts/goal-next.mjs`. If it exits 0, follow `## Next goal` in `references/north-star-files.md`. If it exits 3:
+Do this when no `planned` or `active` row remains beside the current one, and no row waits. Do it in P4 of that row, after the archive and before the push. Run `node ravintio-north-star/scripts/goal-next.mjs`. If it exits 0, follow `## Next goal` in `references/north-star-files.md`. If it exits 3:
 
 1. <!-- rule: ns-proven-goal --> Run `node ravintio-north-star/scripts/goal-check.mjs achieve`. It sets `status: achieved` only when no outcome check fails. If it exits 1, add a row that fixes the named outcome, and go back to Step 3 after the merge. If 2 such rows fail for one outcome, stop.
 2. Write `plan/north-star-report.md` from the template. Source every row from the roadmap, the archives, `docs/adr/`, and the backlog. Never infer a number. List each `unproven` outcome under its open items.

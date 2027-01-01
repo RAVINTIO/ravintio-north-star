@@ -70,3 +70,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2027-01-01T14:28:52Z)
+- RED: U2 (2027-01-01T14:28:54Z)
+- RED: U3 (2027-01-01T14:28:56Z)
+- RED: U4 (2027-01-01T14:28:58Z)
+- GREEN: U1 (2027-01-01T14:31:29Z)
+- GREEN: U2 (2027-01-01T14:31:33Z)
+- GREEN: U3 (2027-01-01T14:31:42Z)
+- GREEN: U4 (2027-01-01T14:31:45Z)
+- Rework: REQ-004 (U1): the independent review found a stale base after a second stop, and answer steps that failed in git (2027-01-01T14:34:09Z)
+- RED: U1 (2027-01-01T14:34:13Z)
+- Independent review: 7 findings, all fixed. 6 had a proof in a scratch repo (2027-01-01T14:34:53Z)
+- GREEN: U1 rework (docs, 2027-01-01T14:34:58Z)
+- GREEN: U5 (docs, 2027-01-01T14:34:58Z)
+- Done: U1 (code, inline, none, 2027-01-01T14:34:58Z)
+- Done: U2 (code, inline, none, 2027-01-01T14:34:59Z)
+- Done: U3 (code, inline, none, 2027-01-01T14:34:59Z)
+- Done: U4 (content, inline, none, 2027-01-01T14:34:59Z)
+- Done: U5 (docs, inline, none, 2027-01-01T14:34:59Z)
+- Tests run: REQ-001 to REQ-004: decision-queue.test.mjs (2027-01-01T14:35:32Z)
+- Tests run: full suite: 494 passed, 0 failed (2027-01-01T14:35:32Z)

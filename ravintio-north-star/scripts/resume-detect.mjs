@@ -16,6 +16,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { answeredRow, decisionsOf, freeRow, rowsOf } from "../hooks/enforcement/roadmap-rows.mjs";
 
 const root = process.argv[2] || process.cwd();
 const p = (...parts) => join(root, ...parts);
@@ -126,7 +127,14 @@ try {
         .map((c) => ({ id: c[2], status: c[5] }));
       const name = (r) => (idOk.test(r.id) ? r.id : "unreadable");
       const active = rows.find((r) => r.status === "active");
-      const planned = rows.find((r) => r.status === "planned");
+      // A planned row counts only when its needs have shipped (ADR-0089).
+      const all = rowsOf(roadmap);
+      const planned = freeRow(all);
+      const decisions = decisionsOf(read(p("plan", "decisions.md")) ?? "");
+      const open = decisions.filter((d) => !d.answer);
+      if (open.length) out.push(`decisions waiting: ${open.length}`);
+      const answered = answeredRow(all, decisions);
+      if (answered) out.push(`roadmap: answered: ${name(answered)}`);
       // An active row with an archive and no open run is past the archive step (ADR-0080). Its records
       // wait for the next bundle, or its PR has not merged yet. The skill checks which one with GitHub.
       const archived = active && !artifacts && idOk.test(active.id) &&
@@ -134,6 +142,7 @@ try {
       if (archived) out.push(`roadmap: records pending: ${active.id}`);
       if (active && !archived) out.push(`roadmap: feature active: ${name(active)}`);
       else if (planned) out.push(`roadmap: next feature: ${name(planned)}`);
+      else if (all.some((r) => ["planned", "waiting"].includes(r.status))) out.push("roadmap: no free feature");
       else out.push("roadmap: no planned feature");
     }
   }

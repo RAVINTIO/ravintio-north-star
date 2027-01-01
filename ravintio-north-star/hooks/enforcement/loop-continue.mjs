@@ -11,6 +11,10 @@
  * plan/current/pause.md, and plan/current/park.md. Every path exits 0.
  * Backticks, asterisks, and underscores in that line do not count (ADR-0076).
  *
+ * A phase line with Blocked: gets one block while another planned row is free, because the
+ * question can wait in plan/decisions.md (0000119, ADR-0089). A Supervise: line and a
+ * credential stop pass at once, and a second try of any stop passes.
+ *
  * A launched background subagent with no task notification yet also lets
  * the stop through, so a wait costs no extra response (0000076, ADR-0061).
  *
@@ -22,11 +26,15 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { readStdin } from "./read-stdin.mjs";
+import { freeRow, rowsOf } from "./roadmap-rows.mjs";
 
 const OPEN_STATUSES = ["planned", "active"];
 
 // Matches a status line that opens with Blocked: or Question:.
 const STOP_LINE = /^(?:\d{2}:\d{2} )?(?:P[0-4] [A-Za-z]+|Supervise): (?:Blocked|Question):/;
+
+// Matches a stop that one phase of one row raised.
+const ROW_STOP = /^(?:\d{2}:\d{2} )?P[0-4] [A-Za-z]+: Blocked:/;
 
 // Reads CRLF and LF files alike.
 function normaliseLines(text) {
@@ -147,7 +155,16 @@ try {
   const given = input?.last_assistant_message;
   const reply = typeof given === "string" && given.trim() ? given : transcriptReply(input?.transcript_path);
   const firstLine = (reply.split("\n").find((l) => l.trim() !== "") ?? "").replace(/[`*_]/g, "").trim();
-  if (STOP_LINE.test(firstLine)) process.exit(0);
+  if (STOP_LINE.test(firstLine)) {
+    const free = ROW_STOP.test(firstLine) && !/credential/i.test(firstLine) ? freeRow(rowsOf(readFileSync(roadmapPath, "utf-8"))) : null;
+    if (free) {
+      const reason =
+        `[RAVINTIO] Loop continue: roadmap row ${free.id} is free. If the stop concerns one row only, queue the question ` +
+        "with decision-queue.mjs, as north-star-decisions.md sets, and go on with that row. If it stops every row, repeat the Blocked: line.";
+      process.stdout.write(JSON.stringify({ decision: "block", reason }));
+    }
+    process.exit(0);
+  }
   if (pendingSubagent(input?.transcript_path)) process.exit(0);
 
   const reason =
