@@ -61,9 +61,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T14:19:43Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-01T14:23:38Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `235` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -85,3 +85,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001, REQ-002, and REQ-003: goal-check.test.mjs (2027-01-01T14:22:52Z)
 - Tests run: REQ-004: draft-gaps.test.mjs, size-caps.test.mjs (2027-01-01T14:22:52Z)
 - Tests run: full suite: 472 passed, 0 failed (2027-01-01T14:22:53Z)
+- Complete: P2 (2027-01-01T14:23:38Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T14:23:38Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- OS gap: local macos, CI ubuntu (2027-01-01T14:24:11Z)
+- Tests run: P3 suite in a clean clone: 470 passed, 0 failed, 2 skipped. Baseline failures: none new (2027-01-01T14:24:11Z)
+- Docs edit pass: inline, 1 cycle, prose-check exit 0 (2027-01-01T14:24:11Z)
