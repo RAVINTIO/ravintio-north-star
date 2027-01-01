@@ -135,7 +135,7 @@ function closeRows() {
   if (!open.length) return;
   const now = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const lines = text.replace(/\n+$/, '').split('\n').map((l) => (/^\|\s*\d+\s*\|/.test(l) && open.includes(cellsOf(l)[1]) ? l.replace(/\| *`?active`? *\|([^|]*\|\s*)$/, '| shipped |$1') : l));
-  for (const id of open) lines.push('- ' + now + ': ' + id + ' set to shipped (each outcome passed, and the merge adds the PR link).');
+  for (const id of open) lines.push('- ' + now + ': ' + id + ' set to shipped (no outcome check failed, and the merge adds the PR link).');
   writeFileSync(ROADMAP, lines.join('\n') + '\n');
   console.log('goal-check: ' + open.join(', ') + ' set to shipped');
 }

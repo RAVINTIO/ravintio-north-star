@@ -73,10 +73,18 @@ test("req-003-closed-rows: AC-1 achieve closes the archived row", (t) => {
   assert.equal(r.status, 0, r.stdout + r.stderr);
   const map = readFileSync(join(dir, "plan/roadmap.md"), "utf8");
   assert.ok(map.includes(ROW("shipped")));
-  assert.match(map, /: 0000001-demo set to shipped \(each outcome passed, and the merge adds the PR link\)\.\n$/);
+  assert.match(map, /: 0000001-demo set to shipped \(no outcome check failed, and the merge adds the PR link\)\.\n$/);
   assert.match(readFileSync(join(dir, "plan/north-star.md"), "utf8"), /^status: "achieved"$/m);
   const prose = runScript("scripts/prose-check.mjs", ["check", "--files", "plan/roadmap.md"], { cwd: dir });
   assert.equal(prose.status, 0, "the new line follows the prose rules: " + prose.stdout);
+});
+
+test("req-003-closed-rows: a human outcome closes the row, and the line claims no pass", (t) => {
+  const dir = goalRepo(t, ROW("active"), ARCHIVED);
+  const path = join(dir, "plan/roadmap.md");
+  writeFileSync(path, readFileSync(path, "utf8").replace(/\| O1 \| It works \| [^|]* \|/, "| O1 | It works | human |"));
+  assert.equal(runScript("scripts/goal-check.mjs", ["achieve"], { cwd: dir }).status, 3);
+  assert.match(readFileSync(path, "utf8"), /set to shipped \(no outcome check failed, /);
 });
 
 test("req-003-closed-rows: AC-2 a row with no archive, or a planned row, keeps the goal open", (t) => {
