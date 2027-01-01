@@ -52,7 +52,7 @@ If `plan/roadmap.md` does not exist, follow `references/north-star-roadmap.md`.
 4. Before the start, check the row against the north star's Limits. If it breaks one, take the north-star conflict stop.
 5. Run `node ravintio-north-star/scripts/run-start.mjs {feature-id}` and commit the paths it prints.
 
-Answer a mid-run message with a status line, then go on in the same turn. The `loop-continue` Stop hook blocks any other stop. Never stop to ask for `/clear`. A re-measure row also starts in the same session, and its record notes how the session began.
+<!-- rule: ns-steering --> Answer a mid-run message with a status line, then go on in the same turn. If it concerns later work, or a script prints `Steering notes`, follow `references/north-star-steering.md`. If the human asks how things stand, run `node ravintio-north-star/scripts/digest.mjs`. The `loop-continue` Stop hook blocks any other stop. Never stop to ask for `/clear`. A re-measure row also starts in the same session, and its record notes how the session began.
 
 ### Step 4: Run the feature
 

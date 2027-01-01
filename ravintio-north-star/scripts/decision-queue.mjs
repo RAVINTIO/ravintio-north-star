@@ -26,6 +26,8 @@
 
 import { existsSync, lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { checkText } from '../hooks/enforcement/prose-rules.mjs';
+import { steerLines } from './steer.mjs';
 import { answeredRow, decisionsOf, freeRow, questionsOf, rowsOf } from '../hooks/enforcement/roadmap-rows.mjs';
 
 const ROADMAP = 'plan/roadmap.md';
@@ -89,6 +91,11 @@ if (command === 'ask') {
   const id = names[0];
   if (!id) refuse('no feature id');
   for (const name of ['kind', 'question', 'options', 'recommend']) if (!flags[name]) refuse('--' + name + ' is missing');
+  // prose-check.mjs leaves out the file, because it holds the words of the human.
+  for (const name of ['question', 'options', 'recommend']) {
+    const breaches = checkText(flags[name]);
+    if (breaches.length) refuse('--' + name + ': ' + breaches.map((b) => b.rule + ': ' + b.detail).join(' / '));
+  }
   if (!KINDS.includes(flags.kind)) refuse('--kind must be one of ' + KINDS.join(', '));
   const options = flags.options.split('|').map((o) => o.trim()).filter(Boolean);
   if (options.length < 2) refuse('--options needs at least two options, with "|" between them');
@@ -120,6 +127,8 @@ if (command === 'ask') {
   for (const d of waiting) console.log(lineOf(d));
   if (!waiting.length) console.log('decision-queue: nothing waits for the human');
 } else if (command === 'next') {
+  // A note can change which row comes next, so it prints first (0000121, ADR-0091).
+  for (const l of steerLines()) console.log(l);
   const busy = rows.find((r) => r.status === 'active');
   const ready = answeredRow(rows, decisions);
   const free = freeRow(rows);

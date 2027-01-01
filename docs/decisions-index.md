@@ -96,6 +96,7 @@
 | [ADR-0088](adr/0088-goal-contract.md) | Outcomes with checks decide when a goal is achieved | accepted |
 | [ADR-0089](adr/0089-decision-queue.md) | A question for the human holds up one row, and the loop goes on | accepted |
 | [ADR-0090](adr/0090-risk-and-recovery.md) | A risky diff needs a fresh reviewer, and a broken main gets a revert | accepted |
+| [ADR-0091](adr/0091-steering-and-digest.md) | The human steers with notes and reads one digest | accepted |
 
 ## Status key
 

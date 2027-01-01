@@ -29,5 +29,6 @@ Skip to the opening brief if `plan/roadmap.md` exists and holds outcomes for the
 - each outcome with its check
 - the bundles in order
 - each assumption that is costly to reverse, with what the agent does if nobody objects
+- how to steer: a line in `plan/steer.md` or a chat message, and `digest.mjs` for the state
 
 Write the same assumptions under `## Assumptions` in the roadmap. A reply from the human changes the roadmap before the next row starts.

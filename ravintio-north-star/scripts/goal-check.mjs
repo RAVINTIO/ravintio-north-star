@@ -10,7 +10,7 @@
 //     a failed check. The timeout is per check, 900 seconds by default.
 //   node goal-check.mjs achieve [--timeout seconds]
 //     Does the same. Then it sets "status: achieved" in plan/north-star.md if no check failed.
-//     A row that waits for the human holds it back (0000119).
+//     A row that waits for the human holds it back (0000119), and so does an open note (0000121).
 //   run and achieve exit 0 = each outcome passed, 1 = a check failed, 3 = no check failed but at
 //   least one outcome is unproven, because its check reads "human".
 // Exit 2 = no outcomes, a wrong call, or an unreadable file. No file changes then.
@@ -24,6 +24,7 @@ import { lstatSync, readFileSync, realpathSync, existsSync, writeFileSync } from
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { notesOf, readSteer } from './steer.mjs';
 import { cellsOf, decisionsOf, questionsOf, rowsOf } from '../hooks/enforcement/roadmap-rows.mjs';
 
 const NORTH = 'plan/north-star.md';
@@ -141,6 +142,11 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[
   const held = rowsOf(read(ROADMAP)).filter((r) => r.status === 'waiting');
   if (command === 'achieve' && held.length) {
     for (const r of held) console.log('goal-check: ' + r.id + ' waits for the human, so the goal is open');
+    process.exit(1);
+  }
+  const notes = command === 'achieve' ? notesOf(readSteer() ?? '') : [];
+  if (notes.length) {
+    for (const n of notes) console.log('goal-check: the note ' + n.id + ' is open: ' + n.text);
     process.exit(1);
   }
   const code = runChecks(outcomes, seconds);

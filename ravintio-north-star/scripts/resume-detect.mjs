@@ -16,6 +16,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { notesOf } from "./steer.mjs";
 import { answeredRow, decisionsOf, freeRow, rowsOf } from "../hooks/enforcement/roadmap-rows.mjs";
 
 const root = process.argv[2] || process.cwd();
@@ -116,6 +117,8 @@ try {
     out.push("north star achieved");
   } else {
     out.push("north star active");
+    const notes = notesOf(read(p("plan", "steer.md")) ?? "");
+    if (notes.length) out.push(`steering notes: ${notes.length}`);
     const roadmap = read(p("plan", "roadmap.md"));
     if (roadmap === null) {
       out.push("no roadmap");

@@ -18,7 +18,7 @@ flowchart LR
 - The agent confirms each design against the north star. `gate-write` blocks code until it does.
 - Every agent choice gets an ADR with `**Decided by:** agent`.
 - `merge-guard` allows the agent's merge in two exact squash-merge shapes and blocks every other merge.
-- The loop stops only for an exception stop or a north-star conflict.
+- A question that only the human can answer holds up its own row. The loop goes on with the others.
 
 ## Start
 
@@ -27,6 +27,12 @@ flowchart LR
 3. Open Claude Code and say "Run the RAVINTIO North Star loop."
 
 See [getting-started.md](getting-started.md) for the full steps and [pipeline-reference.md](pipeline-reference.md) for the phases.
+
+## Steer and review
+
+- To steer, write a line in `plan/steer.md` in your own words, or say it in chat. The agent reads it at the next phase and records what it did.
+- To read the state, run `node ravintio-north-star/scripts/digest.mjs --since 24h`. It prints what waits for you, what is worth a look, and what shipped.
+- To answer a question, write after `**Answer:**` in `plan/decisions.md`, or reply in chat. Other work goes on in the meantime.
 
 ## Tests
 
