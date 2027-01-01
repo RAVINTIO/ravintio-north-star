@@ -17,7 +17,7 @@ summary: "The questions that only the human can answer."
   - B: No. The human runs the command of trial.mjs setup instead, and the agent judges the result
   - C: Drop the trial. Outcome O5 leaves the goal
 - **Recommended:** A: it is the only proof that the loop goes on alone in a new repo
-- **Answer:**
+- **Answer:** "Sound good. Give me very clear steps." (the human in chat, 2027-01-01T18:56:52Z)
 
 ## D-002: The review of the trial kit is not clear after 3 rounds. May it go to a fourth round?
 
