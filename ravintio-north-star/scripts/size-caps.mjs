@@ -7,7 +7,7 @@
 //   - the six main skill bodies (ADR-0043)
 //   - the boot template (ADR-0046)
 //   - each doc with a words limit in docs/manifest/
-//   --low  prints only a text with less than 5% room, or over its cap.
+//   --low  prints only a text with 5% room or less, or over its cap.
 //
 // run-start.mjs prints the --low lines, so the agent sees a tight cap before the first edit.
 // The size tests import the caps from here. Exit 1 when a text is over its cap, else 0.
@@ -69,7 +69,7 @@ export function sizeRows(root = '.') {
   return rows;
 }
 
-export const isLow = (row) => row.cap - row.size < row.cap * LOW_SHARE;
+export const isLow = (row) => row.cap - row.size <= row.cap * LOW_SHARE;
 
 const n = (value) => value.toLocaleString('en-US');
 export function lineOf({ name, size, cap, unit }) {

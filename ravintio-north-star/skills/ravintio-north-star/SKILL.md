@@ -21,7 +21,7 @@ description: Owns the RAVINTIO North Star outer loop. Turns the human's north st
 
 | Before you act on… | Read first |
 |--------------------|------------|
-| When `plan/roadmap.md` does not exist | `references/north-star-roadmap.md` |
+| When `plan/roadmap.md` does not exist, or a goal starts | `references/north-star-roadmap.md` |
 | When you need the loop as a diagram | `references/north-star-loop-diagram.md` |
 | Before you write `plan/north-star.md`, `plan/roadmap.md`, or `plan/north-star-report.md` | `references/north-star-files.md` |
 
@@ -39,7 +39,9 @@ Run `node ravintio-north-star/scripts/resume-detect.mjs`. Act on its north-star 
 
 ### Step 2: Write the roadmap
 
-Skip this step if `plan/roadmap.md` exists. Otherwise follow `references/north-star-roadmap.md`.
+If `plan/roadmap.md` does not exist, follow `references/north-star-roadmap.md`.
+
+<!-- rule: ns-goal-lint --> Before the first row of each goal, run `node ravintio-north-star/scripts/goal-check.mjs lint`. Fix each finding in the roadmap. Then print the opening brief from `references/north-star-roadmap.md`, and go on in the same turn.
 
 ### Step 3: Pick the next feature
 
@@ -82,8 +84,8 @@ Go back to Step 3.
 
 When no `planned` or `active` row remains beside the current one, do this in its P4, after the archive and before the push. Run `node ravintio-north-star/scripts/goal-next.mjs`. If it exits 0, follow `## Next goal` in `references/north-star-files.md`. If it exits 3:
 
-1. Write `plan/north-star-report.md` from the template. Source every row from the roadmap, the archives, `docs/adr/`, and the backlog. Never infer a number.
-2. Set `status: achieved` in `plan/north-star.md`.
+1. <!-- rule: ns-proven-goal --> Run `node ravintio-north-star/scripts/goal-check.mjs achieve`. It sets `status: achieved` only when no outcome check fails. If it exits 1, add a row that fixes the named outcome, and go back to Step 3 after the merge. If 2 such rows fail for one outcome, stop.
+2. Write `plan/north-star-report.md` from the template. Source every row from the roadmap, the archives, `docs/adr/`, and the backlog. Never infer a number. List each `unproven` outcome under its open items.
 3. Commit both, then go on with P4.
 4. After the merge, follow `## Downloadable report` in `references/north-star-files.md`.
 5. Print `hh:mm Supervise: Complete: north star achieved. Report: plan/north-star-report.md` and stop.

@@ -33,7 +33,7 @@ The `loop-continue.mjs` Stop hook blocks a stop while a roadmap row is open, unl
 
 The files in `plan/` and `docs/` carry all run state. The agent commits each artifact at every bookend. After a compaction or `/clear`, resume detection reads them. The loop never requests one (ADR-0086).
 
-`run-start.mjs` sets the roadmap row to `active`, writes the sentinels, and opens the P0 block before the baseline runs. It prints the P0 facts and any `p0-draft.mjs` command, which drafts P1 and P3 with `--phase`. `ship-draft.mjs` drafts the P4 records and the PR request. `run-facts.mjs` feeds both drafts current facts. A draft marks a gap for any other fact. `build-log-mark.mjs` runs each unit's check and logs its markers under a lock. `build-log-phase.mjs confirm` writes the design stamp, and `next` changes phase. `goal-next.mjs` starts queued goals, and `lead-time.mjs` times each run. `ci-lanes.mjs` measures CI jobs and reads the nightly run. `run-archive.mjs` checks the log and archives the run. Before the squash, `ci-wait.mjs checks` waits for green CI. After the squash, `post-squash.mjs` writes the merge records and closes the P4 block. The north-star skill commits these records on the next bundle's branch (ADR-0080).
+`run-start.mjs` sets the roadmap row to `active`, writes the sentinels, and opens the P0 block before the baseline runs. It prints the P0 facts and any `p0-draft.mjs` command, which drafts P1 and P3 with `--phase`. `ship-draft.mjs` drafts the P4 records and the PR request. `run-facts.mjs` feeds both drafts current facts. A draft marks a gap for any other fact. `build-log-mark.mjs` runs each unit's check and logs its markers under a lock. `build-log-phase.mjs confirm` writes the design stamp, and `next` changes phase. `goal-next.mjs` starts queued goals. `goal-check.mjs` runs the outcome checks and sets `achieved` only when none fails. `lead-time.mjs` times each run. `ci-lanes.mjs` measures CI jobs and reads the nightly run. `run-archive.mjs` checks the log and archives the run. Before the squash, `ci-wait.mjs checks` waits for green CI. After the squash, `post-squash.mjs` writes the merge records and closes the P4 block. The north-star skill commits these records on the next bundle's branch (ADR-0080).
 
 CI runs the pack suite in the `pack-tests` job on every open or updated PR and every push. Tests of this repo's own files skip in a consumer repo, and one test runs the suite in one (ADR-0064). The CI cleanup job deletes the session branch when a PR closes. The north-star skill waits for that run to end with `ci-wait.mjs close`, then runs `branch-reset.mjs`.
 
@@ -70,11 +70,6 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 - ADR-0008: feature branches, and host session branches with a reset.
 - ADR-0009: stops only for real risks or a north-star conflict.
 - ADR-0010: the loop ends with a report.
-- ADR-0011: CI allows the host PR footer on cloud session branches only.
 - ADR-0046: skill bodies and the boot template hold rules and steps only. ADRs keep the reasons.
-- ADR-0049 to ADR-0072: review fixes and token cuts, such as one short light-run section.
 - ADR-0079 and ADR-0080: bundles, and the build-speed rules that the pack applies itself.
-- ADR-0081: the goal move.
-- ADR-0082: tested markers and marked draft gaps.
-- ADR-0083: size warnings, and plans that name living docs.
-- ADR-0084: nightly Windows and macOS runs.
+- ADR-0088: outcome checks decide when the loop reports a goal as achieved.

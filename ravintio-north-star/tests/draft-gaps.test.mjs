@@ -176,3 +176,30 @@ test("req-003-fresh-drafts: AC-3 the archive refuses a gap and changes no file",
   assert.equal(existsSync(join(dir, "plan/_archive")), false);
   assert.deepEqual(readdirSync(join(dir, "plan/current")).sort(), ["build-log.md", "build-report.md", "requirements"]);
 });
+
+// req-004-draft-and-size-fixes (0000118, ADR-0088).
+test("req-004-draft-and-size-fixes: AC-1 a criterion number stays, and a speed comparison is a gap", (t) => {
+  const section = (id, p0) => "## Re-measure: " + id + "\n\n| Phase | a | b | c | Total | Responses |\n|--|--|--|--|--|--|\n| P0 | 1 | 1 | 1 | 100 | " + p0 + " |\n| Total | 1 | 1 | 1 | 1000 | 10 |\n\n";
+  const files = {
+    "design.md": "# Design\n\n- AC-3: Its notes compare the P0 response count with the 3 in 0000002.\n- The run speed differs. This run is `fast`, and 0000002 was `standard`.\n",
+  };
+  const dir = repo(t, files);
+  put(dir, "plan/token-baseline.md", section("0000002-demo-run", 3) + section(OLD, 5));
+  draft(dir, "0");
+  const design = read(dir, "design.md");
+  assert.match(design, /AC-3: Its notes compare the P0 response count with the 5 in 0000004\./);
+  assert.doesNotMatch(design, /`standard`/);
+  assert.match(design, /\{\{gap: how the run speeds compare\}\}/);
+});
+
+test("req-004-draft-and-size-fixes: AC-2 the ship draft gaps a sentence on the order of a pair", (t) => {
+  const dir = repo(t, {});
+  put(dir, "plan/changelog/" + OLD + "-2026-12-01.md", "# Changelog (" + OLD + ", 01 Dec 2026)\n\n**Feature:** Demo\n**Version:** 0.6.0\n**PR:** pending\n\n## Why\n\nThe goal asks for two runs. This run is the first of the pair.\n");
+  put(dir, ARCHIVE + "/note.md", "x\n");
+  const r = runScript("scripts/ship-draft.mjs", [NEW, "--from", ARCHIVE], { cwd: dir });
+  assert.equal(r.status, 0, r.stderr);
+  const name = readdirSync(join(dir, "plan/changelog")).find((f) => f.startsWith(NEW));
+  const text = readFileSync(join(dir, "plan/changelog", name), "utf8");
+  assert.match(text, /The goal asks for two runs\. \{\{gap: the place of this run in its pair\}\}/);
+  assert.match(r.stdout, /Review: .*the place of this run/);
+});

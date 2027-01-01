@@ -10,7 +10,7 @@ import { PACK } from "./helpers.mjs";
 const read = (p) => readFileSync(join(PACK, p), "utf8");
 
 test("req-001-workflow-review: the skill names its sources and checks, and files entries", () => {
-  const t = read("skills/ravintio-workflow-review/SKILL.md");
+  const t = read("skills/ravintio-workflow-review/SKILL.md") + read("skills/ravintio-workflow-review/references/review-sources.md");
   assert.match(t, /^---\nname: ravintio-workflow-review\ndescription: .+\n/);
   for (const source of ["build-log.md", "build-report.md", "plan/changelog/", "docs/adr/", "CI duration", "plan/backlog/"]) {
     assert.ok(t.includes(source), `the skill names ${source}`);

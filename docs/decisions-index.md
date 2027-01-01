@@ -78,21 +78,22 @@
 | [ADR-0070](adr/0070-meter-loop-tail.md) | The meter takes --until now, and the report meters the loop tail | accepted |
 | [ADR-0071](adr/0071-subagent-live-check.md) | A run waits on a real background subagent, and a test keeps the real line shapes | accepted |
 | [ADR-0072](adr/0072-light-run-section.md) | A light run reads one short section for P1 to P4 in place of the four phase skills | accepted |
-| [ADR-0073](adr/0073-remeasure-draft.md) | One script writes the re-measure record, the report update, and the loop-end PR body from the meter output | accepted |
-| [ADR-0074](adr/0074-p0-fresh-facts.md) | The P0 draft takes the comparison runs and the P0 target from `plan/token-baseline.md` | accepted |
+| [ADR-0073](adr/0073-remeasure-draft.md) | One script writes the re-measure record and the loop-end PR body | accepted |
+| [ADR-0074](adr/0074-p0-fresh-facts.md) | The P0 draft takes its comparison facts from `plan/token-baseline.md` | accepted |
 | [ADR-0075](adr/0075-meter-synthetic-records.md) | The token meter skips the zero-token records that the harness writes | accepted |
-| [ADR-0076](adr/0076-message-times.md) | The Stop hook checks the time on every message of a turn, in a run and between runs | accepted |
-| [ADR-0077](adr/0077-progress-watch.md) | One script prints each progress event of a feature once, and the orchestrator relays it for a background run | accepted |
-| [ADR-0078](adr/0078-ignore-harness-copies.md) | The repo and pack `.gitignore` list every harness folder and boot file, and setup leaves an existing `.gitignore` alone | accepted |
-| [ADR-0079](adr/0079-build-faster.md) | A roadmap row holds a bundle, goals queue, light runs write fewer records, and a script measures lead time | accepted |
-| [ADR-0080](adr/0080-self-applied-speed.md) | Setup completes the north star, a script measures CI lanes, records ride in feature PRs, and a session start checks the clone | accepted |
-| [ADR-0081](adr/0081-guards-and-queue.md) | The merge-guard proposal also reads text without quotes or backslashes. The goal move shares one outline, and the run start warns about the commit email | accepted |
-| [ADR-0082](adr/0082-run-logs-and-drafts.md) | GREEN runs the check itself, and each builder logs its own markers under a lock. A draft marks a gap in place of a stale fact | accepted |
-| [ADR-0083](adr/0083-earlier-checks.md) | One script holds the size caps and warns at the run start. The plan check names each living doc that a change triggers, and the meter ranks token sources | accepted |
-| [ADR-0084](adr/0084-live-proof.md) | This repo runs its own nightly workflow for Windows and macOS, and a manual start can fail one job on purpose | accepted |
-| [ADR-0085](adr/0085-sourced-language-standards.md) | Each new library standards file cites official pages with a check date, and names an avoided library only when a source supports it | accepted |
-| [ADR-0086](adr/0086-no-clear-wait.md) | The loop never stops to ask for `/clear`. Each re-measure notes how its session began | accepted |
-| [ADR-0087](adr/0087-steered-autonomy-rows.md) | Five bundles add proven outcomes, a decision queue, and recovery | accepted |
+| [ADR-0076](adr/0076-message-times.md) | The Stop hook checks the time on every message | accepted |
+| [ADR-0077](adr/0077-progress-watch.md) | One script prints each progress event, and the orchestrator relays it | accepted |
+| [ADR-0078](adr/0078-ignore-harness-copies.md) | The `.gitignore` files list every harness folder and boot file | accepted |
+| [ADR-0079](adr/0079-build-faster.md) | Bundles, queued goals, lean records, and a lead-time script | accepted |
+| [ADR-0080](adr/0080-self-applied-speed.md) | Setup completes the north star, and a script measures CI lanes | accepted |
+| [ADR-0081](adr/0081-guards-and-queue.md) | A wider merge-guard proposal, one outline for goal moves, and a commit email check | accepted |
+| [ADR-0082](adr/0082-run-logs-and-drafts.md) | GREEN runs the check, and a draft marks each gap | accepted |
+| [ADR-0083](adr/0083-earlier-checks.md) | One script holds the size caps, and the plan names living docs | accepted |
+| [ADR-0084](adr/0084-live-proof.md) | A nightly workflow covers Windows and macOS | accepted |
+| [ADR-0085](adr/0085-sourced-language-standards.md) | Each library standards file cites official pages | accepted |
+| [ADR-0086](adr/0086-no-clear-wait.md) | The loop never stops to ask for `/clear` | accepted |
+| [ADR-0087](adr/0087-steered-autonomy-rows.md) | Five bundle rows for steered autonomy | accepted |
+| [ADR-0088](adr/0088-goal-contract.md) | Outcomes with checks decide when a goal is achieved | accepted |
 
 ## Status key
 

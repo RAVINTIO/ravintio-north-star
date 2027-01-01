@@ -188,7 +188,7 @@ function remeasureFacts(text) {
     if (bare(priorRun.short).test(line)) {
       const p0 = /\bP0\b/.test(line);
       if (p0 && priorRun.p0 !== null && newest.p0 !== null) {
-        line = line.replace(new RegExp(`(?<![\\w.,])${priorRun.p0}(?![\\w.,]\\d)`, 'g'), String(newest.p0));
+        line = line.replace(new RegExp(`(?<![\\w.,-])${priorRun.p0}(?![\\w.,]\\d)`, 'g'), String(newest.p0));
       }
       // A list or P0 swap is a fresh fact. A lone mention keeps its Review line, because its prose may not hold.
       line = line.replace(bare(priorRun.short), () => trust(newest.short, !swapped && !p0));
@@ -214,6 +214,8 @@ const results = (text) => (phase === '3' ? RESULTS.reduce((t, [re, next]) => t.r
 function staleFact(unit) {
   if (/^This session\b/.test(unit)) return 'how this session began';
   if (/^The harness did not change\b/.test(unit)) return 'whether the harness changed';
+  // A speed comparison pairs two runs, and the swap above changes only their ids (0000118).
+  if (/\bis `(?:fast|standard)`.*\bwas `(?:fast|standard)`/.test(unit)) return 'how the run speeds compare';
   const ids = (unit.match(/(?<!\d)\d{7}(?!\d)/g) ?? []).filter((id) => id !== fid.slice(0, 7));
   const rows = [...unit.matchAll(/\brows? \d+(?:(?:, and |, | and | to |-)\d+)*/gi)].map((m) => m[0])
     .filter((m) => m.match(/\d+/g).some((n) => n !== row?.order));

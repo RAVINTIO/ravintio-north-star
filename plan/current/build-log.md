@@ -45,6 +45,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T14:19:09Z` |
+| End | `2027-01-01T14:19:43Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `34` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2027-01-01T14:19:43Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T14:19:43Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -54,3 +70,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2027-01-01T14:19:44Z)
+- RED: U2 (2027-01-01T14:19:45Z)
+- RED: U3 (2027-01-01T14:19:47Z)
+- GREEN: U1 (2027-01-01T14:20:37Z)
+- GREEN: U2 (2027-01-01T14:20:39Z)
+- GREEN: U3 (2027-01-01T14:20:41Z)
+- GREEN: U4 (docs, 2027-01-01T14:22:19Z)
+- Done: U1 (code, inline, none, 2027-01-01T14:22:19Z)
+- Done: U3 (code, inline, none, 2027-01-01T14:22:19Z)
+- Done: U2 (content, inline, none, 2027-01-01T14:22:19Z)
+- Done: U4 (docs, inline, none, 2027-01-01T14:22:20Z)
+- Pin update: review-skills.test.mjs: the source table moved to a reference file (2027-01-01T14:22:52Z)
+- Tests run: REQ-001, REQ-002, and REQ-003: goal-check.test.mjs (2027-01-01T14:22:52Z)
+- Tests run: REQ-004: draft-gaps.test.mjs, size-caps.test.mjs (2027-01-01T14:22:52Z)
+- Tests run: full suite: 472 passed, 0 failed (2027-01-01T14:22:53Z)
