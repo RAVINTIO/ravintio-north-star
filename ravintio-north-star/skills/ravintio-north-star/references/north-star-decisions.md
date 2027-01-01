@@ -31,4 +31,4 @@ Where the host allows one push branch only, a second branch is not possible. Tre
 
 ## No row is free
 
-If `decision-queue.mjs next` exits 3, end the turn with one `hh:mm Supervise: Question:` line. List every open question with its options and recommendation, so the human answers all of them in one reply.
+If `decision-queue.mjs next` exits 3, end the turn with one `hh:mm Supervise: Question:` line. Run `digest.mjs` first, and list every open question with its options and recommendation, so the human answers all of them in one reply.

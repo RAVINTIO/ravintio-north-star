@@ -22,7 +22,7 @@ const MAX_BREACH_LINES = 10;
 // so this hook cannot import the script. Keep the two copies in step.
 const SCOPE_ROOTS = ["docs/", "ravintio-north-star/", "ravintio-overrides/", "plan/", "src/", ".github/"];
 const SCOPE_SKIP = ["plan/_archive/", "ravintio-north-star/tests/", "node_modules/", ".git/", "src/ravintio-north-star/tests/"];
-const SCOPE_SKIP_FILES = new Set(["CLAUDE.md", "AGENTS.md"]);
+const SCOPE_SKIP_FILES = new Set(["CLAUDE.md", "AGENTS.md", "plan/steer.md", "plan/decisions.md"]);
 
 function inScope(rel) {
   const p = rel.split(path.sep).join("/");

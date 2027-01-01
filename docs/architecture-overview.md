@@ -26,12 +26,12 @@ flowchart LR
     S --> L
 ```
 
-Setup copies the pack's skills and hooks into `.claude/`. It also adds a missing goal queue to `plan/north-star.md`. At session start, `clone-check.mjs` fetches and warns about a stale clone. Claude Code runs the hooks on each tool call. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows only two exact squash-merge shapes. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line. Each pipeline skill keeps trigger-only rules in `references/` files. The skill's Pack Index names each trigger.
-`build-log-phase.mjs line` and the `prose-on-write.mjs` hook run the prose rules before any commit.
+Setup copies the pack's skills and hooks into `.claude/`. It also adds a missing goal queue to `plan/north-star.md`. At session start, `clone-check.mjs` warns about a stale clone. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows only two exact squash-merge shapes. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line. Each pipeline skill keeps trigger-only rules in `references/` files.
+`build-log-phase.mjs line` and the `prose-on-write.mjs` hook run the prose rules.
 
 The `loop-continue.mjs` Stop hook blocks a stop while a roadmap row is open, unless the reply is `Blocked:` or `Question:` or a subagent wait. A question that holds up one row waits in `plan/decisions.md`. `decision-queue.mjs` keeps that list and picks the next free row (ADR-0089). `check-reply-prefix.mjs` warns when a message of the turn lacks the local time (ADR-0076). `progress-watch.mjs` prints each progress event of a background feature run (ADR-0077).
 
-The files in `plan/` and `docs/` carry all run state. The agent commits each artifact at every bookend. After a compaction or `/clear`, resume detection reads them.
+The files in `plan/` and `docs/` carry all run state. Resume detection reads them. `steer.mjs` keeps the notes of the human, and `digest.mjs` prints the state on one page (ADR-0091).
 
 `run-start.mjs` sets the roadmap row to `active`, writes the sentinels, and opens the P0 block before the baseline runs. It prints the P0 facts and any `p0-draft.mjs` command, which drafts P1 and P3 with `--phase`. `ship-draft.mjs` drafts the P4 records and the PR request. `run-facts.mjs` feeds both drafts current facts. `build-log-mark.mjs` runs each unit's check and logs its markers under a lock. `build-log-phase.mjs confirm` writes the design stamp, and `next` changes phase. `goal-next.mjs` starts queued goals. `goal-check.mjs` runs the outcome checks and sets `achieved` only when none fails. `lead-time.mjs` times each run. `ci-lanes.mjs` measures CI jobs and reads the nightly run. `risk-rate.mjs` rates the diff, and a high-risk one needs a fresh reviewer. `run-archive.mjs` checks the log and that review, and archives the run. Before the squash, `ci-wait.mjs checks` waits for green CI. After the squash, `post-squash.mjs` writes the merge records and closes the P4 block. `main-health.mjs` then checks `main`, and `revert-merge.mjs` prepares a revert. The north-star skill commits these records on the next bundle's branch (ADR-0080).
 
@@ -48,6 +48,7 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 | `plan/north-star.md` | the human | ravintio-north-star (reads, sets `status`, and adds an empty goal queue) |
 | `plan/roadmap.md`, `plan/current/`, `plan/_archive/` | ravintio-north-star | the human (reads and edits the roadmap) |
 | `plan/decisions.md` | ravintio-north-star adds questions, and the human answers | ravintio-north-star |
+| `plan/steer.md` | the human | ravintio-north-star (moves each note under Done) |
 | `plan/token-baseline.md` | ravintio-north-star | the human (reads the meter tables) |
 | `docs/adr/` | ravintio-north-star | the human |
 
@@ -71,5 +72,6 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 - ADR-0009: stops only for real risks or a north-star conflict.
 - ADR-0089: a question holds up its own row only.
 - ADR-0090: risk ratings, independent reviews, and reverts.
+- ADR-0091: notes in `plan/steer.md`, and the digest.
 - ADR-0079 and ADR-0080: bundles, and the build-speed rules that the pack applies itself.
 - ADR-0088: outcome checks decide when the loop reports a goal as achieved.

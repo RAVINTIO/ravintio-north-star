@@ -32,6 +32,7 @@ import { dirname, join } from 'node:path';
 import { checkText } from '../hooks/enforcement/prose-rules.mjs';
 import { hasTypedTime, lockLog, TYPED_TIME } from './build-log-write.mjs';
 import { holdsGap } from './run-facts.mjs';
+import { steerLines } from './steer.mjs';
 
 const NAMES = ['Discovery', 'Plan', 'Implement', 'Validate and Accept', 'Ship'];
 // The argument form of each command, printed on an unknown command (0000077 REQ-003).
@@ -225,6 +226,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
   ];
   write(append(text, block));
   process.stdout.write(`${done ? `${done}\n` : ''}### P${n}: ${NAMES[n]} (Start ${time})\n`);
+  // A phase start is a safe point, so the notes of the human come in here (0000121, ADR-0091).
+  for (const l of steerLines()) process.stdout.write(`${l}\n`);
 } else if (command === 'close') {
   if (!/^[0-4]$/.test(positional[0] ?? '')) refuse('close needs a phase number from 0 to 4');
   const n = Number(positional[0]);
