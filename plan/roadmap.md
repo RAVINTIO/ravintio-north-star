@@ -77,7 +77,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 63 | 0000121-steering-and-digest | Steering and digest | O4: the human leaves a note at any time, and one command prints what shipped, what to review, and what waits | shipped | [#82](https://github.com/RAVINTIO/ravintio-north-star/pull/82) |
 | 64 | 0000122-live-trial | Live trial kit | O5: one command sets up a sample repo with a local stand-in for GitHub, one script judges the run, and the defects of a hand run get a fix | shipped | [#83](https://github.com/RAVINTIO/ravintio-north-star/pull/83) |
 | 65 | 0000123-unattended-trial | Unattended trials and their fixes | O5: eleven sessions with no human build small applications, the record holds the verdict, and the defects that stopped or slowed them get a fix (needs 0000122) | shipped | [#84](https://github.com/RAVINTIO/ravintio-north-star/pull/84) |
-| 66 | 0000104-merge-guard-reads | Plain reads pass the merge guard | O2: a harmless GitHub read no longer stops the work, and each merge outside the two shapes still does | planned | - |
+| 66 | 0000104-merge-guard-reads | Plain reads pass the merge guard | O2: a harmless GitHub read no longer stops the work, and each merge outside the two shapes still does | active | - |
 
 ## Outcomes
 
@@ -254,3 +254,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-01T21:36:40Z: 0000123-unattended-trial set to shipped (no outcome check failed, and the merge adds the PR link).
 - 2027-01-01T21:38:52Z: 0000123-unattended-trial set to shipped (PR 84 squashed into main).
 - 2027-01-02T07:06:59Z: 0000104-merge-guard-reads added. The human applied the patch and told the agent to ship it.
+- 2027-01-02T07:07:00Z: 0000104-merge-guard-reads set to active (first planned row).
