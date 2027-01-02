@@ -26,4 +26,4 @@ summary: "Raw discovery-pass findings: what the orchestrator knew before the sel
 - `merge-guard` refused harmless reads in six of the eleven trials.
 - `hook-enforcement.md` and the pack `README.md` still say that the hook blocks every other command.
 - Repo instructions (`ravintio-overrides/instructions/`): `pack-version.md`.
-- Backlog: 0000104 is open and waits for the human.
+- Backlog: this run takes 0000104, the only open entry.
