@@ -4,7 +4,7 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2027-01-01T21:36:40Z
+**Achieved:** 2027-01-02T07:18:18Z
 **North star:** `plan/north-star.md`
 
 ## Summary
@@ -46,6 +46,8 @@ On 2027-01-01, the human asked for a build partner that an experienced engineer 
 - A trial kit, and the fixes from eleven unattended trials.
 
 Each of the eleven trials built a working first version, and seven merged with no human. `plan/trials/2027-01-01-languages.md` holds the results. No trial has run since the fixes, and no trial used real GitHub.
+
+On 2027-01-02, the human applied the `merge-guard` patch, and row 66 shipped it. Plain GitHub reads no longer stop the work.
 
 ## Shipped features
 
@@ -115,7 +117,8 @@ Each of the eleven trials built a working first version, and seven merged with n
 | 62 | 0000120-risk-and-recovery | Risk and recovery | [#81](https://github.com/RAVINTIO/ravintio-north-star/pull/81) | 0.63.0 |
 | 63 | 0000121-steering-and-digest | Steering and digest | [#82](https://github.com/RAVINTIO/ravintio-north-star/pull/82) | 0.64.0 |
 | 64 | 0000122-live-trial | Live trial kit | [#83](https://github.com/RAVINTIO/ravintio-north-star/pull/83) | 0.65.0 |
-| 65 | 0000123-unattended-trial | Unattended trials and their fixes | the PR of this report | 0.66.0 |
+| 65 | 0000123-unattended-trial | Unattended trials and their fixes | [#84](https://github.com/RAVINTIO/ravintio-north-star/pull/84) | 0.66.0 |
+| 66 | 0000104-merge-guard-reads | Plain reads pass the merge guard | the PR of this report | 0.67.0 |
 
 ## Speed
 
@@ -165,6 +168,12 @@ Before the merge of row 65, the command printed these figures for rows 60 to 65.
 
 Goal to merge: 7.2 hours across 6 runs
 Active: 1.7 hours. Ship share: 9%
+
+Before the merge of row 66, the command printed this figure for it:
+
+| Run | Lead (min) | Active (min) | Idle (min) | Ship share |
+|-----|------------|--------------|------------|------------|
+| 0000104-merge-guard-reads-2027-01-02 | 11 | 11 | 0 | 2% |
 
 ## Live proof
 
@@ -285,6 +294,7 @@ The 0000115 session measured rows 47 to 56 as a block. The 0000116 session repea
 | ADR-0091 | Steering and digest | agent |
 | ADR-0092 | Live trial kit | agent |
 | ADR-0093 | Fixes from eleven unattended trials | agent, and the human for the review limit |
+| ADR-0094 | Plain reads pass the merge guard | human |
 
 ## Stops
 
@@ -299,9 +309,8 @@ The 0000115 session measured rows 47 to 56 as a block. The 0000116 session repea
 
 ## Open items
 
-- Backlog 0000104: `merge-guard` blocks read-only commands. A tested patch and its apply steps wait for the human.
+- Backlog 0000124: `merge-guard` misses a merge call with a redirect, a brace list, or a glob inside it. The gap is older than row 66.
 - `p0-draft.mjs` copied a stale run speed and renumbered a criterion in 0000116. `ship-draft.mjs` copied a stale sentence. Neither has a backlog entry.
-- The live copies in `.claude/hooks/` are older than the pack. The harness refused the copy, and the human installs them with `setup.sh claude-code`.
 - No revert has run on GitHub. Tests cover `revert-merge.mjs`.
 - No trial has used real GitHub, shipped two rows, or run with the fixes of row 65.
 - `product-ci.mjs` accepts two odd workflows that do not test an open PR, and it refuses a push filter that covers the feature branch.

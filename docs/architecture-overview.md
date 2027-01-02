@@ -26,7 +26,7 @@ flowchart LR
     S --> L
 ```
 
-Setup copies the pack's skills and hooks into `.claude/`. It also adds a missing goal queue to `plan/north-star.md`. At session start, `clone-check.mjs` warns about a stale clone. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows only two exact squash-merge shapes. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line. Each pipeline skill keeps trigger-only rules in `references/` files.
+Setup copies the pack's skills and hooks into `.claude/`. It also adds a missing goal queue to `plan/north-star.md`. At session start, `clone-check.mjs` warns about a stale clone. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows two squash shapes and plain reads. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line. Each skill keeps trigger-only rules in `references/` files.
 `build-log-phase.mjs line` and the `prose-on-write.mjs` hook run the prose rules.
 
 The `loop-continue.mjs` Stop hook blocks a stop while a roadmap row is open, unless the reply is `Blocked:` or `Question:` or a subagent wait. A question that holds up one row waits in `plan/decisions.md`. `decision-queue.mjs` keeps that list and picks the next free row (ADR-0089). `check-reply-prefix.mjs` warns when a message of the turn lacks the local time (ADR-0076). `progress-watch.mjs` prints each progress event of a background feature run (ADR-0077).

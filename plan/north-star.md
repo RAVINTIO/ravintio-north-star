@@ -125,6 +125,8 @@ Then make the pack a build partner that an experienced engineer steers and does 
 
 Do not loosen a guard on the agent's own actions. The human still applies the `merge-guard` proposal of backlog 0000104.
 
+Then ship that proposal. The human applied it on 2027-01-02 and told the agent to finish it. Document the reads that now pass, close the backlog entry, and merge after a clear review.
+
 ## Next goals
 
 None.

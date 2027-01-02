@@ -111,9 +111,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T21:28:35Z` |
-| End | `2027-01-01T21:28:52Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `17` |
+| End | `2027-01-01T21:38:37Z` |
+| Wall clock | `10` |
+| Wall clock (s) | `602` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -124,6 +124,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Complete: P4 (2027-01-01T21:28:52Z)
 - Rework: REQ-003: the line that achieve writes broke the prose rule, and the first commit of it failed. The agent undid the archive before any commit, and fixed the line (2027-01-01T21:31:49Z)
 
+- P4 closed: 2027-01-01T21:38:37Z
 ---
 
 ## Summary
@@ -131,8 +132,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `14` |
-| Total wall clock (s) | `852` |
+| Total wall clock | `23` |
+| Total wall clock (s) | `1437` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -140,3 +141,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `4` |
 | Phases skipped | `none` |
+- CI duration: 74s (run 53203353148, 2027-01-01T21:38:52Z)
+- Merged: PR #84 (2027-01-01T21:38:37Z)

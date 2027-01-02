@@ -10,4 +10,4 @@ summary: "1 backlog entries across 1 themes."
 
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
-| 0000104 | merge-guard blocks read-only commands | medium | open | 2026-12-30 |
+| 0000124 | merge-guard misses some merge calls | medium | open | 2027-01-02 |

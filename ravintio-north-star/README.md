@@ -17,7 +17,7 @@ flowchart LR
 - The north star holds a goal, limits, a quality bar, and a status. See `templates/north-star.template.md`.
 - The agent confirms each design against the north star. `gate-write` blocks code until it does.
 - Every agent choice gets an ADR with `**Decided by:** agent`.
-- `merge-guard` allows the agent's merge in two exact squash-merge shapes and blocks every other merge.
+- `merge-guard` allows the agent's merge in two exact squash-merge shapes and blocks every other merge. `gh pr list`, `gh pr view`, `gh run list`, and a `gh api` GET pass when they run alone.
 - A question that only the human can answer holds up its own row. The loop goes on with the others.
 
 ## Start
