@@ -41,13 +41,13 @@ version: "0.1.0"
 ## Consequences
 
 **Positive:**
-- The agent reads GitHub with no refusal, and the guard catches more merge calls.
+- The four listed reads pass when they run alone, and the guard catches more merge calls.
 
 **Negative:**
-- A read with a pipe or a redirect stays blocked.
+- Other reads that name a merge stay blocked. Examples are a read with a pipe or a redirect, `gh repo view`, and a path with an `{owner}` placeholder.
 
 **Risks:**
-- The flag lists come from the knowledge of the agent about `gh`. The guard sees no alias and no word that the shell builds from a variable.
+- The guard sees no alias and no word that the shell builds from a variable, a brace list, or a glob. A redirect inside the call also hides a merge. The guard missed these before too, and backlog 0000124 holds the fix.
 
 ## Related ADRs
 
