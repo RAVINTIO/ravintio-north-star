@@ -70,5 +70,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- GREEN: U1 (2027-01-02T07:09:04Z)
 - Self-correction: round 1 of the independent review found 3 defects. The agent corrected the texts, and filed the two older gaps of the hook in the backlog (2027-01-02T07:12:24Z)
+- GREEN: U2 (docs, 2027-01-02T07:13:09Z)
+- Done: U2 (docs, inline, none, 2027-01-02T07:13:09Z)
+- RED: U1 (2027-01-02T07:14:43Z)
+- GREEN: U1 (2027-01-02T07:14:55Z)
+- Self-correction: the agent removed an early GREEN marker of U1, because U1 had no RED. It ran the new tests against the old hook for RED. It ran them against the patched hook for GREEN (2027-01-02T07:15:09Z)
+- Done: U1 (code, inline, none, 2027-01-02T07:15:10Z)
+- Tests run: REQ-001: `merge-guard.test.mjs` and `merge-guard-reads.test.mjs` (2027-01-02T07:16:08Z)
+- Tests run: REQ-002: `prose-check.mjs check` and `docs-check.mjs check` (2027-01-02T07:16:08Z)
+- Tests run: full suite: 764 passed, 0 failed (2027-01-02T07:16:09Z)
