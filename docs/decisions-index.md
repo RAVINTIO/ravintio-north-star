@@ -99,6 +99,7 @@
 | [ADR-0091](adr/0091-steering-and-digest.md) | The human steers with notes and reads one digest | accepted |
 | [ADR-0092](adr/0092-live-trial-kit.md) | A kit sets up and judges a live trial | accepted |
 | [ADR-0093](adr/0093-trial-fixes.md) | Fixes from eleven unattended trials | accepted |
+| [ADR-0094](adr/0094-merge-guard-reads.md) | Plain reads pass the merge guard | accepted |
 
 ## Status key
 
