@@ -61,9 +61,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T07:08:38Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T07:16:11Z` |
+| Wall clock | `7` |
+| Wall clock (s) | `453` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -80,3 +80,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: `merge-guard.test.mjs` and `merge-guard-reads.test.mjs` (2027-01-02T07:16:08Z)
 - Tests run: REQ-002: `prose-check.mjs check` and `docs-check.mjs check` (2027-01-02T07:16:08Z)
 - Tests run: full suite: 764 passed, 0 failed (2027-01-02T07:16:09Z)
+- Complete: P2 (2027-01-02T07:16:11Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T07:16:11Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- OS gap: local macos, CI ubuntu (2027-01-02T07:17:16Z)
+- Tests run: P3 suite in a clean clone: 762 passed, 0 failed, 2 skipped. Baseline failures: none new (2027-01-02T07:17:17Z)
+- Docs edit pass: 4 user-facing docs read, 2 corrected after review round 1 (2027-01-02T07:17:17Z)
